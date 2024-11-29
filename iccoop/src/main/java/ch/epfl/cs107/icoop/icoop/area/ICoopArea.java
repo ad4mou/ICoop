@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
+import ch.epfl.cs107.icoop.ICoopBehavior;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -30,7 +31,7 @@ public class ICoopArea extends Area {
     @Override
     public boolean begin(Window window, FileSystem fileSystem) {
         if (super.begin(window, fileSystem)) {
-            setBehavior(new Tuto2Behavior(window, getTitle()));
+            setBehavior(new ICoopBehavior(window, getTitle()));
             createArea();
             return true;
         }
