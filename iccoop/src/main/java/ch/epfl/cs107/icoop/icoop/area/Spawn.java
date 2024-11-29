@@ -8,9 +8,10 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
  *	Author:      Adam
  */
 public class Spawn extends ICoopArea{
-    /**
-     * @return the player's spawn position in the area
-     */
+
+    /* @return the player's spawn position in the area */
+    // pense a rajouter coordonnées de spawn des deux persos.
+
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition() {
         return new DiscreteCoordinates(2, 10);
