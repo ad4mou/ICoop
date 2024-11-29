@@ -43,15 +43,15 @@ public class ICoop extends AreaGame {
     }
 
     /**
-     * @param deltaTime elapsed time since last update, in seconds, non-negative
+     * @param //deltaTime elapsed time since last update, in seconds, non-negative
      */
-    @Override
-    public void update(float deltaTime) {
+     @Override
+     public void update(float deltaTime) {
         if (player.isWeak()) switchArea();
         super.update(deltaTime);
     }
 
-    @Override
+    //@Override
     public void end() {
 
     }
@@ -86,4 +86,4 @@ public class ICoop extends AreaGame {
 
 }
 
-}
+
