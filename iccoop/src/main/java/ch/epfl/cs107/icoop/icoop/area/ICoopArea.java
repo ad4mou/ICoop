@@ -9,7 +9,7 @@ import ch.epfl.cs107.play.window.Window;
 /*
  *	Author:      Adam
  */
-public class ICoopArea extends Area {
+public abstract class ICoopArea extends Area {
     public final static float DEFAULT_SCALE_FACTOR = 13.f;
     private float cameraScaleFactor = DEFAULT_SCALE_FACTOR;
     /**
@@ -48,4 +48,4 @@ public class ICoopArea extends Area {
     }
 
 }
-}
+
