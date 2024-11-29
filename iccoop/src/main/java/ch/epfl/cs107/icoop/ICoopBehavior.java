@@ -16,14 +16,13 @@ public class ICoopBehavior extends AreaBehavior {
      * @param window (Window), not null
      * @param name   (String): Name of the Behavior, not null
      */
-
     public ICoopBehavior(Window window, String name) {
         super(window, name);
         int height = getHeight();
         int width = getWidth();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                Tuto2CellType color = Tuto2CellType.toType(getRGB(height - 1 - y, x));
+                ICoopCellType color = ICoopCellType.toType(getRGB(height - 1 - y, x));
                 setCell(x, y, new ICoopCell(x, y, color));
             }
         }
@@ -47,8 +46,8 @@ public class ICoopBehavior extends AreaBehavior {
             this.isWalkable = isWalkable;
         }
 
-        public static Tuto2CellType toType(int type) {
-            for (Tuto2CellType ict : Tuto2CellType.values()) {
+        public static ICoopCellType toType(int type) {
+            for (ICoopCellType ict : ICoopCellType.values()) {
                 if (ict.type == type)
                     return ict;
             }
@@ -58,12 +57,10 @@ public class ICoopBehavior extends AreaBehavior {
         }
     }
 
-    /**
-     * Cell adapted to the Tuto2 game
-     */
-    private class ICoopCell extends AreaBehavior.Cell {
+
+    private class ICoopCell extends Cell {
         /// Type of the cell following the enum
-        private final Tuto2CellType type;
+        private final ICoopCellType type;
 
         /**
          * Default Tuto2Cell Constructor
@@ -72,7 +69,7 @@ public class ICoopBehavior extends AreaBehavior {
          * @param y    (int): y coordinate of the cell
          * @param type (EnigmeCellType), not null
          */
-        public Tuto2Cell(int x, int y, Tuto2CellType type) {
+        public ICoopCell(int x, int y, ICoopCellType type) {
             super(x, y);
             this.type = type;
         }
@@ -107,4 +104,4 @@ public class ICoopBehavior extends AreaBehavior {
 
 
 
-}
+

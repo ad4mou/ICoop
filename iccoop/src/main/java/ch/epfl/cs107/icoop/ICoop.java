@@ -13,8 +13,6 @@ import ch.epfl.cs107.play.window.Window;
 
 
 public class ICoop extends AreaGame {
-    // TO BE COMPLETED
-    @Override
 
     private final String[] areas = {"Spawn","OrbWay"};
     private ICoopPlayer player;
@@ -33,7 +31,6 @@ public class ICoop extends AreaGame {
      * @param fileSystem (FileSystem): given file system. Not null
      * @return true if the game begins properly
      */
-
     @Override
     public boolean begin(Window window, FileSystem fileSystem) {
         if (super.begin(window, fileSystem)) {
@@ -50,8 +47,7 @@ public class ICoop extends AreaGame {
      */
     @Override
     public void update(float deltaTime) {
-        if (player.isWeak())
-            switchArea();
+        if (player.isWeak()) switchArea();
         super.update(deltaTime);
     }
 
@@ -71,7 +67,7 @@ public class ICoop extends AreaGame {
     private void initArea(String areaKey) {
         ICoopArea area = (ICoopArea) setCurrentArea(areaKey, true);
         DiscreteCoordinates coords = area.getPlayerSpawnPosition();
-        player = new GhostPlayer(area, Orientation.DOWN, coords, "ghost.1");
+        player = new ICoopPlayer(area, Orientation.DOWN, coords, "ghost.1");
         player.enterArea(area, coords);
         player.centerCamera();
     }

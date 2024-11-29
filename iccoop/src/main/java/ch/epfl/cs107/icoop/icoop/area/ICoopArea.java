@@ -47,5 +47,8 @@ public abstract class ICoopArea extends Area {
         return cameraScaleFactor;
     }
 
+    @Override
+    public boolean isViewCentered () { return true ; }
+
 }
 
