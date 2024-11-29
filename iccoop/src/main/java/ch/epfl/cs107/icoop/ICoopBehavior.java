@@ -9,26 +9,28 @@ import ch.epfl.cs107.play.window.Window;
  *	Author:      Adam
  */
 public class ICoopBehavior extends AreaBehavior {
+
     /**
-     * Default Tuto2Behavior Constructor
+     * Default ICoopBehavior Constructor
      *
      * @param window (Window), not null
      * @param name   (String): Name of the Behavior, not null
      */
-    public Tuto2Behavior(Window window, String name) {
+
+    public ICoopBehavior(Window window, String name) {
         super(window, name);
         int height = getHeight();
         int width = getWidth();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 Tuto2CellType color = Tuto2CellType.toType(getRGB(height - 1 - y, x));
-                setCell(x, y, new Tuto2Cell(x, y, color));
+                setCell(x, y, new ICoopCell(x, y, color));
             }
         }
     }
 
-    public enum Tuto2CellType {
-        //https://stackoverflow.com/questions/25761438/understanding-bufferedimage-getrgb-output-values
+    public enum ICoopCellType {
+
         NULL(0, false),
         WALL(-16777216, false),
         IMPASSABLE(-8750470, false),
@@ -40,7 +42,7 @@ public class ICoopBehavior extends AreaBehavior {
         final int type;
         final boolean isWalkable;
 
-        Tuto2CellType(int type, boolean isWalkable) {
+        ICoopCellType(int type, boolean isWalkable) {
             this.type = type;
             this.isWalkable = isWalkable;
         }
