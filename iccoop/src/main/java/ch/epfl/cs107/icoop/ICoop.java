@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop;
 
 
+import ch.epfl.cs107.icoop.actor.ICoopPlayer;
 import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.icoop.icoop.area.OrbWay;
 import ch.epfl.cs107.icoop.icoop.area.Spawn;
@@ -14,11 +15,9 @@ import ch.epfl.cs107.play.window.Window;
 public class ICoop extends AreaGame {
     // TO BE COMPLETED
     @Override
-    public String getTitle() {
-        return "ICoop";
-    }
+
     private final String[] areas = {"Spawn","OrbWay"};
-    private GhostPlayer player;
+    private ICoopPlayer player;
     private int areaIndex;
 
     /**
@@ -59,6 +58,13 @@ public class ICoop extends AreaGame {
     @Override
     public void end() {
 
+    }
+
+    /**
+     * return title of the class.
+     */
+    public String getTitle() {
+        return "ICoop";
     }
 
 
