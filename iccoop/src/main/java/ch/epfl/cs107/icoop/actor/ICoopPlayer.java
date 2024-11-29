@@ -5,5 +5,9 @@ package ch.epfl.cs107.icoop.actor;
  */
 public class ICoopPlayer  {
 
+
+
+
+
   // TO BE COMPLETED
 }
