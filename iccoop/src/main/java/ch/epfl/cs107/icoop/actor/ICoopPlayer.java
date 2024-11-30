@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.KeyBindings;
+import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
@@ -21,7 +22,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity {
+public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor {
 
     private final static int MOVE_DURATION = 8;
     final static int ANIMATION_DURATION = 4;
@@ -185,6 +186,22 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         hp = 10;
     }
 
+    @Override
+    public boolean wantsViewInteraction() {
+        return true;
+    }
+
+    @Override
+    public boolean wantsCellInteraction() {
+        return true; // Il faut rajoiuetr USe item masi j y arrive aps
+    }
+
+    @Override
+    public List<DiscreteCoordinates> getFieldOfViewCells() {
+
+        return Collections.singletonList
+                (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
+    }
 }
 
 
