@@ -162,11 +162,13 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
     private class ICoopPlayerInteractionHandler implements ICoopInteractionVisitor {
-
+        @Override
         public void interactWith(Door other, boolean isCellInteraction) {
             if (other.isOn()) {
                 changeArea = true;
                 passingDoor = other;
+                leaveArea();
+                enterArea();
             }
         }
     }
