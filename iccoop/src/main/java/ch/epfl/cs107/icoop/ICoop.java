@@ -38,9 +38,14 @@ public class ICoop extends AreaGame {
     }
 
     public Area getArea(String areaName) {
-        int index = aerasindexOf()
-
-    }
+        for( areaIndex = 0; areaIndex < areas.length; areaIndex++ ) {
+            if (areas[areaIndex].equals(areaName)) {
+                return areasInAreaType[areaIndex];
+            }
+            else return null;
+        }
+        return null;
+    } // a verif
 
     /**
      * @param window (Window): display context. Not null

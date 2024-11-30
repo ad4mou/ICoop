@@ -155,7 +155,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         public void interactWith(Door other, boolean isCellInteraction) {
             if (other.isOn()) {
                 leaveArea();
-                setOwnerArea(other.getArrivalArea());
+                setCurrentArea(other.getArrivalArea());
 
             }
         }
@@ -169,6 +169,9 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
     public void leaveArea() {
         getOwnerArea().unregisterActor(this);
+    }
+    public void setCurrentArea(Area area) {
+        setOwnerArea(area);
     }
 
     /**

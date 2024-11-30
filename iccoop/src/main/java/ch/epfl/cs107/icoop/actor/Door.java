@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.play.areagame.actor.AreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
@@ -50,6 +51,10 @@ public class Door extends AreaEntity{
     public boolean isOn() {
         return key.isOn();
     }
+    public Area getArea(String areaName) {
+        return null; //J y arrive pas. J arrive pas a transorme le arrival area en un area
+    }
+
 
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         ((ICoopInteractionVisitor) v). interactWith (this, isCellInteraction );
