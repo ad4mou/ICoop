@@ -1,29 +1,37 @@
 package ch.epfl.cs107.icoop;
 
 
+import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.ICoopPlayer;
 import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.icoop.icoop.area.OrbWay;
 import ch.epfl.cs107.icoop.icoop.area.Spawn;
 import ch.epfl.cs107.play.areagame.AreaGame;
+import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Window;
 
 
 public class ICoop extends AreaGame {
 
     private final String[] areas = {"Spawn","OrbWay"};
+    private Area[] areasInAreaType;
     private ICoopPlayer player;
+    private Door[] doors;
     private int areaIndex;
 
     /**
      * Add all the ICoop areas
      */
     private void createAreas() {
-        addArea(new Spawn());
-        addArea(new OrbWay());
+        areasInAreaType = new Area[2];
+        areasInAreaType[0] = new Spawn();
+        areasInAreaType[1] = new OrbWay();
+        addArea(areasInAreaType[0]);
+        addArea(areasInAreaType[1]);
     }
 
     /**
@@ -66,6 +74,16 @@ public class ICoop extends AreaGame {
     private void initArea(String areaKey) {
         ICoopArea area = (ICoopArea) setCurrentArea(areaKey, true);
         DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
+        DiscreteCoordinates [] arrivalCoordinates = new DiscreteCoordinates[2];
+
+        // reste à faire le constructeur qui prend en paramètre toutes les coordonnees de la Door avec getCurrentCells().
+        arrivalCoordinates[0] = new DiscreteCoordinates(1,12); arrivalCoordinates[1] = new DiscreteCoordinates(1,5);
+        doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, areasInAreaType[0], new DiscreteCoordinates(19,5));
+
+        arrivalCoordinates[0] = new DiscreteCoordinates(18,16); arrivalCoordinates[1] = new DiscreteCoordinates(18,15);
+        doors[1] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1], new DiscreteCoordinates(0,14));
+        doors[2] = new Door( "Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1], new DiscreteCoordinates(0,8));
+
         player = new ICoopPlayer(area, Orientation.DOWN, coords, false);
         player.enterArea(area, coords);
     }
