@@ -13,9 +13,11 @@ public class Spawn extends ICoopArea{
     // pense a rajouter coordonnées de spawn des deux persos.
 
     @Override
-    public DiscreteCoordinates getPlayerSpawnPosition() {
-        return new DiscreteCoordinates(2, 10);
-    }
+    public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
+            if (element) return new DiscreteCoordinates(1, 5);
+            else return new DiscreteCoordinates(1, 12);
+        }
+
 
     @Override
     protected void createArea() {

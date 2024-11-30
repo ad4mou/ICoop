@@ -13,8 +13,9 @@ public class OrbWay extends ICoopArea{
     // pense à rajouter coordonnées de spawn des deux persos.
 
     @Override
-    public DiscreteCoordinates getPlayerSpawnPosition() {
-        return new DiscreteCoordinates(5, 15);
+    public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
+        if (element) return new DiscreteCoordinates(14, 6);
+        else return new DiscreteCoordinates(13, 6);
     }
 
     @Override

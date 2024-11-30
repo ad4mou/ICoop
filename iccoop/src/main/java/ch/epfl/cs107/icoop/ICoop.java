@@ -47,7 +47,6 @@ public class ICoop extends AreaGame {
      */
      @Override
      public void update(float deltaTime) {
-        if (player.isWeak()) switchArea();
         super.update(deltaTime);
     }
 
@@ -66,10 +65,9 @@ public class ICoop extends AreaGame {
 
     private void initArea(String areaKey) {
         ICoopArea area = (ICoopArea) setCurrentArea(areaKey, true);
-        DiscreteCoordinates coords = area.getPlayerSpawnPosition();
-        player = new ICoopPlayer(area, Orientation.DOWN, coords, "ghost.1");
+        DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
+        player = new ICoopPlayer(area, Orientation.DOWN, coords, false);
         player.enterArea(area, coords);
-        player.centerCamera();
     }
 
     /**
@@ -80,7 +78,7 @@ public class ICoop extends AreaGame {
         player.leaveArea();
         areaIndex = (areaIndex == 0) ? 1 : 0;
         ICoopArea currentArea = (ICoopArea) setCurrentArea(areas[areaIndex], false);
-        player.enterArea(currentArea, currentArea.getPlayerSpawnPosition());
+        player.enterArea(currentArea, currentArea.getPlayerSpawnPosition(false));
         player.strengthen();
     }
 

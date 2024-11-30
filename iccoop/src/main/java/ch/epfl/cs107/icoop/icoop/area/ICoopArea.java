@@ -20,7 +20,7 @@ public abstract class ICoopArea extends Area {
     /**
      * @return the player's spawn position in the area
      */
-    public abstract DiscreteCoordinates getPlayerSpawnPosition();
+    public abstract DiscreteCoordinates getPlayerSpawnPosition(boolean element);
 
     /**
      * Callback to initialise the instance of the area

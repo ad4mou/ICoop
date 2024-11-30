@@ -1,19 +1,22 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.KeyBindings;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
-import ch.epfl.cs107.play.engine.actor.Sprite;
-import ch.epfl.cs107.play.engine.actor.TextGraphics;
+import ch.epfl.cs107.play.engine.actor.*;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Button;
+import ch.epfl.cs107.play.window.Canvas;
 import ch.epfl.cs107.play.window.Keyboard;
 
 import java.awt.*;
 import java.util.Collections;
 import java.util.List;
+
+import static ch.epfl.cs107.play.math.Orientation.*;
 
 /**
  * A ICoopPlayer is a player for the ICoop game.
@@ -21,25 +24,30 @@ import java.util.List;
 public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity {
 
     private final static int MOVE_DURATION = 8;
-    private final TextGraphics message;
-    private final Sprite sprite;
+    final static int ANIMATION_DURATION = 4;
     private float hp;
+    private KeyBindings.PlayerKeyBindings keys;
+    private String prefix;
     private String element;
+    private OrientedAnimation animation;
 
     /**
      * @param owner (Area) area to which the player belong
      * @param orientation (Orientation) the initial orientation of the player
      * @param coordinates (DiscreteCoordinates) the initial position in the grid
-     * @param spriteName (String) name of the sprite used as graphical representation
+     * @param element indicates if it is Blue Player (True) or Red Player (False).
      */
-    public ICoopPlayer(Area owner, Orientation orientation, DiscreteCoordinates coordinates, String spriteName, boolean element) {
+
+    public ICoopPlayer(Area owner, Orientation orientation, DiscreteCoordinates coordinates, boolean element) {
         super(owner, orientation, coordinates);
         this.hp = 10;
-        message = new TextGraphics(Integer.toString((int) hp), 0.4f, Color.BLUE);
-        message.setParent(this);
-        message.setAnchor(new Vector(-0.3f, 0.1f));
-        sprite = new Sprite(spriteName, 1.f, 1.f, this);
         element(element);
+
+        final Vector anchor = new Vector (0 , 0) ;
+        final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
+        animation = new OrientedAnimation ( prefix , ANIMATION_DURATION , this ,
+                anchor , orders , 4, 1, 2, 16 , 32 ,
+                true );
         resetMotion();
     }
 
@@ -47,15 +55,20 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      *
      * @param a : True stands for water, False for Fire.
      */
-    
+
     public void element(boolean a) {
 
         if (a) {
-            this.element = "Water";
+            element = "Water";
+            keys = KeyBindings.BLUE_PLAYER_KEY_BINDINGS;
+            prefix = "icoop/player2";
+
         }
 
         else {
-            this.element = "Fire";
+            element = "Fire";
+            keys = KeyBindings.RED_PLAYER_KEY_BINDINGS;
+            prefix = "icoop/player";
         }
     }
 
@@ -64,27 +77,40 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
     @Override
     public void update(float deltaTime) {
-        if (hp > 0) {
-            hp -= deltaTime;
-            message.setText(Integer.toString((int) hp));
-        }
-        if (hp < 0) hp = 0.f;
+
         Keyboard keyboard = getOwnerArea().getKeyboard();
-        moveIfPressed(Orientation.LEFT, keyboard.get(Keyboard.LEFT));
-        moveIfPressed(Orientation.UP, keyboard.get(Keyboard.UP));
-        moveIfPressed(Orientation.RIGHT, keyboard.get(Keyboard.RIGHT));
-        moveIfPressed(Orientation.DOWN, keyboard.get(Keyboard.DOWN));
+
+        moveIfPressed(Orientation.LEFT, keyboard.get(keys.left()));
+        moveIfPressed(UP, keyboard.get(keys.up()));
+        moveIfPressed(RIGHT, keyboard.get(keys.right()));
+        moveIfPressed(DOWN, keyboard.get(keys.down()));
+
+        if (isDisplacementOccurs()){
+            animation.update(deltaTime);
+        }
+        else {
+            animation.reset();
+        }
         super.update(deltaTime);
+    }
+
+    private void moveIfPressed(Orientation orientation, Button b) {
+        if (b.isDown()) {
+            if (!isDisplacementOccurs()) {
+                orientate(orientation);
+                move(MOVE_DURATION);
+            }
+        }
     }
 
     /**
      * @param canvas target, not null
      */
     @Override
-    public void draw(ch.epfl.cs107.play.window.Canvas canvas) {
-        sprite.draw(canvas);
-        message.draw(canvas);
+    public void draw(Canvas canvas) {
+        animation.draw(canvas);
     }
+
 
     @Override
     public boolean takeCellSpace() {
@@ -117,14 +143,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      * @param orientation (Orientation): given orientation, not null
      * @param b           (Button): button corresponding to the given orientation, not null
      */
-    private void moveIfPressed(Orientation orientation, Button b) {
-        if (b.isDown()) {
-            if (!isDisplacementOccurs()) {
-                orientate(orientation);
-                move(MOVE_DURATION);
-            }
-        }
-    }
+
 
     /**
      * Leave an area by unregister this player
@@ -140,7 +159,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
     public void enterArea(Area area, DiscreteCoordinates position) {
         area.registerActor(this);
-        area.setViewCandidate(this);
         setOwnerArea(area);
         setCurrentPosition(position.toVector());
         resetMotion();
