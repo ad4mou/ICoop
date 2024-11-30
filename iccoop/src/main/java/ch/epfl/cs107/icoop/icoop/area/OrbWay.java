@@ -14,8 +14,8 @@ public class OrbWay extends ICoopArea{
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
-        if (element) return new DiscreteCoordinates(14, 6);
-        else return new DiscreteCoordinates(13, 6);
+        if (element) return new DiscreteCoordinates(1, 5);
+        else return new DiscreteCoordinates(1, 12);
     }
 
     @Override
