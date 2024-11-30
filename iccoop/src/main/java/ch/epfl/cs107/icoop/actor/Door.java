@@ -15,7 +15,7 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public class Door extends AreaEntity{
+public class Door extends AreaEntity implements ICoopInteractionVisitor {
     private String arrivalArea;
     private DiscreteCoordinates[] arrivalCoordinates;
     private Logic key;
@@ -48,6 +48,10 @@ public class Door extends AreaEntity{
     }
 
     public String getArrivalArea(){ return arrivalArea;}
+
+    public DiscreteCoordinates getArrivalCoordinates(){ return arrivalCoordinates[0];}
+
+
     public boolean isOn() {
         return key.isOn();
     }
@@ -57,7 +61,7 @@ public class Door extends AreaEntity{
 
 
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        ((ICoopInteractionVisitor) v). interactWith (this, isCellInteraction );
+        ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
     public boolean isCellInteractable(){ return true;}

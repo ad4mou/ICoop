@@ -62,7 +62,7 @@ public class ICoopBehavior extends AreaBehavior {
     }
 
 
-    private class ICoopCell extends Cell {
+    private class ICoopCell extends Cell implements ICoopInteractionVisitor {
         /// Type of the cell following the enum
         private final ICoopCellType type;
 
@@ -108,7 +108,7 @@ public class ICoopBehavior extends AreaBehavior {
 
         @Override
         public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-            ((ICoopInteractionVisitor) v). interactWith (this, isCellInteraction );
+            ((ICoopInteractionVisitor)v).interactWith(this, isCellInteraction );
         }
 
     }

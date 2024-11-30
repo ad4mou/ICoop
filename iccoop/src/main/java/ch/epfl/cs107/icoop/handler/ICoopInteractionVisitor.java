@@ -4,6 +4,7 @@ import ch.epfl.cs107.icoop.ICoopBehavior;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.ICoopPlayer;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
+import ch.epfl.cs107.play.areagame.area.AreaBehavior.Cell;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 
 /**
@@ -16,8 +17,10 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
 
     default void interactWith(ICoopPlayer other, boolean isCellInteraction) {
     }
-    default void interactWith(ICoopBehavior.ICoopCellType other, boolean isCellInteraction) {
+
+    default void interactWith(Cell other, boolean isCellInteraction) {
     }
+
     default void interactWith(Door other, boolean isCellInteraction) {
     }
 }

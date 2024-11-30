@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.KeyBindings;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
@@ -24,7 +25,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor {
+public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor, ICoopInteractionVisitor {
 
     private final static int MOVE_DURATION = 8;
     final static int ANIMATION_DURATION = 4;
@@ -33,6 +34,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private String prefix;
     private String element;
     private OrientedAnimation animation;
+    private boolean changeArea = false;
+    private Door passingDoor;
 
     /**
      *
@@ -120,9 +123,17 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         animation.draw(canvas);
     }
 
+    public boolean changeArea() {
+        if (changeArea){
+            changeArea = false;
+            return true;
+        }
+        else return false;
+    }
+
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
-
+        other.acceptInteraction((AreaInteractionVisitor)other, isCellInteraction );
     }
 
     @Override
@@ -147,20 +158,22 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        ((ICoopInteractionVisitor) v). interactWith (this, isCellInteraction );
+        ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
 
     private class ICoopPlayerInteractionHandler implements ICoopInteractionVisitor {
 
         public void interactWith(Door other, boolean isCellInteraction) {
             if (other.isOn()) {
-                leaveArea();
-                setCurrentArea(other.getArrivalArea());
-
+                changeArea = true;
+                passingDoor = other;
             }
         }
-
     }
+
+
+    public Door getPassingDoor() { return passingDoor; }
+
 
 
 
@@ -169,9 +182,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
     public void leaveArea() {
         getOwnerArea().unregisterActor(this);
-    }
-    public void setCurrentArea(Area area) {
-        setOwnerArea(area);
     }
 
     /**

@@ -18,13 +18,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class ICoop extends AreaGame {
+public final class ICoop extends AreaGame {
 
     private final String[] areas = {"Spawn","OrbWay"};
     private Area[] areasInAreaType;
     private ICoopPlayer player;
     private Door[] doors;
     private int areaIndex;
+
 
     /**
      * Add all the ICoop areas
@@ -37,15 +38,7 @@ public class ICoop extends AreaGame {
         addArea(areasInAreaType[1]);
     }
 
-    public Area getArea(String areaName) {
-        for( areaIndex = 0; areaIndex < areas.length; areaIndex++ ) {
-            if (areas[areaIndex].equals(areaName)) {
-                return areasInAreaType[areaIndex];
-            }
-            else return null;
-        }
-        return null;
-    } // a verif
+
 
     /**
      * @param window (Window): display context. Not null
@@ -68,7 +61,12 @@ public class ICoop extends AreaGame {
      */
      @Override
      public void update(float deltaTime) {
-        super.update(deltaTime);
+        if (player.changeArea()){
+            player.leaveArea();
+            setCurrentArea(player.getPassingDoor().getArrivalArea(), false);
+            player.enterArea(getCurrentArea(), player.getPassingDoor().getArrivalCoordinates());
+        }
+         super.update(deltaTime);
     }
 
     //@Override
