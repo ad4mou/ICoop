@@ -10,6 +10,7 @@ import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
  * InteractionVisitor for the ICoop entities
  */
 
+//Rien à faire de plus ici
 public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     /// Add Interaction method with all non Abstract Interactable
 
@@ -19,5 +20,4 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     }
     default void interactWith(Door other, boolean isCellInteraction) {
     }
-    // J ai pas fini mais bientot
 }

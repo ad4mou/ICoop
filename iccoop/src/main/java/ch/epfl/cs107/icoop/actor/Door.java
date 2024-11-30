@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.AreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
@@ -34,9 +35,6 @@ public class Door extends AreaEntity{
         this.extraCells = extraCells;
     }
 
-    //L'énoncé indique de faire un deuxième constructeur qui prend toutes le Cell qu'occupent la Door au moyen
-    // d'une ellipse mais jsp cmt faire.
-    //J ai rajouter une liste de coordonne pour les extras et ca ma l aire bon.
 
 
     public List<DiscreteCoordinates> getCurrentCells(){
@@ -48,8 +46,13 @@ public class Door extends AreaEntity{
         return currentCells;
     }
 
+    public String getArrivalArea(){ return arrivalArea;}
+    public boolean isOn() {
+        return key.isOn();
+    }
+
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        //à remplir
+        ((ICoopInteractionVisitor) v). interactWith (this, isCellInteraction );
     }
 
     public boolean isCellInteractable(){ return true;}

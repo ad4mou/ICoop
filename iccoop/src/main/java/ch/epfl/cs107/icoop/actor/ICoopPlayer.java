@@ -1,6 +1,8 @@
 package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.KeyBindings;
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
@@ -33,26 +35,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private OrientedAnimation animation;
 
     /**
-     * @param owner (Area) area to which the player belong
-     * @param orientation (Orientation) the initial orientation of the player
-     * @param coordinates (DiscreteCoordinates) the initial position in the grid
-     * @param element indicates if it is Blue Player (True) or Red Player (False).
-     */
-
-    public ICoopPlayer(Area owner, Orientation orientation, DiscreteCoordinates coordinates, boolean element) {
-        super(owner, orientation, coordinates);
-        this.hp = 10;
-        element(element);
-
-        final Vector anchor = new Vector (0 , 0) ;
-        final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
-        animation = new OrientedAnimation ( prefix , ANIMATION_DURATION , this ,
-                anchor , orders , 4, 1, 2, 16 , 32 ,
-                true );
-        resetMotion();
-    }
-
-    /**
      *
      * @param a : True stands for water, False for Fire.
      */
@@ -71,6 +53,26 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             keys = KeyBindings.RED_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player";
         }
+    }
+
+    /**
+     * @param owner (Area) area to which the player belong
+     * @param orientation (Orientation) the initial orientation of the player
+     * @param coordinates (DiscreteCoordinates) the initial position in the grid
+     * @param element indicates if it is Blue Player (True) or Red Player (False).
+     */
+
+    public ICoopPlayer(Area owner, Orientation orientation, DiscreteCoordinates coordinates, boolean element) {
+        super(owner, orientation, coordinates);
+        this.hp = 10;
+        element(element);
+
+        final Vector anchor = new Vector (0 , 0) ;
+        final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
+        animation = new OrientedAnimation ( prefix , ANIMATION_DURATION , this ,
+                anchor , orders , 4, 1, 2, 16 , 32 ,
+                true );
+        resetMotion();
     }
 
     /**
@@ -95,6 +97,12 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         super.update(deltaTime);
     }
 
+    /**
+     * Orientate and Move this player in the given orientation if the given button is down
+     *
+     * @param orientation (Orientation): given orientation, not null
+     * @param b           (Button): button corresponding to the given orientation, not null
+     */
     private void moveIfPressed(Orientation orientation, Button b) {
         if (b.isDown()) {
             if (!isDisplacementOccurs()) {
@@ -112,6 +120,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         animation.draw(canvas);
     }
 
+    @Override
+    public void interactWith(Interactable other, boolean isCellInteraction){
+
+    }
 
     @Override
     public boolean takeCellSpace() {
@@ -134,16 +146,22 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
     @Override
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
+    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
+        ((ICoopInteractionVisitor) v). interactWith (this, isCellInteraction );
+    }
+
+    private class ICoopPlayerInteractionHandler implements ICoopInteractionVisitor {
+
+        public void interactWith(Door other, boolean isCellInteraction) {
+            if (other.isOn()) {
+                leaveArea();
+                setOwnerArea(other.getArrivalArea());
+
+            }
+        }
 
     }
 
-    /**
-     * Orientate and Move this player in the given orientation if the given button is down
-     *
-     * @param orientation (Orientation): given orientation, not null
-     * @param b           (Button): button corresponding to the given orientation, not null
-     */
 
 
     /**
@@ -187,20 +205,17 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
     @Override
-    public boolean wantsViewInteraction() {
-        return true;
+    public boolean wantsViewInteraction() { // c'est OK pour useItem().
+        Keyboard keyboard = getOwnerArea().getKeyboard();
+        return keyboard.get(keys.useItem()).isDown();
     }
 
     @Override
-    public boolean wantsCellInteraction() {
-        return true; // Il faut rajoiuetr USe item masi j y arrive aps
-    }
+    public boolean wantsCellInteraction() {return true;}
 
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
-
-        return Collections.singletonList
-                (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
+        return Collections.singletonList (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
     }
 }
 

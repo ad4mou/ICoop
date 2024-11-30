@@ -37,6 +37,11 @@ public class ICoop extends AreaGame {
         addArea(areasInAreaType[1]);
     }
 
+    public Area getArea(String areaName) {
+        int index = aerasindexOf()
+
+    }
+
     /**
      * @param window (Window): display context. Not null
      * @param fileSystem (FileSystem): given file system. Not null
@@ -78,27 +83,30 @@ public class ICoop extends AreaGame {
         ICoopArea area = (ICoopArea) setCurrentArea(areaKey, true);
         DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
         DiscreteCoordinates [] arrivalCoordinates = new DiscreteCoordinates[2];
+        doors = new Door[3];
 
         // reste à faire le constructeur qui prend en paramètre toutes les coordonnees de la Door avec getCurrentCells().
         //Je pense aue c'est bon mais juste pour etre sur, c bien comme ca ou iol fallait faire d une autre manier ???
-        arrivalCoordinates[0] = new DiscreteCoordinates(1,12); arrivalCoordinates[1] = new DiscreteCoordinates(1,5);
-        List<DiscreteCoordinates> extraCells0 = new ArrayList<>();
-        extraCells0.add(new DiscreteCoordinates(19,16));
-        List<DiscreteCoordinates> extraCells1 = new ArrayList<>();
-        extraCells1.add(new DiscreteCoordinates(0,13));
-        extraCells1.add(new DiscreteCoordinates(0,12));
-        extraCells1.add(new DiscreteCoordinates(0,11));
-        extraCells1.add(new DiscreteCoordinates(0,10));
-        List<DiscreteCoordinates> extraCells2 = new ArrayList<>();
-        extraCells2.add(new DiscreteCoordinates(0,7));
-        extraCells2.add(new DiscreteCoordinates(0,6));
-        extraCells2.add(new DiscreteCoordinates(0,5));
-        extraCells2.add(new DiscreteCoordinates(0,4));
-        doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, areasInAreaType[0], new DiscreteCoordinates(19,15), extraCells0);
 
+        arrivalCoordinates[0] = new DiscreteCoordinates(1,12); arrivalCoordinates[1] = new DiscreteCoordinates(1,5);
+
+        List<DiscreteCoordinates> extraCells = new ArrayList<>();
+        extraCells.add(new DiscreteCoordinates(19,16));
+        doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, areasInAreaType[0],
+                new DiscreteCoordinates(19,15), extraCells);
+
+        extraCells.clear();
+        extraCells.add(new DiscreteCoordinates(0,13)); extraCells.add(new DiscreteCoordinates(0,12));
+        extraCells.add(new DiscreteCoordinates(0,11)); extraCells.add(new DiscreteCoordinates(0,10));
         arrivalCoordinates[0] = new DiscreteCoordinates(18,16); arrivalCoordinates[1] = new DiscreteCoordinates(18,15);
-        doors[1] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1], new DiscreteCoordinates(0,14), extraCells1);
-        doors[2] = new Door( "Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1], new DiscreteCoordinates(0,8), extraCells2);
+        doors[1] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
+                new DiscreteCoordinates(0,14), extraCells);
+
+        extraCells.clear();
+        extraCells.add(new DiscreteCoordinates(0,7)); extraCells.add(new DiscreteCoordinates(0,6));
+        extraCells.add(new DiscreteCoordinates(0,5)); extraCells.add(new DiscreteCoordinates(0,4));
+        doors[2] = new Door( "Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
+                                new DiscreteCoordinates(0,8), extraCells);
 
         player = new ICoopPlayer(area, Orientation.DOWN, coords, false);
         player.enterArea(area, coords);
