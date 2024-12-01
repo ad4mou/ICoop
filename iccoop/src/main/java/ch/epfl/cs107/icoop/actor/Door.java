@@ -59,7 +59,14 @@ public class Door extends AreaEntity {
 
     public String getArrivalArea(){ return arrivalArea;}
 
-    public DiscreteCoordinates getArrivalCoordinates(){ return arrivalCoordinates[0];}
+    public DiscreteCoordinates getArrivalCoordinates(boolean element) {
+        if (element) {
+            return arrivalCoordinates[1];
+        } else {
+            return arrivalCoordinates[0];
+        }
+    }
+
 
 
     public boolean isOn() {

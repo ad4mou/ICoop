@@ -51,8 +51,7 @@ public final class ICoop extends AreaGame {
     public boolean begin(Window window, FileSystem fileSystem) {
         if (super.begin(window, fileSystem)) {
             createAreas();
-            areaIndex = 0;
-            initArea(areas[areaIndex]);
+            initArea();
             return true;
         }
         return false;
@@ -63,24 +62,18 @@ public final class ICoop extends AreaGame {
      */
      @Override
      public void update(float deltaTime) {
+         Door passingDoor;
          if (player.changeArea()){
-            player.leaveArea();
-            setCurrentArea(player.getPassingDoor().getArrivalArea(), true);
-            player2.leaveArea();
-            player.enterArea(getCurrentArea(), player.getPassingDoor().getArrivalCoordinates());
-            player2.enterArea(getCurrentArea(), player.getPassingDoor().getArrivalCoordinates());
-            }
+             passingDoor = player.getPassingDoor();
+             changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+         }
          else if (player2.changeArea()) {
-             player2.leaveArea();
-             setCurrentArea(player2.getPassingDoor().getArrivalArea(), true);
-             player.leaveArea();
-             player.enterArea(getCurrentArea(), player2.getPassingDoor().getArrivalCoordinates());
-             player2.enterArea(getCurrentArea(), player2.getPassingDoor().getArrivalCoordinates());}
-
-
-
-
+            passingDoor = player2.getPassingDoor();
+            changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+         }
+         super.update(deltaTime);
     }
+
     public float max (float a, float b) {
         if (a < b) return b;
         else return a;
@@ -99,55 +92,59 @@ public final class ICoop extends AreaGame {
     }
 
 
-    private void initArea(String areaKey) {
-        ICoopArea area = (ICoopArea) setCurrentArea(areaKey, true);
-        DiscreteCoordinates [] arrivalCoordinates = new DiscreteCoordinates[2];
+    private void initArea() {
+        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
+
+        DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
         doors = new Door[3];
 
-        arrivalCoordinates[0] = new DiscreteCoordinates(1,12); arrivalCoordinates[1] = new DiscreteCoordinates(1,5);
+        arrivalCoordinates[0] = new DiscreteCoordinates(1, 12);
+        arrivalCoordinates[1] = new DiscreteCoordinates(1, 5);
         List<DiscreteCoordinates> extraCells = new ArrayList<>();
-        extraCells.add(new DiscreteCoordinates(19,16));
+        extraCells.add(new DiscreteCoordinates(19, 16));
         doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, areasInAreaType[0],
-                new DiscreteCoordinates(19,15), extraCells);
+                new DiscreteCoordinates(19, 15), extraCells);
 
         extraCells.clear();
-        extraCells.add(new DiscreteCoordinates(0,13)); extraCells.add(new DiscreteCoordinates(0,12));
-        extraCells.add(new DiscreteCoordinates(0,11)); extraCells.add(new DiscreteCoordinates(0,10));
-        arrivalCoordinates[0] = new DiscreteCoordinates(18,16); arrivalCoordinates[1] = new DiscreteCoordinates(18,15);
+        extraCells.add(new DiscreteCoordinates(0, 13)); extraCells.add(new DiscreteCoordinates(0, 12));
+        extraCells.add(new DiscreteCoordinates(0, 11)); extraCells.add(new DiscreteCoordinates(0, 10));
+        arrivalCoordinates[0] = new DiscreteCoordinates(18, 16);
+        arrivalCoordinates[1] = new DiscreteCoordinates(18, 15);
         doors[1] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
-                new DiscreteCoordinates(0,14), extraCells);
+                new DiscreteCoordinates(0, 14), extraCells);
 
         extraCells.clear();
-        extraCells.add(new DiscreteCoordinates(0,7)); extraCells.add(new DiscreteCoordinates(0,6));
-        extraCells.add(new DiscreteCoordinates(0,5)); extraCells.add(new DiscreteCoordinates(0,4));
-        doors[2] = new Door( "Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
-                                new DiscreteCoordinates(0,8), extraCells);
+        extraCells.add(new DiscreteCoordinates(0, 7)); extraCells.add(new DiscreteCoordinates(0, 6));
+        extraCells.add(new DiscreteCoordinates(0, 5)); extraCells.add(new DiscreteCoordinates(0, 4));
+        doors[2] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
+                new DiscreteCoordinates(0, 8), extraCells);
 
         for (Door door : doors) {
-            if (door.getBelongingArea()==getCurrentArea()) {
+            if (door.getBelongingArea() instanceof Spawn) {
                 door.enterArea(door.getBelongingArea(), door.getCurrentMainCellCoordinates());
             }
         }
 
 
-        DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
-        player = new ICoopPlayer(area, Orientation.DOWN, coords, false);
-        player2 = new ICoopPlayer(area, Orientation.DOWN, coords, true);
-        player.enterArea(area, coords);
-        player2.enterArea(area, coords);
+        DiscreteCoordinates [] coords = new DiscreteCoordinates[2];
+        coords [0] =area.getPlayerSpawnPosition(false);  coords [1] = area.getPlayerSpawnPosition(true);
+
+        player = new ICoopPlayer(area, Orientation.DOWN, coords[0] , false);
+        player2 = new ICoopPlayer(area, Orientation.DOWN, coords[1], true);
+
+        player.enterArea(area, coords[0]);
+        player2.enterArea(area, coords[1]);
     }
 
-    /**
-     * switches from one area to the other
-     * the player is healed when moving to a new area
-     */
-    private void switchArea() {
+
+    private void changeArea(String areaKey, DiscreteCoordinates playerSpawnPosition, DiscreteCoordinates player2SpawnPosition) {
         player.leaveArea();
-        areaIndex = (areaIndex == 0) ? 1 : 0;
-        ICoopArea currentArea = (ICoopArea) setCurrentArea(areas[areaIndex], false);
-        player.enterArea(currentArea, currentArea.getPlayerSpawnPosition(false));
-        player.strengthen();
+        player2.leaveArea();
+        ICoopArea currentArea = (ICoopArea) setCurrentArea(areaKey, true);
+        player.enterArea(currentArea, playerSpawnPosition);
+        player2.enterArea(currentArea, player2SpawnPosition);
     }
+
 
 }
 

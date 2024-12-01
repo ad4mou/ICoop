@@ -107,9 +107,7 @@ public class ICoopBehavior extends AreaBehavior {
 
         @Override
         public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-            if (v == null){
-
-            }
+            if (v == null){}
             else {
                 ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
             }
