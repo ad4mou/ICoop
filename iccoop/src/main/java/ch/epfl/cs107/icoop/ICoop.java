@@ -11,6 +11,7 @@ import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Window;
 
@@ -23,6 +24,7 @@ public final class ICoop extends AreaGame {
     private final String[] areas = {"Spawn","OrbWay"};
     private Area[] areasInAreaType;
     private ICoopPlayer player;
+    private ICoopPlayer player2;
     private Door[] doors;
     private int areaIndex;
 
@@ -64,10 +66,24 @@ public final class ICoop extends AreaGame {
          if (player.changeArea()){
             player.leaveArea();
             setCurrentArea(player.getPassingDoor().getArrivalArea(), true);
+            player2.leaveArea();
             player.enterArea(getCurrentArea(), player.getPassingDoor().getArrivalCoordinates());
-        }
-         super.update(deltaTime);
+            player2.enterArea(getCurrentArea(), player.getPassingDoor().getArrivalCoordinates());
+            }
+         else if (player2.changeArea()) {
+             player2.leaveArea();
+             setCurrentArea(player2.getPassingDoor().getArrivalArea(), true);
+             player.leaveArea();
+             player.enterArea(getCurrentArea(), player2.getPassingDoor().getArrivalCoordinates());
+             player2.enterArea(getCurrentArea(), player2.getPassingDoor().getArrivalCoordinates());}
 
+
+
+
+    }
+    public float max (float a, float b) {
+        if (a < b) return b;
+        else return a;
     }
 
     //@Override
@@ -116,7 +132,9 @@ public final class ICoop extends AreaGame {
 
         DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
         player = new ICoopPlayer(area, Orientation.DOWN, coords, false);
+        player2 = new ICoopPlayer(area, Orientation.DOWN, coords, true);
         player.enterArea(area, coords);
+        player2.enterArea(area, coords);
     }
 
     /**

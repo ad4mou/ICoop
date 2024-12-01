@@ -4,6 +4,7 @@ import ch.epfl.cs107.icoop.ICoopBehavior;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
+import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Window;
 
 /*
@@ -45,6 +46,14 @@ public abstract class ICoopArea extends Area {
     @Override
     public final float getCameraScaleFactor() {
         return cameraScaleFactor;
+    }
+    public float max (float a, float b) {
+        if (a < b) return b;
+        else return a;
+    }
+    public float setCameraScaleFactor(Vector positionPlayerA, Vector positionPlayerB) {
+        float c = max(DEFAULT_SCALE_FACTOR, (float)(DEFAULT_SCALE_FACTOR * 0.75 + positionPlayerA.sub(positionPlayerB).getLength()/ 2));
+        return c;
     }
 
     @Override
