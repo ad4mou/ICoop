@@ -61,7 +61,7 @@ public class ICoopBehavior extends AreaBehavior {
     }
 
 
-    public class ICoopCell extends Cell implements ICoopInteractionVisitor {
+    public class ICoopCell extends Cell {
         /// Type of the cell following the enum
         private final ICoopCellType type;
 

@@ -89,9 +89,6 @@ public final class ICoop extends AreaGame {
         DiscreteCoordinates [] arrivalCoordinates = new DiscreteCoordinates[2];
         doors = new Door[3];
 
-        // reste à faire le constructeur qui prend en paramètre toutes les coordonnees de la Door avec getCurrentCells().
-        //Je pense aue c'est bon mais juste pour etre sur, c bien comme ca ou iol fallait faire d une autre manier ???
-
         arrivalCoordinates[0] = new DiscreteCoordinates(1,12); arrivalCoordinates[1] = new DiscreteCoordinates(1,5);
 
         List<DiscreteCoordinates> extraCells = new ArrayList<>();

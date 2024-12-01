@@ -15,7 +15,7 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public class Door extends AreaEntity implements ICoopInteractionVisitor {
+public class Door extends AreaEntity {
     private String arrivalArea;
     private DiscreteCoordinates[] arrivalCoordinates;
     private Logic key;

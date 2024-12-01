@@ -25,7 +25,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor, ICoopInteractionVisitor {
+public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor {
 
     private final static int MOVE_DURATION = 8;
     final static int ANIMATION_DURATION = 4;
@@ -36,7 +36,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private OrientedAnimation animation;
     private boolean changeArea = false;
     private Door passingDoor;
-    private ICoopPlayerInteractionHandler handler;
+    private final ICoopPlayerInteractionHandler handler = new  ICoopPlayerInteractionHandler();
 
     /**
      *
