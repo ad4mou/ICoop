@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop;
 
 
+import ch.epfl.cs107.icoop.actor.CenterOfMass;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.ICoopPlayer;
 import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
@@ -8,15 +9,14 @@ import ch.epfl.cs107.icoop.icoop.area.OrbWay;
 import ch.epfl.cs107.icoop.icoop.area.Spawn;
 import ch.epfl.cs107.play.areagame.AreaGame;
 import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.Positionable;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Window;
-
-import java.util.ArrayList;
-import java.util.List;
 
 
 public final class ICoop extends AreaGame {
@@ -27,6 +27,9 @@ public final class ICoop extends AreaGame {
     private ICoopPlayer player2;
     private Door[] doors;
     private int areaIndex;
+    private Actor cOM;
+    private Vector p1;
+    private Vector p2;
 
 
     /**
@@ -52,9 +55,13 @@ public final class ICoop extends AreaGame {
         if (super.begin(window, fileSystem)) {
             createAreas();
             initArea();
+            centerCamera(cOM);
             return true;
+
+
         }
         return false;
+
     }
 
     /**
@@ -72,6 +79,8 @@ public final class ICoop extends AreaGame {
             changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
          }
          super.update(deltaTime);
+
+
     }
 
     public float max (float a, float b) {
@@ -124,6 +133,8 @@ public final class ICoop extends AreaGame {
 
         player.enterArea(area, coords[0]);
         player2.enterArea(area, coords[1]);
+        cOM = new CenterOfMass(player,player2);
+        area.setCameraScaleFactor(player,player2);
 
     }
 
@@ -139,6 +150,9 @@ public final class ICoop extends AreaGame {
         }
         player.enterArea(currentArea, playerSpawnPosition);
         player2.enterArea(currentArea, player2SpawnPosition);
+    }
+    public void centerCamera(Actor CenterOfMass) {
+        getCurrentArea().setViewCandidate(CenterOfMass);
     }
 
 
