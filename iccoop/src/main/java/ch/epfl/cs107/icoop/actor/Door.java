@@ -55,14 +55,13 @@ public class Door extends AreaEntity implements ICoopInteractionVisitor {
     public boolean isOn() {
         return key.isOn();
     }
-    public Area getArea(String areaName) {
-        return null; //J y arrive pas. J arrive pas a transorme le arrival area en un area
-    }
 
 
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
+        if (v==null);
+        else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
+
 
     public boolean isCellInteractable(){ return true;}
 

@@ -36,6 +36,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private OrientedAnimation animation;
     private boolean changeArea = false;
     private Door passingDoor;
+    private ICoopPlayerInteractionHandler handler;
 
     /**
      *
@@ -133,7 +134,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
-        other.acceptInteraction((AreaInteractionVisitor)other, isCellInteraction );
+        other.acceptInteraction(handler, isCellInteraction );
     }
 
     @Override
@@ -158,7 +159,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+        if (v==null);
+        else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
 
     private class ICoopPlayerInteractionHandler implements ICoopInteractionVisitor {
@@ -167,8 +169,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             if (other.isOn()) {
                 changeArea = true;
                 passingDoor = other;
-                leaveArea();
-                enterArea();
             }
         }
     }

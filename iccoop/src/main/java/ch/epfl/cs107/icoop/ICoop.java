@@ -61,12 +61,13 @@ public final class ICoop extends AreaGame {
      */
      @Override
      public void update(float deltaTime) {
-        if (player.changeArea()){
+         if (player.changeArea()){
             player.leaveArea();
-            setCurrentArea(player.getPassingDoor().getArrivalArea(), false);
+            setCurrentArea(player.getPassingDoor().getArrivalArea(), true);
             player.enterArea(getCurrentArea(), player.getPassingDoor().getArrivalCoordinates());
         }
          super.update(deltaTime);
+
     }
 
     //@Override

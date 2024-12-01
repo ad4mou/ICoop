@@ -56,13 +56,12 @@ public class ICoopBehavior extends AreaBehavior {
                     return ict;
             }
             // When you add a new color, you can print the int value here before assign it to a type
-            System.out.println(type);
             return NULL;
         }
     }
 
 
-    private class ICoopCell extends Cell implements ICoopInteractionVisitor {
+    public class ICoopCell extends Cell implements ICoopInteractionVisitor {
         /// Type of the cell following the enum
         private final ICoopCellType type;
 
@@ -108,7 +107,12 @@ public class ICoopBehavior extends AreaBehavior {
 
         @Override
         public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-            ((ICoopInteractionVisitor)v).interactWith(this, isCellInteraction );
+            if (v == null){
+
+            }
+            else {
+                ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
+            }
         }
 
     }
