@@ -20,7 +20,7 @@ public class Door extends AreaEntity {
     private String arrivalArea;
     private DiscreteCoordinates[] arrivalCoordinates;
     private Logic key;
-    private List<DiscreteCoordinates> extraCells;
+    private ArrayList<DiscreteCoordinates> extraCells = new ArrayList<>();
 
     public Door(String arrivalArea, Logic key, DiscreteCoordinates[] arrivalCoordinates,
                 Area belongingArea, DiscreteCoordinates mainCell) {
@@ -31,10 +31,13 @@ public class Door extends AreaEntity {
         this.key = key;
     }
     public Door(String arrivalArea, Logic key, DiscreteCoordinates[] arrivalCoordinates,
-                Area belongingArea, DiscreteCoordinates mainCell, List<DiscreteCoordinates> extraCells) {
-
+                Area belongingArea, DiscreteCoordinates mainCell, DiscreteCoordinates ... extraCells) {
         this(arrivalArea, key, arrivalCoordinates, belongingArea,mainCell);
-        this.extraCells = extraCells;
+        for (DiscreteCoordinates c : extraCells) {
+            this.extraCells.add(c);
+
+        }
+
     }
 
     public void enterArea(Area area, DiscreteCoordinates position) {
@@ -49,7 +52,7 @@ public class Door extends AreaEntity {
 
 
     public List<DiscreteCoordinates> getCurrentCells(){
-        List<DiscreteCoordinates> currentCells = new ArrayList<>();
+        ArrayList<DiscreteCoordinates> currentCells = new ArrayList<>();
         currentCells.add(getCurrentMainCellCoordinates());
         if (extraCells != null) {
             currentCells.addAll(extraCells);

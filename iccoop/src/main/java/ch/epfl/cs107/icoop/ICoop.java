@@ -100,31 +100,20 @@ public final class ICoop extends AreaGame {
 
         arrivalCoordinates[0] = new DiscreteCoordinates(1, 12);
         arrivalCoordinates[1] = new DiscreteCoordinates(1, 5);
-        List<DiscreteCoordinates> extraCells = new ArrayList<>();
-        extraCells.add(new DiscreteCoordinates(19, 16));
         doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, areasInAreaType[0],
-                new DiscreteCoordinates(19, 15), extraCells);
+                new DiscreteCoordinates(19, 15),new DiscreteCoordinates(19,16) );
 
-        extraCells.clear();
-        extraCells.add(new DiscreteCoordinates(0, 13)); extraCells.add(new DiscreteCoordinates(0, 12));
-        extraCells.add(new DiscreteCoordinates(0, 11)); extraCells.add(new DiscreteCoordinates(0, 10));
         arrivalCoordinates[0] = new DiscreteCoordinates(18, 16);
         arrivalCoordinates[1] = new DiscreteCoordinates(18, 15);
         doors[1] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
-                new DiscreteCoordinates(0, 14), extraCells);
+                new DiscreteCoordinates(0, 14),new DiscreteCoordinates(0, 13), new DiscreteCoordinates(0,12),
+                new DiscreteCoordinates(0,11), new DiscreteCoordinates(0,10));
 
-        extraCells.clear();
-        extraCells.add(new DiscreteCoordinates(0, 7)); extraCells.add(new DiscreteCoordinates(0, 6));
-        extraCells.add(new DiscreteCoordinates(0, 5)); extraCells.add(new DiscreteCoordinates(0, 4));
         doors[2] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
-                new DiscreteCoordinates(0, 8), extraCells);
+                new DiscreteCoordinates(0, 8),  new DiscreteCoordinates(0,7), new DiscreteCoordinates(0,6),
+                new DiscreteCoordinates(0,5), new DiscreteCoordinates(0,4));
 
-        for (Door door : doors) {
-            if (door.getBelongingArea() instanceof Spawn) {
-                door.enterArea(door.getBelongingArea(), door.getCurrentMainCellCoordinates());
-            }
-        }
-
+        doors[0].enterArea(doors[0].getBelongingArea(), doors[0].getCurrentMainCellCoordinates());
 
         DiscreteCoordinates [] coords = new DiscreteCoordinates[2];
         coords [0] =area.getPlayerSpawnPosition(false);  coords [1] = area.getPlayerSpawnPosition(true);
@@ -134,6 +123,7 @@ public final class ICoop extends AreaGame {
 
         player.enterArea(area, coords[0]);
         player2.enterArea(area, coords[1]);
+
     }
 
 
