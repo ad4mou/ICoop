@@ -85,14 +85,19 @@ public class ICoopBehavior extends AreaBehavior {
         @Override
         protected boolean canEnter(Interactable entity) {
 
+            if (takeCellSpace()) return false;
             // Check if there is an actor that cannot be walked on in the cell.
             for (Interactable interactable : entities) {
                 if (interactable.takeCellSpace()){
                     return false;
                 }
-
             }
             return true;
+        }
+
+        @Override
+        public boolean takeCellSpace() {
+            return !(type.canWalk);
         }
 
         @Override
