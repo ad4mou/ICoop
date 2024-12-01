@@ -85,12 +85,10 @@ public final class ICoop extends AreaGame {
 
     private void initArea(String areaKey) {
         ICoopArea area = (ICoopArea) setCurrentArea(areaKey, true);
-        DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
         DiscreteCoordinates [] arrivalCoordinates = new DiscreteCoordinates[2];
         doors = new Door[3];
 
         arrivalCoordinates[0] = new DiscreteCoordinates(1,12); arrivalCoordinates[1] = new DiscreteCoordinates(1,5);
-
         List<DiscreteCoordinates> extraCells = new ArrayList<>();
         extraCells.add(new DiscreteCoordinates(19,16));
         doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, areasInAreaType[0],
@@ -109,6 +107,14 @@ public final class ICoop extends AreaGame {
         doors[2] = new Door( "Spawn", Logic.TRUE, arrivalCoordinates, areasInAreaType[1],
                                 new DiscreteCoordinates(0,8), extraCells);
 
+        for (Door door : doors) {
+            if (door.getBelongingArea()==getCurrentArea()) {
+                door.enterArea(door.getBelongingArea(), door.getCurrentMainCellCoordinates());
+            }
+        }
+
+
+        DiscreteCoordinates coords = area.getPlayerSpawnPosition(false);
         player = new ICoopPlayer(area, Orientation.DOWN, coords, false);
         player.enterArea(area, coords);
     }

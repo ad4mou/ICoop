@@ -7,6 +7,7 @@ import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 
 import java.util.ArrayList;
@@ -35,6 +36,15 @@ public class Door extends AreaEntity {
         this(arrivalArea, key, arrivalCoordinates, belongingArea,mainCell);
         this.extraCells = extraCells;
     }
+
+    public void enterArea(Area area, DiscreteCoordinates position) {
+
+        area.registerActor(this);
+        setCurrentPosition(position.toVector());
+    }
+
+    public Area getBelongingArea() {return getOwnerArea();}
+
 
 
 
