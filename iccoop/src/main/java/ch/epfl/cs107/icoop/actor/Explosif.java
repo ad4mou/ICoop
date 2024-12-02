@@ -1,11 +1,13 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.AreaEntity;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.area.AreaBehavior;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
+import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -20,12 +22,12 @@ import static ch.epfl.cs107.icoop.actor.ICoopPlayer.ANIMATION_DURATION;
 public class Explosif extends AreaEntity implements Interactor {
 
     private int timer;
-    private boolean isActivated;
+    private boolean isActivated = false;
     private boolean hasExploded;
+
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
         super(area, orientation, coords);
         this.timer = timer;
-        this.isActivated = false;
         this.hasExploded = false;
     }
     @Override
@@ -34,6 +36,7 @@ public class Explosif extends AreaEntity implements Interactor {
             timer--;
             if (timer <= 0) {
                 explode();
+                hasExploded = true;
             }
         }
     }
@@ -41,11 +44,11 @@ public class Explosif extends AreaEntity implements Interactor {
     private void explode() {
         hasExploded = true;
         playExplosionAnimation();
-        //destroyAdjacentRocks();
-        //disappear();
+        destroyAdjacentRocks();
+        disappear();
     }
 
-    /*private void destroyAdjacentRocks() {
+    private void destroyAdjacentRocks() {
         // Obtenir les cellules adjacentes
         List<DiscreteCoordinates> adjacentCells = getFieldOfViewCells();
 
@@ -59,7 +62,7 @@ public class Explosif extends AreaEntity implements Interactor {
                 obstacle.destroy();
             }
         }
-    }*/
+    }
     private void playExplosionAnimation() {
         if (!hasExploded) {
             new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
@@ -79,11 +82,11 @@ public class Explosif extends AreaEntity implements Interactor {
         List<DiscreteCoordinates> fieldOfView = new ArrayList<>();
         DiscreteCoordinates position = getCurrentMainCellCoordinates();
 
-        // Ajouter les 4 cellules adjacentes (haut, bas, gauche, droite)
-        fieldOfView.add(new DiscreteCoordinates(position.x + 1, position.y)); // Droite
-        fieldOfView.add(new DiscreteCoordinates(position.x - 1, position.y)); // Gauche
-        fieldOfView.add(new DiscreteCoordinates(position.x, position.y + 1)); // Haut
-        fieldOfView.add(new DiscreteCoordinates(position.x, position.y - 1)); // Bas
+        // add the 4 cells close by (up, down, left and right)
+        fieldOfView.add(new DiscreteCoordinates(position.x + 1, position.y)); // Right
+        fieldOfView.add(new DiscreteCoordinates(position.x - 1, position.y)); // Left
+        fieldOfView.add(new DiscreteCoordinates(position.x, position.y + 1)); // Up
+        fieldOfView.add(new DiscreteCoordinates(position.x, position.y - 1)); // Down
 
         return fieldOfView;
     }
@@ -120,6 +123,16 @@ public class Explosif extends AreaEntity implements Interactor {
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
+        if (v==null);
+        else {
+            Interactor visitor = (Interactor) v;
+            if ((!hasExploded) && ( visitor.wantsViewInteraction())){
+                ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+            }
+            else if ((!hasExploded)&&(!isActivated)&&(visitor.wantsCellInteraction())) {
+                ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+            }
+        }
 
     }
 }
