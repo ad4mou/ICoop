@@ -1,9 +1,7 @@
 package ch.epfl.cs107.icoop;
 
 
-import ch.epfl.cs107.icoop.actor.CenterOfMass;
-import ch.epfl.cs107.icoop.actor.Door;
-import ch.epfl.cs107.icoop.actor.ICoopPlayer;
+import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.icoop.icoop.area.OrbWay;
 import ch.epfl.cs107.icoop.icoop.area.Spawn;
@@ -28,6 +26,8 @@ public final class ICoop extends AreaGame {
     private Door[] doors;
     private int areaIndex;
     private Actor cOM;
+    private Obstacle rock;
+    private Explosif bombe;
 
 
     /**
@@ -135,6 +135,13 @@ public final class ICoop extends AreaGame {
         player2.enterArea(area, coords[1]);
         cOM = new CenterOfMass(player,player2);
         area.setCameraScaleFactor(player,player2);
+        DiscreteCoordinates coordonne = new DiscreteCoordinates(11,10);
+        DiscreteCoordinates coordonne2 = new DiscreteCoordinates(10,10);
+
+        bombe = new Explosif(area,Orientation.UP,coordonne, 10);
+        rock = new Obstacle(area, Orientation.UP, coordonne2, "rock.1",true );
+
+
 
     }
 
