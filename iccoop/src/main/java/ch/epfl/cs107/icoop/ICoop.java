@@ -28,8 +28,6 @@ public final class ICoop extends AreaGame {
     private Door[] doors;
     private int areaIndex;
     private Actor cOM;
-    private Vector p1;
-    private Vector p2;
 
 
     /**
