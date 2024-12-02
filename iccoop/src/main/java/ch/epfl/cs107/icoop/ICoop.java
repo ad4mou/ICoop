@@ -76,6 +76,8 @@ public final class ICoop extends AreaGame {
             passingDoor = player2.getPassingDoor();
             changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
          }
+         ICoopArea area = (ICoopArea) getCurrentArea();
+         area.setCameraScaleFactor(player,player2);
          super.update(deltaTime);
 
 
