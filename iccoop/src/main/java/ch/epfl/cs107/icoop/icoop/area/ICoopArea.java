@@ -48,10 +48,12 @@ public abstract class ICoopArea extends Area {
     public final float getCameraScaleFactor() {
         return cameraScaleFactor;
     }
+
     public float max (float a, float b) {
         if (a < b) return b;
         else return a;
     }
+
     public void  setCameraScaleFactor(ICoopPlayer positionPlayerA, ICoopPlayer positionPlayerB) {
         Vector p1=positionPlayerA.getPosition();
         Vector p2=positionPlayerB.getPosition();
