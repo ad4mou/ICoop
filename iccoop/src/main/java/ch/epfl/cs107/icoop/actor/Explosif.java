@@ -12,23 +12,28 @@ import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import static ch.epfl.cs107.icoop.actor.ICoopPlayer.ANIMATION_DURATION;
-// j ai avance  masi quelque soucis : je n arirve pas a faire les exploisioisn mais sinon la redefiniton des fonctions devrai etre bonnes. DOnc si tu peux voir les ofrnctiosn sur les explsoiions.
+
 public class Explosif extends AreaEntity implements Interactor {
 
     private int timer;
     private boolean isActivated = false;
     private boolean hasExploded;
+    private Animation animation;
+    private boolean destroyAdjacentRocks;
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
         super(area, orientation, coords);
         this.timer = timer;
         this.hasExploded = false;
+        animation =  new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
+                ANIMATION_DURATION/2, true);
     }
     @Override
     public void update(float deltaTime) {
@@ -43,33 +48,35 @@ public class Explosif extends AreaEntity implements Interactor {
 
     private void explode() {
         hasExploded = true;
-        playExplosionAnimation();
-        destroyAdjacentRocks();
-        disappear();
+        destroyAdjacentRocks = true;
+        animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
+                32, ANIMATION_DURATION/7, false);
     }
 
-    private void destroyAdjacentRocks() {
-        // Obtenir les cellules adjacentes
-        List<DiscreteCoordinates> adjacentCells = getFieldOfViewCells();
+    public boolean hasExploded() { return hasExploded; }
 
-        // Parcourir chaque cellule adjacente
-        for (DiscreteCoordinates cell : adjacentCells) {
-            // Vérifier si un obstacle existe sur cette cellule
-            Obstacle obstacle = getObstacleAt(cell);
-
-            // Si un obstacle destructible est trouvé, le détruire
-            if (obstacle != null && obstacle.destructible) {
-                obstacle.destroy();
-            }
+    public boolean destroyAdjacentRocks() {
+        if (destroyAdjacentRocks){
+            destroyAdjacentRocks = false;
+            return true;
         }
+        else return false;
     }
-    private void playExplosionAnimation() {
-        if (!hasExploded) {
-            new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
-                    ANIMATION_DURATION/2, true);
-        }
-        else new Animation("icoop/explosion", 7, 1, 1, this , 32, 32,
-                ANIMATION_DURATION/7, false);
+
+
+
+    public void enterArea(Area area, DiscreteCoordinates position) {
+        area.registerActor(this);
+        setOwnerArea(area);
+        setCurrentPosition(position.toVector());
+    }
+
+    public void leaveArea() {
+        getOwnerArea().unregisterActor(this);
+    }
+
+    public void draw(Canvas canvas) {
+        animation.draw(canvas);
     }
 
     @Override
@@ -135,4 +142,5 @@ public class Explosif extends AreaEntity implements Interactor {
         }
 
     }
+
 }

@@ -1,9 +1,12 @@
 package ch.epfl.cs107.icoop;
 
+import ch.epfl.cs107.icoop.actor.Obstacle;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.AreaBehavior;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
+import ch.epfl.cs107.play.engine.actor.Entity;
+import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.window.Window;
 
 /*
@@ -99,6 +102,7 @@ public class ICoopBehavior extends AreaBehavior {
         public boolean takeCellSpace() {
             return !(type.canWalk);
         }
+
 
         @Override
         public boolean isCellInteractable() {

@@ -16,6 +16,8 @@ import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Window;
 
+import java.util.List;
+
 
 public final class ICoop extends AreaGame {
 
@@ -27,7 +29,7 @@ public final class ICoop extends AreaGame {
     private int areaIndex;
     private Actor cOM;
     private Obstacle rock;
-    private Explosif bombe;
+    private Explosif bomb;
 
 
     /**
@@ -76,6 +78,15 @@ public final class ICoop extends AreaGame {
             passingDoor = player2.getPassingDoor();
             changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
          }
+         if (bomb.destroyAdjacentRocks()){
+             List<DiscreteCoordinates> rocksToDestroy= bomb.getFieldOfViewCells();
+             for (DiscreteCoordinates a : rocksToDestroy){
+                 if (rock.getCurrentMainCellCoordinates().equals(a)) rock.destroy();
+             }
+         }
+         if (bomb.hasExploded()){bomb.leaveArea();}
+         if (rock.isDestroyed()){ rock.leaveArea();}
+
          ICoopArea area = (ICoopArea) getCurrentArea();
          area.setCameraScaleFactor(player,player2);
          super.update(deltaTime);
@@ -135,12 +146,13 @@ public final class ICoop extends AreaGame {
         player2.enterArea(area, coords[1]);
         cOM = new CenterOfMass(player,player2);
         area.setCameraScaleFactor(player,player2);
+
         DiscreteCoordinates coordonne = new DiscreteCoordinates(11,10);
         DiscreteCoordinates coordonne2 = new DiscreteCoordinates(10,10);
-
-        bombe = new Explosif(area,Orientation.UP,coordonne, 10);
-        rock = new Obstacle(area, Orientation.UP, coordonne2, "rock.1",true );
-
+        bomb = new Explosif(area,Orientation.UP,coordonne, 10);
+        rock = new Rocher(area, Orientation.UP, coordonne2 );
+        bomb.enterArea(getCurrentArea(),coordonne);
+        rock.enterArea(getCurrentArea(),coordonne2);
 
 
     }

@@ -15,14 +15,22 @@ import java.util.List;
 
 public class Obstacle extends AreaEntity {
 
-    Sprite sprite;
+    private Sprite sprite = new Sprite("rock.2", 1.f, 1.f, this);
+    private boolean destructible = false;
+    private boolean isDestroyed = false;;
 
 
-
-    public Obstacle(Area area, Orientation orientation, DiscreteCoordinates coords, String spriteName) {
+    public Obstacle(Area area, Orientation orientation, DiscreteCoordinates coords) {
         super(area, orientation, coords);
-        sprite = new Sprite(spriteName, 1.f, 1.f, this);
+    }
 
+    public void enterArea(Area area, DiscreteCoordinates position) {
+        area.registerActor(this);
+        setOwnerArea(area);
+        setCurrentPosition(position.toVector());
+    }
+    public void leaveArea() {
+        getOwnerArea().unregisterActor(this);
     }
 
     @Override
@@ -30,10 +38,21 @@ public class Obstacle extends AreaEntity {
         return List.of();
     }
 
+    public boolean getDestructible() { return destructible; }
+
+    public boolean isDestroyed() { return isDestroyed;}
+
+    public boolean setIsDestroyed(boolean isDestroyed) { return this.isDestroyed = isDestroyed;}
 
     @Override
     public boolean takeCellSpace() {
         return true;
+    }
+
+    public void destroy() {
+        if (destructible) {
+            isDestroyed = true;
+        }
     }
 
     @Override
