@@ -26,7 +26,7 @@ public class Explosif extends AreaEntity implements Interactor {
     private boolean isActivated = false;
     private boolean hasExploded;
     private Animation animation;
-    private boolean destroyAdjacentRocks;
+    private ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
         super(area, orientation, coords);
@@ -41,27 +41,21 @@ public class Explosif extends AreaEntity implements Interactor {
             timer--;
             if (timer <= 0) {
                 explode();
-                hasExploded = true;
             }
         }
     }
 
-    private void explode() {
+    public void activate() {isActivated = true;}
+
+
+    public void explode() {
         hasExploded = true;
-        destroyAdjacentRocks = true;
         animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
                 32, ANIMATION_DURATION/7, false);
     }
 
     public boolean hasExploded() { return hasExploded; }
 
-    public boolean destroyAdjacentRocks() {
-        if (destroyAdjacentRocks){
-            destroyAdjacentRocks = false;
-            return true;
-        }
-        else return false;
-    }
 
 
 
@@ -98,6 +92,12 @@ public class Explosif extends AreaEntity implements Interactor {
         return fieldOfView;
     }
 
+    private class ExplosifInteractionHandler implements ICoopInteractionVisitor {
+        public void interactWith(Rocher other, boolean isCellInteraction){
+            other.destroy();
+        }
+    }
+
     @Override
     public boolean wantsCellInteraction() {
         return timer == 0;
@@ -110,6 +110,7 @@ public class Explosif extends AreaEntity implements Interactor {
 
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
+        other.acceptInteraction(handler, isCellInteraction);
 
     }
 
@@ -132,13 +133,13 @@ public class Explosif extends AreaEntity implements Interactor {
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         if (v==null);
         else {
-            Interactor visitor = (Interactor) v;
-            if ((!hasExploded) && ( visitor.wantsViewInteraction())){
+
+            if ((!hasExploded) /*&& ( visitor.wantsViewInteraction())*/){
                 ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
             }
-            else if ((!hasExploded)&&(!isActivated)&&(visitor.wantsCellInteraction())) {
+            /*else if ((!hasExploded)&&(!isActivated)&&(visitor.wantsCellInteraction())) {
                 ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
-            }
+            }*/
         }
 
     }

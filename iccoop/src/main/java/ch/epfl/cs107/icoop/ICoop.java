@@ -78,12 +78,7 @@ public final class ICoop extends AreaGame {
             passingDoor = player2.getPassingDoor();
             changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
          }
-         if (bomb.destroyAdjacentRocks()){
-             List<DiscreteCoordinates> rocksToDestroy= bomb.getFieldOfViewCells();
-             for (DiscreteCoordinates a : rocksToDestroy){
-                 if (rock.getCurrentMainCellCoordinates().equals(a)) rock.destroy();
-             }
-         }
+
          if (bomb.hasExploded()){bomb.leaveArea();}
          if (rock.isDestroyed()){ rock.leaveArea();}
 
@@ -92,11 +87,6 @@ public final class ICoop extends AreaGame {
          super.update(deltaTime);
 
 
-    }
-
-    public float max (float a, float b) {
-        if (a < b) return b;
-        else return a;
     }
 
     //@Override

@@ -171,6 +171,9 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 passingDoor = other;
             }
         }
+        public void interactWith( Explosif other, boolean isCellInteraction) {
+            other.activate();
+        }
     }
 
 

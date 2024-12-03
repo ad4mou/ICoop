@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.AreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
@@ -11,7 +12,6 @@ import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.List;
-// ODnc j ai avanve masi j ai quelque soucis : au  niverau de l animation avec anchor ... donc si tu peux regarder.
 
 public class Obstacle extends AreaEntity {
 
@@ -42,12 +42,8 @@ public class Obstacle extends AreaEntity {
 
     public boolean isDestroyed() { return isDestroyed;}
 
-    public boolean setIsDestroyed(boolean isDestroyed) { return this.isDestroyed = isDestroyed;}
-
     @Override
-    public boolean takeCellSpace() {
-        return true;
-    }
+    public boolean takeCellSpace() {return true;}
 
     public void destroy() {
         if (destructible) {
@@ -65,8 +61,9 @@ public class Obstacle extends AreaEntity {
         return true;
     }
 
-    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
+        ((ICoopInteractionVisitor)v).interactWith (this,
+                isCellInteraction);
     }
 
     @Override
