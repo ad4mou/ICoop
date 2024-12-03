@@ -83,7 +83,7 @@ public class Explosif extends AreaEntity implements Interactor {
         List<DiscreteCoordinates> fieldOfView = new ArrayList<>();
         DiscreteCoordinates position = getCurrentMainCellCoordinates();
 
-        // add the 4 cells close by (up, down, left and right)
+        // ajoueter les 4 cells les plus proches
         fieldOfView.add(new DiscreteCoordinates(position.x + 1, position.y)); // Right
         fieldOfView.add(new DiscreteCoordinates(position.x - 1, position.y)); // Left
         fieldOfView.add(new DiscreteCoordinates(position.x, position.y + 1)); // Up
