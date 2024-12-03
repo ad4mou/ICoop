@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.ICoopBehavior;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
 import ch.epfl.cs107.play.engine.actor.Sprite;
@@ -7,6 +8,8 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
+
+import static ch.epfl.cs107.icoop.ICoopBehavior.ICoopCellType.ROCHER;
 
 /*
  *	Author:      Adam
@@ -24,6 +27,12 @@ public class Rocher extends Obstacle{
     public void draw(Canvas canvas){
         sprite.draw(canvas);
     }
+    @Override
+    public boolean takeCellSpace() {
+        return true; // Rocks take up cell space
+    }
+
+
 
 
 }

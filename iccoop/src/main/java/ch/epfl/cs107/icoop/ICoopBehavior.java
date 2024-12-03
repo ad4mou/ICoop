@@ -40,7 +40,7 @@ public class ICoopBehavior extends AreaBehavior {
         INTERACT ( -256 , true , true ) ,
         DOOR ( -195580 , true , true ) ,
         WALKABLE ( -1 , true , true ) ,
-        ROCK ( -16777204 , true , true ) ,
+        ROCHER ( -16777204 , true , true ) ,
         OBSTACLE ( -16723187 , true , true );
 
         final int type;

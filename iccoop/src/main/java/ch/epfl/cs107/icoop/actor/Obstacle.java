@@ -53,7 +53,7 @@ public class Obstacle extends AreaEntity {
 
     @Override
     public boolean isCellInteractable() {
-        return true;
+        return false;
     }
 
     @Override
@@ -63,7 +63,7 @@ public class Obstacle extends AreaEntity {
 
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor)v).interactWith (this,
-                isCellInteraction);
+                true);
     }
 
     @Override

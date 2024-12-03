@@ -27,6 +27,7 @@ public class Explosif extends AreaEntity implements Interactor {
     private boolean hasExploded;
     private Animation animation;
     private ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
+    private boolean hasLeftArea = false;
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
         super(area, orientation, coords);
@@ -37,13 +38,23 @@ public class Explosif extends AreaEntity implements Interactor {
     }
     @Override
     public void update(float deltaTime) {
-        if (isActivated && !hasExploded) {
-            timer--;
-            if (timer <= 0) {
-                explode();
+        if (isActivated) {
+            if (!hasExploded) {
+                timer--;
+                if (timer <= 0) {
+                    explode();
+                    // Trigger the explosion
+                }
+            } else {
+                disappear(); // Handle disappearance after explosion
             }
         }
     }
+    private void disappear() {
+        isActivated = false; // Deactivate the object
+        System.out.println("Object has disappeared.");
+    }
+
 
     public void activate() {isActivated = true;}
 
@@ -53,6 +64,7 @@ public class Explosif extends AreaEntity implements Interactor {
         animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
                 32, ANIMATION_DURATION/7, false);
     }
+
 
     public boolean hasExploded() { return hasExploded; }
 
@@ -66,7 +78,13 @@ public class Explosif extends AreaEntity implements Interactor {
     }
 
     public void leaveArea() {
-        getOwnerArea().unregisterActor(this);
+        if (!hasLeftArea) {
+            if (getOwnerArea() != null) {
+                getOwnerArea().unregisterActor(this); // Unregister the actor
+                setOwnerArea(null); // Clear the reference to the owner area
+            }
+            hasLeftArea = true;
+        }
     }
 
     public void draw(Canvas canvas) {
@@ -94,7 +112,11 @@ public class Explosif extends AreaEntity implements Interactor {
 
     private class ExplosifInteractionHandler implements ICoopInteractionVisitor {
         public void interactWith(Rocher other, boolean isCellInteraction){
-            other.destroy();
+            System.out.println("interactWith(Rocher) called for " + other);
+            if (isCellInteraction && other != null) {
+                other.destroy();
+                System.out.println("Rocher détruit à la position : " + other.getPosition()); // n est pas appele
+            }
         }
     }
 
@@ -111,6 +133,7 @@ public class Explosif extends AreaEntity implements Interactor {
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         other.acceptInteraction(handler, isCellInteraction);
+        System.out.println("testeé"); // si ca explose la fonction est biken appele
 
     }
 
@@ -137,7 +160,7 @@ public class Explosif extends AreaEntity implements Interactor {
             if ((!hasExploded) /*&& ( visitor.wantsViewInteraction())*/){
                 ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
             }
-            /*else if ((!hasExploded)&&(!isActivated)&&(visitor.wantsCellInteraction())) {
+            /*\else if ((!hasExploded)&&(!isActivated)&&(visitor.wantsCellInteraction())) {
                 ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
             }*/
         }
