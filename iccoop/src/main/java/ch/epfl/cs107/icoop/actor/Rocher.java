@@ -32,6 +32,7 @@ public class Rocher extends Obstacle{
             sprite.draw(canvas);
         }
     }
+
     @Override
     public boolean takeCellSpace() {
         return true; // Rocks take up cell space
