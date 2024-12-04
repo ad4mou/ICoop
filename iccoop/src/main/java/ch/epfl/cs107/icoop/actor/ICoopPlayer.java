@@ -3,6 +3,7 @@ package ch.epfl.cs107.icoop.actor;
 import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.KeyBindings;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
@@ -189,8 +190,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     /**
      * Leave an area by unregister this player
      */
-    public void leaveArea() {
-        getOwnerArea().unregisterActor(this);
+    public void leaveArea() {getOwnerArea().unregisterActor(this);
+
     }
 
     /**
@@ -239,6 +240,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         return Collections.singletonList (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
     }
+
 }
 
 

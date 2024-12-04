@@ -7,8 +7,13 @@ import ch.epfl.cs107.icoop.icoop.area.OrbWay;
 import ch.epfl.cs107.icoop.icoop.area.Spawn;
 import ch.epfl.cs107.play.areagame.AreaGame;
 import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.engine.Game;
 import ch.epfl.cs107.play.engine.actor.Actor;
+import ch.epfl.cs107.play.engine.actor.Entity;
+import ch.epfl.cs107.play.io.DefaultFileSystem;
 import ch.epfl.cs107.play.io.FileSystem;
+import ch.epfl.cs107.play.io.ResourceFileSystem;
+import ch.epfl.cs107.play.io.ResourcePath;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Positionable;
@@ -16,8 +21,11 @@ import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Keyboard;
 import ch.epfl.cs107.play.window.Window;
+import ch.epfl.cs107.play.window.swing.SwingWindow;
 
 import java.util.List;
+
+import static ch.epfl.cs107.Play.*;
 
 
 public final class ICoop extends AreaGame {
@@ -73,9 +81,11 @@ public final class ICoop extends AreaGame {
          Keyboard keyboard = getCurrentArea().getKeyboard();
 
          if (keyboard.get(KeyBindings.RESET_GAME).isDown()){
+             resetGame();
 
          }
          if (keyboard.get(KeyBindings.RESET_AREA).isDown()){
+             resetArea();
          }
 
 
@@ -177,6 +187,46 @@ public final class ICoop extends AreaGame {
     }
     public void centerCamera(Actor CenterOfMass) {
         getCurrentArea().setViewCandidate(CenterOfMass);
+    }
+    public void resetGame(){
+        begin(getWindow(),getFileSystem());
+        }
+    public void resetArea(){
+        ICoopArea area = (ICoopArea) getCurrentArea();
+        DiscreteCoordinates[] coords = new DiscreteCoordinates[2];
+        coords[0] = area.getPlayerSpawnPosition(false);
+        coords[1] = area.getPlayerSpawnPosition(true);
+
+        player.leaveArea();
+        player2.leaveArea();
+        area.begin(getWindow(),getFileSystem());
+
+        player.enterArea(area, coords[0]);
+        player2.enterArea(area, coords[1]);
+
+        if (getCurrentArea().equals(areasInAreaType[0])){
+            if (!bomb.hasExploded()) {
+                bomb.leaveArea();
+                DiscreteCoordinates bombPosition = new DiscreteCoordinates(11, 10);
+                bomb.enterArea(area, bombPosition);
+            }else {
+                DiscreteCoordinates coordonne = new DiscreteCoordinates(11,10);
+                bomb = new Explosif(area,Orientation.DOWN,coordonne, 50);
+                bomb.enterArea(getCurrentArea(),coordonne);
+            }
+            if (!rock.isDestroyed()) {
+                rock.leaveArea();
+                DiscreteCoordinates rockPosition = new DiscreteCoordinates(10, 10);
+                rock.enterArea(area, rockPosition);
+            }else {
+                DiscreteCoordinates coordonne2 = new DiscreteCoordinates(10,10);
+                rock = new Rocher(area, Orientation.DOWN, coordonne2 );
+                rock.enterArea(getCurrentArea(),coordonne2);
+            }
+        }
+        centerCamera(cOM);
+
+
     }
 
 
