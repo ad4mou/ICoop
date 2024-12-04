@@ -25,7 +25,9 @@ public class Rocher extends Obstacle{
     }
 
     public void draw(Canvas canvas){
-        sprite.draw(canvas);
+
+        if (isDestroyed()){}
+        else sprite.draw(canvas);
     }
     @Override
     public boolean takeCellSpace() {
