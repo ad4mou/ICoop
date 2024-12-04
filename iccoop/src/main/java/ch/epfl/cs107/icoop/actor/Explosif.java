@@ -64,7 +64,7 @@ public class Explosif extends AreaEntity implements Interactor {
     public void explode() {
         isExploding = true;
 
-        animation = new Animation("icoop/explosion", 7, 2, 2, this , 32,
+        animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
                 32, ANIMATION_DURATION/7, false);
     }
 
@@ -140,7 +140,8 @@ public class Explosif extends AreaEntity implements Interactor {
 
     @Override
     public boolean takeCellSpace() {
-        return false;
+        if (!isActivated) return false;
+        else return true;
     }
 
     @Override

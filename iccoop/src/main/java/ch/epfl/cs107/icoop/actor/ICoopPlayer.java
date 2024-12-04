@@ -92,10 +92,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         moveIfPressed(RIGHT, keyboard.get(keys.right()));
         moveIfPressed(DOWN, keyboard.get(keys.down()));
 
-        if (isDisplacementOccurs()){
+        if (isDisplacementOccurs()) {
             animation.update(deltaTime);
         }
-        else {
+        else{
             animation.reset();
         }
         super.update(deltaTime);

@@ -14,6 +14,7 @@ import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Positionable;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
+import ch.epfl.cs107.play.window.Keyboard;
 import ch.epfl.cs107.play.window.Window;
 
 import java.util.List;
@@ -69,6 +70,15 @@ public final class ICoop extends AreaGame {
      */
      @Override
      public void update(float deltaTime) {
+         Keyboard keyboard = getCurrentArea().getKeyboard();
+
+         if (keyboard.get(KeyBindings.RESET_GAME).isDown()){
+
+         }
+         if (keyboard.get(KeyBindings.RESET_AREA).isDown()){
+         }
+
+
          Door passingDoor;
          if (player.changeArea()){
              passingDoor = player.getPassingDoor();
@@ -85,6 +95,7 @@ public final class ICoop extends AreaGame {
          ICoopArea area = (ICoopArea) getCurrentArea();
          area.setCameraScaleFactor(player,player2);
          super.update(deltaTime);
+
 
 
     }
@@ -132,8 +143,8 @@ public final class ICoop extends AreaGame {
         player = new ICoopPlayer(area, Orientation.DOWN, coords[0] , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, coords[1], true);
 
-        player.enterArea(area, coords[0]);
-        player2.enterArea(area, coords[1]);
+
+
         cOM = new CenterOfMass(player,player2);
         area.setCameraScaleFactor(player,player2);
 
@@ -143,6 +154,10 @@ public final class ICoop extends AreaGame {
         rock = new Rocher(area, Orientation.DOWN, coordonne2 );
         bomb.enterArea(getCurrentArea(),coordonne);
         rock.enterArea(getCurrentArea(),coordonne2);
+        //We make the players enter the area after the objects so that their animation
+        // has precedence of the objects;
+        player.enterArea(area, coords[0]);
+        player2.enterArea(area, coords[1]);
 
 
     }
