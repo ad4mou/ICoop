@@ -2,10 +2,7 @@ package ch.epfl.cs107.icoop.handler;
 
 import ch.epfl.cs107.icoop.ICoopBehavior.ICoopCell;
 import ch.epfl.cs107.icoop.ICoopBehavior.ICoopCellType;
-import ch.epfl.cs107.icoop.actor.Door;
-import ch.epfl.cs107.icoop.actor.Explosif;
-import ch.epfl.cs107.icoop.actor.ICoopPlayer;
-import ch.epfl.cs107.icoop.actor.Obstacle;
+import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.AreaBehavior.Cell;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
@@ -30,7 +27,7 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     default void interactWith(Explosif other, boolean isCellInteraction) {
     }
 
-    default void interactWith(Obstacle other, boolean isCellInteraction) {
+    default void interactWith(Rocher other, boolean isCellInteraction) {
     }
 
 }

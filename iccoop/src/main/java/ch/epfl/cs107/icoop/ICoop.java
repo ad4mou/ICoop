@@ -28,7 +28,7 @@ public final class ICoop extends AreaGame {
     private Door[] doors;
     private int areaIndex;
     private Actor cOM;
-    private Obstacle rock;
+    private Rocher rock;
     private Explosif bomb;
 
 
@@ -139,8 +139,8 @@ public final class ICoop extends AreaGame {
 
         DiscreteCoordinates coordonne = new DiscreteCoordinates(11,10);
         DiscreteCoordinates coordonne2 = new DiscreteCoordinates(10,10);
-        bomb = new Explosif(area,Orientation.UP,coordonne, 10);
-        rock = new Rocher(area, Orientation.UP, coordonne2 );
+        bomb = new Explosif(area,Orientation.DOWN,coordonne, 50);
+        rock = new Rocher(area, Orientation.DOWN, coordonne2 );
         bomb.enterArea(getCurrentArea(),coordonne);
         rock.enterArea(getCurrentArea(),coordonne2);
 

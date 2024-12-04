@@ -12,47 +12,49 @@ import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.Positionable;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static ch.epfl.cs107.icoop.actor.ICoopPlayer.ANIMATION_DURATION;
 
 public class Explosif extends AreaEntity implements Interactor {
 
     private int timer;
     private boolean isActivated = false;
-    private boolean hasExploded;
+    boolean isExploding = false;
+    private boolean hasExploded = false;
     private Animation animation;
-    private ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
+    private final ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
     private boolean hasLeftArea = false;
+    private final int ANIMATION_DURATION = 24;
+
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
         super(area, orientation, coords);
         this.timer = timer;
-        this.hasExploded = false;
         animation =  new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
                 ANIMATION_DURATION/2, true);
     }
+
     @Override
     public void update(float deltaTime) {
         if (isActivated) {
-            if (!hasExploded) {
+            animation.update(deltaTime);
+            if (!isExploding) {
                 timer--;
                 if (timer <= 0) {
                     explode();
-                    // Trigger the explosion
                 }
-            } else {
-                disappear(); // Handle disappearance after explosion
+            }
+            else {
+                if (animation.isCompleted()){
+                    hasExploded = true;
+                }
             }
         }
-    }
-    private void disappear() {
-        isActivated = false; // Deactivate the object
-        System.out.println("Object has disappeared.");
     }
 
 
@@ -60,15 +62,14 @@ public class Explosif extends AreaEntity implements Interactor {
 
 
     public void explode() {
-        hasExploded = true;
-        animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
+        isExploding = true;
+
+        animation = new Animation("icoop/explosion", 7, 2, 2, this , 32,
                 32, ANIMATION_DURATION/7, false);
     }
 
 
     public boolean hasExploded() { return hasExploded; }
-
-
 
 
     public void enterArea(Area area, DiscreteCoordinates position) {
@@ -87,9 +88,7 @@ public class Explosif extends AreaEntity implements Interactor {
         }
     }
 
-    public void draw(Canvas canvas) {
-        animation.draw(canvas);
-    }
+    public void draw(Canvas canvas) {animation.draw(canvas);}
 
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
@@ -111,30 +110,32 @@ public class Explosif extends AreaEntity implements Interactor {
     }
 
     private class ExplosifInteractionHandler implements ICoopInteractionVisitor {
+
+        @Override
         public void interactWith(Rocher other, boolean isCellInteraction){
-            System.out.println("interactWith(Rocher) called for " + other);
-            if (isCellInteraction && other != null) {
-                other.destroy();
-                System.out.println("Rocher détruit à la position : " + other.getPosition()); // n est pas appele
+            //Not sure if it HAS to be a Viewinteraction or CellInteraction also destroys the rock
+            DiscreteCoordinates rock = other.getCurrentMainCellCoordinates();
+            for (DiscreteCoordinates a : getFieldOfViewCells()){
+                if (a.x == rock.x && a.y == rock.y){
+                    other.destroy();
+                }
+
+
             }
         }
     }
 
     @Override
     public boolean wantsCellInteraction() {
-        return timer == 0;
+        return true;
     }
 
     @Override
-    public boolean wantsViewInteraction() {
-        return timer==0;
-    }
+    public boolean wantsViewInteraction() {return isExploding;}
 
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         other.acceptInteraction(handler, isCellInteraction);
-        System.out.println("testeé"); // si ca explose la fonction est biken appele
-
     }
 
     @Override

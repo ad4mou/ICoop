@@ -11,13 +11,13 @@ import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
+import java.util.Collections;
 import java.util.List;
 
 public class Obstacle extends AreaEntity {
 
     private Sprite sprite = new Sprite("rock.2", 1.f, 1.f, this);
-    private boolean destructible = false;
-    private boolean isDestroyed = false;;
+
 
 
     public Obstacle(Area area, Orientation orientation, DiscreteCoordinates coords) {
@@ -29,31 +29,21 @@ public class Obstacle extends AreaEntity {
         setOwnerArea(area);
         setCurrentPosition(position.toVector());
     }
-    public void leaveArea() {
-        getOwnerArea().unregisterActor(this);
-    }
+
 
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
-        return List.of();
+        return Collections.singletonList(getCurrentMainCellCoordinates());
     }
-
-    public boolean getDestructible() { return destructible; }
-
-    public boolean isDestroyed() { return isDestroyed;}
 
     @Override
     public boolean takeCellSpace() {return true;}
 
-    public void destroy() {
-        if (destructible) {
-            isDestroyed = true;
-        }
-    }
+
 
     @Override
     public boolean isCellInteractable() {
-        return false;
+        return true;
     }
 
     @Override
@@ -61,9 +51,9 @@ public class Obstacle extends AreaEntity {
         return true;
     }
 
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
-        ((ICoopInteractionVisitor)v).interactWith (this,
-                true);
+        ((ICoopInteractionVisitor)v).interactWith (this, isCellInteraction);
     }
 
     @Override
