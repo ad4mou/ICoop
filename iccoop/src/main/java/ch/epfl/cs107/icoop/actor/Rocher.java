@@ -18,7 +18,6 @@ import static ch.epfl.cs107.icoop.ICoopBehavior.ICoopCellType.ROCHER;
  */
 public class Rocher extends Obstacle{
 
-
     private boolean isDestroyed = false;
     private Sprite sprite = new Sprite("rock.1", 1.f, 1.f, this);
     private boolean hasLeftArea = false;
@@ -28,11 +27,9 @@ public class Rocher extends Obstacle{
     }
 
     public void draw(Canvas canvas){
-        if (!isDestroyed) {
-            sprite.draw(canvas);
-        }
+        if (isDestroyed()){}
+        else sprite.draw(canvas);
     }
-
     @Override
     public boolean takeCellSpace() {
         return true; // Rocks take up cell space
