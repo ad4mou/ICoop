@@ -26,10 +26,10 @@ public class Explosif extends AreaEntity implements Interactor {
     private boolean isActivated = false;
     boolean isExploding = false;
     private boolean hasExploded = false;
-    private Animation animation;
-    private final ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
     private boolean hasLeftArea = false;
+    private Animation animation;
     private final int ANIMATION_DURATION = 24;
+    private final ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
 
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
@@ -63,13 +63,12 @@ public class Explosif extends AreaEntity implements Interactor {
 
     public void explode() {
         isExploding = true;
-
         animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
                 32, ANIMATION_DURATION/7, false);
     }
 
 
-    public boolean hasExploded() { return hasExploded; }
+    public boolean hasExploded() {return hasExploded;}
 
 
     public void enterArea(Area area, DiscreteCoordinates position) {
@@ -100,7 +99,7 @@ public class Explosif extends AreaEntity implements Interactor {
         List<DiscreteCoordinates> fieldOfView = new ArrayList<>();
         DiscreteCoordinates position = getCurrentMainCellCoordinates();
 
-        // ajoueter les 4 cells les plus proches
+        // adds the 4 closest Cells
         fieldOfView.add(new DiscreteCoordinates(position.x + 1, position.y)); // Right
         fieldOfView.add(new DiscreteCoordinates(position.x - 1, position.y)); // Left
         fieldOfView.add(new DiscreteCoordinates(position.x, position.y + 1)); // Up
@@ -119,8 +118,6 @@ public class Explosif extends AreaEntity implements Interactor {
                 if (a.x == rock.x && a.y == rock.y){
                     other.destroy();
                 }
-
-
             }
         }
     }
@@ -154,6 +151,7 @@ public class Explosif extends AreaEntity implements Interactor {
         return timer!=0;
     }
 
+    //Still not sure how this method should be. To Confirm.
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         if (v==null);

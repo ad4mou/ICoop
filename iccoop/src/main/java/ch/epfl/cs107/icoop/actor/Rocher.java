@@ -18,8 +18,8 @@ import static ch.epfl.cs107.icoop.ICoopBehavior.ICoopCellType.ROCHER;
  */
 public class Rocher extends Obstacle{
 
+    private final Sprite sprite = new Sprite("rock.1", 1.f, 1.f, this);
     private boolean isDestroyed = false;
-    private Sprite sprite = new Sprite("rock.1", 1.f, 1.f, this);
     private boolean hasLeftArea = false;
 
     public Rocher(Area area, Orientation orientation, DiscreteCoordinates coords){
@@ -35,6 +35,7 @@ public class Rocher extends Obstacle{
         return true; // Rocks take up cell space
     }
 
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         ((ICoopInteractionVisitor)v).interactWith (this, isCellInteraction);
     }

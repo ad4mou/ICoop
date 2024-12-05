@@ -15,9 +15,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class Obstacle extends AreaEntity {
-
     private Sprite sprite = new Sprite("rock.2", 1.f, 1.f, this);
-
 
 
     public Obstacle(Area area, Orientation orientation, DiscreteCoordinates coords) {

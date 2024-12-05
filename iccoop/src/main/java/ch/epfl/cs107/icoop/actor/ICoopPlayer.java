@@ -125,13 +125,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         animation.draw(canvas);
     }
 
-    public boolean changeArea() {
-        if (changeArea){
-            changeArea = false;
-            return true;
-        }
-        else return false;
-    }
 
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
@@ -180,20 +173,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
         }
     }
-
-
-    public Door getPassingDoor() { return passingDoor; }
-
-
-
-
-    /**
-     * Leave an area by unregister this player
-     */
-    public void leaveArea() {getOwnerArea().unregisterActor(this);
-
-    }
-
     /**
      * makes the player entering a given area
      * @param area     (Area):  the area to be entered, not null
@@ -205,7 +184,23 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         setCurrentPosition(position.toVector());
         resetMotion();
     }
+    /**
+     * Leave an area by unregister this player
+     */
+    public void leaveArea() {getOwnerArea().unregisterActor(this);}
 
+    public boolean changeArea() {
+        if (changeArea){
+            changeArea = false;
+            return true;
+        }
+        else return false;
+    }
+
+    public Door getPassingDoor() { return passingDoor; }
+
+
+    //Not sure if these 3 methods will useful or not but let's keep them for now
     /**
      * @return true if the hp level is <= 0
      */

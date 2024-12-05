@@ -1,7 +1,10 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
 import ch.epfl.cs107.icoop.ICoopBehavior;
+import ch.epfl.cs107.icoop.actor.Door;
+import ch.epfl.cs107.icoop.actor.Explosif;
 import ch.epfl.cs107.icoop.actor.ICoopPlayer;
+import ch.epfl.cs107.icoop.actor.Rocher;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -14,13 +17,15 @@ import ch.epfl.cs107.play.window.Window;
 public abstract class ICoopArea extends Area {
     public final static float DEFAULT_SCALE_FACTOR = 13.f;
     private float cameraScaleFactor = DEFAULT_SCALE_FACTOR;
+
     /**
      * Area specific callback to initialise the instance
      */
     protected abstract void createArea();
 
     /**
-     * @return the player's spawn position in the area
+     * @param element: True if for Blue Player and False for Red Player
+     * @return the spawn position of the player
      */
     public abstract DiscreteCoordinates getPlayerSpawnPosition(boolean element);
 
@@ -41,7 +46,7 @@ public abstract class ICoopArea extends Area {
     }
 
     /**
-     * Getter for Tuto2's scale factor
+     * Getter for ICoop's scale factor
      * @return Scale factor in both the x-direction and the y-direction
      */
     @Override
@@ -63,6 +68,19 @@ public abstract class ICoopArea extends Area {
 
     @Override
     public boolean isViewCentered () { return true ; }
+
+
+    /**
+     * @return the Bombs in this area (To adapt if we have more than one bomb)
+     */
+    public abstract Explosif getBombs();
+
+
+    /**
+     * @return the Rocks in this area (To adapt if we have more than one rock)
+     */
+    public abstract Rocher getRocks();
+
 
 }
 

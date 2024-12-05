@@ -58,7 +58,6 @@ public class ICoopBehavior extends AreaBehavior {
                 if (ict.type == type)
                     return ict;
             }
-            // When you add a new color, you can print the int value here before assign it to a type
             return NULL;
         }
     }
@@ -69,11 +68,10 @@ public class ICoopBehavior extends AreaBehavior {
         private final ICoopCellType type;
 
         /**
-         * Default Tuto2Cell Constructor
-         *
+         * Default ICoopCell Constructor
          * @param x    (int): x coordinate of the cell
          * @param y    (int): y coordinate of the cell
-         * @param type (EnigmeCellType), not null
+         * @param type (ICoopCellType), not null
          */
         public ICoopCell(int x, int y, ICoopCellType type) {
             super(x, y);
@@ -89,6 +87,7 @@ public class ICoopBehavior extends AreaBehavior {
         protected boolean canEnter(Interactable entity) {
 
             if (takeCellSpace()) return false;
+
             // Check if there is an actor that cannot be walked on in the cell.
             for (Interactable interactable : entities) {
                 if (interactable.takeCellSpace()){

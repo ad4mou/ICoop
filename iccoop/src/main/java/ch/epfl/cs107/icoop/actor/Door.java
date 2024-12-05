@@ -17,40 +17,34 @@ import java.util.List;
  *	Author:      Adam
  */
 public class Door extends AreaEntity {
-    private String arrivalArea;
-    private DiscreteCoordinates[] arrivalCoordinates;
+    private final String arrivalArea;
+    private final DiscreteCoordinates[] arrivalCoordinates;
     private Logic key;
-    private ArrayList<DiscreteCoordinates> extraCells = new ArrayList<>();
+    private final ArrayList<DiscreteCoordinates> extraCells = new ArrayList<>();
 
     public Door(String arrivalArea, Logic key, DiscreteCoordinates[] arrivalCoordinates,
                 Area belongingArea, DiscreteCoordinates mainCell) {
-
         super(belongingArea, Orientation.DOWN, mainCell);
         this.arrivalArea = arrivalArea;
         this.arrivalCoordinates = arrivalCoordinates;
         this.key = key;
     }
+
     public Door(String arrivalArea, Logic key, DiscreteCoordinates[] arrivalCoordinates,
                 Area belongingArea, DiscreteCoordinates mainCell, DiscreteCoordinates ... extraCells) {
         this(arrivalArea, key, arrivalCoordinates, belongingArea,mainCell);
         for (DiscreteCoordinates c : extraCells) {
             this.extraCells.add(c);
-
         }
 
     }
 
     public void enterArea(Area area, DiscreteCoordinates position) {
-
         area.registerActor(this);
         setCurrentPosition(position.toVector());
     }
 
-    public Area getBelongingArea() {return getOwnerArea();}
-
-
-
-
+    @Override
     public List<DiscreteCoordinates> getCurrentCells(){
         ArrayList<DiscreteCoordinates> currentCells = new ArrayList<>();
         currentCells.add(getCurrentMainCellCoordinates());
@@ -60,8 +54,16 @@ public class Door extends AreaEntity {
         return currentCells;
     }
 
+    /**
+     * @return the Area that the Door leads to
+     */
     public String getArrivalArea(){ return arrivalArea;}
 
+    /**
+     *
+     * @param element: True for Blue Player and False for Red Player
+     * @return the ArrivalCoordinates of the player in the destination Area
+     */
     public DiscreteCoordinates getArrivalCoordinates(boolean element) {
         if (element) {
             return arrivalCoordinates[1];
@@ -70,26 +72,27 @@ public class Door extends AreaEntity {
         }
     }
 
-
-
+    /**
+     * @return True if the Door is Open and False if it is Closed.
+     */
     public boolean isOn() {
         return key.isOn();
     }
 
-
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
     }
 
-
+    @Override
     public boolean isCellInteractable(){ return true;}
 
+    @Override
     public boolean isViewInteractable(){ return false;}
 
+    @Override
     public boolean takeCellSpace(){ return false;}
 
-
-    void draw(){}
 
 }
