@@ -14,6 +14,7 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Positionable;
 import ch.epfl.cs107.play.window.Canvas;
+import ch.epfl.cs107.icoop.actor.Damage;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -117,6 +118,16 @@ public class Explosif extends AreaEntity implements Interactor {
             for (DiscreteCoordinates a : getFieldOfViewCells()){
                 if (a.x == rock.x && a.y == rock.y){
                     other.destroy();
+                }
+            }
+        }
+        public void interactWith(ICoopPlayer other, boolean isCellInteraction){
+            DiscreteCoordinates player = other.getCurrentMainCellCoordinates();
+            for (DiscreteCoordinates a : getFieldOfViewCells()){
+                if (a.x == player.x && a.y == player.y){
+                    if (!isCellInteraction){
+                        other.takeAHit(Damage.PHYSICAL);
+                    }
                 }
             }
         }

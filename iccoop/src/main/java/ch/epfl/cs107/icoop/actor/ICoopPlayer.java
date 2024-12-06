@@ -12,6 +12,7 @@ import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.*;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.Transform;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Button;
 import ch.epfl.cs107.play.window.Canvas;
@@ -21,6 +22,7 @@ import java.awt.*;
 import java.util.Collections;
 import java.util.List;
 
+import static ch.epfl.cs107.icoop.actor.Damage.*;
 import static ch.epfl.cs107.play.math.Orientation.*;
 
 /**
@@ -38,6 +40,14 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private boolean changeArea = false;
     private Door passingDoor;
     private final ICoopPlayerInteractionHandler handler = new  ICoopPlayerInteractionHandler();
+    private static final int MAX_LIFE = 5;
+    private boolean isVulnerable = true;
+    private int invulnerabilityDuration;
+    private Health health;
+    private boolean tookAHit = false;
+    private Damage damageType;
+    private boolean immunity = false;
+    private boolean isDead = false;
 
     /**
      *
@@ -77,6 +87,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         animation = new OrientedAnimation ( prefix , ANIMATION_DURATION , this ,
                 anchor , orders , 4, 1, 2, 16 , 32 ,
                 true );
+        health = new Health ( this , Transform.I. translated (0 , 1.75f) , MAX_LIFE ,
+                true );
         resetMotion();
     }
 
@@ -99,6 +111,21 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         else{
             animation.reset();
         }
+
+        if (!isVulnerable){
+            invulnerabilityDuration--;
+            if (invulnerabilityDuration <=0) {
+                isVulnerable = true;
+                immunity = false;
+            }
+        }
+
+        if (tookAHit){
+            setInvulnerable(ALL,20);
+            tookAHit = false;
+            immunity = true;
+        }
+
         super.update(deltaTime);
     }
 
@@ -117,12 +144,48 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         }
     }
 
+
+    public void takeAHit(Damage damageType){
+        if ((!isVulnerable)&&((this.damageType== damageType) || this.damageType == ALL));
+        else{
+            health.decrease(2);
+            tookAHit = true;
+        }
+
+    }
+
+
+    public void setInvulnerable(Damage damageType, int duration) {
+        isVulnerable = false;
+        this.damageType = damageType;
+        invulnerabilityDuration = duration;
+    }
+
+    public void setInvulnerable(Damage damageType) {
+        isVulnerable = false;
+        this.damageType = damageType;
+    }
+
+    public boolean isDead() {return health.isOff();}
+
+    public boolean isInvulnerable(){return !isVulnerable; }
+
+    public Damage getDamageType(){ return damageType; }
+
+    public void resetHealth(){ health.resetHealth();}
     /**
      * @param canvas target, not null
      */
     @Override
     public void draw(Canvas canvas) {
-        animation.draw(canvas);
+        if (immunity){
+            if (invulnerabilityDuration%2==0){
+                animation.draw(canvas);
+            }
+        }
+        else {animation.draw(canvas);}
+
+        health.draw(canvas);
     }
 
 
@@ -199,28 +262,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     public Door getPassingDoor() { return passingDoor; }
 
-
-    //Not sure if these 3 methods will useful or not but let's keep them for now
-    /**
-     * @return true if the hp level is <= 0
-     */
-    public boolean isWeak() {
-        return (hp <= 0.f);
-    }
-
-    /**
-     * Center the camera on the player
-     */
-    public void centerCamera() {
-        getOwnerArea().setViewCandidate(this);
-    }
-
-    /**
-     * heals the player
-     */
-    public void strengthen() {
-        hp = 10;
-    }
 
     @Override
     public boolean wantsViewInteraction() { // c'est OK pour useItem().

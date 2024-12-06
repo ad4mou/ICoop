@@ -9,6 +9,7 @@ import ch.epfl.cs107.play.areagame.AreaGame;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.engine.Game;
 import ch.epfl.cs107.play.engine.actor.Actor;
+import ch.epfl.cs107.play.engine.actor.Dialog;
 import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.io.DefaultFileSystem;
 import ch.epfl.cs107.play.io.FileSystem;
@@ -28,12 +29,14 @@ import java.util.List;
 import static ch.epfl.cs107.Play.*;
 
 
-public final class ICoop extends AreaGame {
+public final class ICoop extends AreaGame implements DialogHandler{
 
     private final String[] areas = {"Spawn","OrbWay"};
     private ICoopPlayer player;
     private ICoopPlayer player2;
     private Actor cOM;
+    private Dialog dialog = null;
+    private boolean dialogActif=false;
 
 
 
@@ -71,30 +74,40 @@ public final class ICoop extends AreaGame {
      @Override
      public void update(float deltaTime) {
          Keyboard keyboard = getCurrentArea().getKeyboard();
+         if (dialog != null) {
+             keyboard.get(KeyBindings.NEXT_DIALOG).isPressed();
+             if (dialog.isCompleted()) dialog= null;
+         }else {
 
-         if (keyboard.get(KeyBindings.RESET_GAME).isDown()){ resetGame();}
+             if (keyboard.get(KeyBindings.RESET_GAME).isDown()) {
+                 resetGame();
+             }
+             if (keyboard.get(KeyBindings.RESET_AREA).isDown()) {
+                 resetArea();
+             }
+             Door passingDoor;
+             if (player.changeArea()) {
+                 passingDoor = player.getPassingDoor();
+                 changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+             } else if (player2.changeArea()) {
+                 passingDoor = player2.getPassingDoor();
+                 changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+             }
+             ICoopArea area = (ICoopArea) getCurrentArea();
+             Explosif bomb = area.getBombs();
+             Rocher rock = area.getRocks();
+             if (bomb != null) if (bomb.hasExploded()) {
+                 bomb.leaveArea();
+             }
+             if (rock != null) if (rock.isDestroyed()) {
+                 rock.leaveArea();
+             }
+             if (player.isDead()) resetArea();
+             if (player2.isDead()) resetArea();
 
-         if (keyboard.get(KeyBindings.RESET_AREA).isDown()){ resetArea();}
-
-         Door passingDoor;
-         if (player.changeArea()){
-             passingDoor = player.getPassingDoor();
-             changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+             area.setCameraScaleFactor(player, player2);
+             super.update(deltaTime);
          }
-         else if (player2.changeArea()) {
-            passingDoor = player2.getPassingDoor();
-            changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
-         }
-
-         ICoopArea area = (ICoopArea) getCurrentArea();
-
-         Explosif bomb = area.getBombs(); Rocher rock = area.getRocks();
-         if (bomb!=null) if (bomb.hasExploded()){ bomb.leaveArea();}
-         if (rock !=null) if (rock.isDestroyed()){ rock.leaveArea();}
-
-         area.setCameraScaleFactor(player,player2);
-         super.update(deltaTime);
-
     }
 
     @Override
@@ -114,6 +127,8 @@ public final class ICoop extends AreaGame {
      */
     private void initArea() {
         ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
+        dialog=new Dialog("welcome");
+        publish(dialog);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
@@ -170,13 +185,23 @@ public final class ICoop extends AreaGame {
 
         player.enterArea(area, area.getPlayerSpawnPosition(false));
         player2.enterArea(area, area.getPlayerSpawnPosition(true));
+        player.resetHealth();
+        player2.resetHealth();
 
         centerCamera(cOM);
 
 
     }
 
+    public void setDialog(Dialog dialog) {
+        this.dialog = dialog;
+    }
 
+    @Override
+    public void publish(Dialog dialog) {
+        this.dialog = new Dialog(dialog.toString());
+        dialogActif=true;
+    }
 }
 
 

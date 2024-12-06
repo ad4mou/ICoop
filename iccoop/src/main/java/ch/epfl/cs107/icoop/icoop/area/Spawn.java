@@ -1,9 +1,11 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
+import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.Explosif;
 import ch.epfl.cs107.icoop.actor.Rocher;
 import ch.epfl.cs107.play.engine.actor.Background;
+import ch.epfl.cs107.play.engine.actor.Dialog;
 import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
@@ -12,7 +14,7 @@ import ch.epfl.cs107.play.signal.logic.Logic;
 /*
  *	Author:      Adam
  */
-public class Spawn extends ICoopArea{
+public class Spawn extends ICoopArea implements DialogHandler {
     private Door[] doors = new Door[1];
     private Rocher rock;
     private Explosif bomb;
@@ -29,6 +31,7 @@ public class Spawn extends ICoopArea{
         rock = new Rocher(this, Orientation.DOWN, new DiscreteCoordinates(10,10));
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());
+
     }
 
     public String getTitle() {
@@ -63,5 +66,8 @@ public class Spawn extends ICoopArea{
     @Override
     public Rocher getRocks(){ return rock;}
 
-
+    @Override
+    public void publish(Dialog dialog) {
+        new Dialog(dialog.toString());
+    }
 }
