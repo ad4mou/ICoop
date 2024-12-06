@@ -21,7 +21,7 @@ import java.util.Collections;
 import java.util.List;
 
 
-public class Explosif extends AreaEntity implements Interactor {
+public class Explosif extends ICoopCollectable implements Interactor {
 
     private int timer;
     private boolean isActivated = false;
@@ -34,7 +34,7 @@ public class Explosif extends AreaEntity implements Interactor {
 
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
-        super(area, orientation, coords);
+        super(area, orientation, coords, false);
         this.timer = timer;
         animation =  new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
                 ANIMATION_DURATION/2, true);

@@ -3,6 +3,7 @@ package ch.epfl.cs107.icoop.icoop.area;
 import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.Explosif;
+import ch.epfl.cs107.icoop.actor.Orb;
 import ch.epfl.cs107.icoop.actor.Rocher;
 import ch.epfl.cs107.play.engine.actor.Background;
 import ch.epfl.cs107.play.engine.actor.Foreground;
@@ -15,6 +16,7 @@ import ch.epfl.cs107.play.signal.logic.Logic;
  */
 public class OrbWay extends ICoopArea{
     private final Door[] doors = new Door[2];
+    private Orb[] orbs = new Orb[2];
     private DialogHandler ICoop;
 
     public OrbWay(DialogHandler ICoop) {
@@ -25,7 +27,7 @@ public class OrbWay extends ICoopArea{
     protected void createArea() {
         registerActor(new Background(this));
         registerActor(new Foreground(this));
-        createDoors();
+        createObjects();
         for (Door door : doors) {
             door.enterArea(this, door.getCurrentMainCellCoordinates());
         }
@@ -44,11 +46,13 @@ public class OrbWay extends ICoopArea{
         if (element) return new DiscreteCoordinates(1, 5);
         else return new DiscreteCoordinates(1, 12);
     }
-
+    public Orb[] getOrbs(){
+        return orbs;
+    }
     /**
      * Creates all the Doors for this Area
      */
-    private void createDoors() {
+    private void createObjects() {
         DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
         arrivalCoordinates[0] = new DiscreteCoordinates(18, 16);
         arrivalCoordinates[1] = new DiscreteCoordinates(18, 15);
@@ -60,7 +64,14 @@ public class OrbWay extends ICoopArea{
         doors[1] = new Door("Spawn", Logic.TRUE, arrivalCoordinates, this,
                 new DiscreteCoordinates(0, 8),  new DiscreteCoordinates(0,7), new DiscreteCoordinates(0,6),
                 new DiscreteCoordinates(0,5), new DiscreteCoordinates(0,4));
+
+        orbs[0] = new Orb(this, new DiscreteCoordinates(17,12), Orb.OrbType.FIRE, ICoop );
+        orbs[0].enterArea(this, orbs[0].getCurrentMainCellCoordinates());
+
+        orbs[1] = new Orb(this, new DiscreteCoordinates(17,6), Orb.OrbType.WATER, ICoop);
+        orbs[1].enterArea(this, orbs[1].getCurrentMainCellCoordinates());
     }
+
 
     @Override
     public Explosif getBombs() {return null;}

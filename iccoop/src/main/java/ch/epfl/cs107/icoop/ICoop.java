@@ -58,6 +58,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
     @Override
     public boolean begin(Window window, FileSystem fileSystem) {
         if (super.begin(window, fileSystem)) {
+            Spawn.welcome = false;
             createAreas();
             initArea();
             centerCamera(cOM);
@@ -79,7 +80,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
              if (dialog.isCompleted()) dialog= null;
          }else {
-
+             Spawn.beginningDialog();
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) {
                  resetGame();
              }
@@ -97,17 +98,23 @@ public final class ICoop extends AreaGame implements DialogHandler{
              ICoopArea area = (ICoopArea) getCurrentArea();
              Explosif bomb = area.getBombs();
              Rocher rock = area.getRocks();
-             if (bomb != null) if (bomb.hasExploded()) {
-                 bomb.leaveArea();
+             Orb[] orbs = area.getOrbs();
+             if (bomb != null)
+                 if (bomb.hasExploded()|| bomb.isCollected()) {
+                    bomb.leaveArea();
              }
              if (rock != null) if (rock.isDestroyed()) {
                  rock.leaveArea();
+             }
+             if (orbs != null){
+                 for (Orb orb : orbs) {
+                     if (orb.isCollected()) orb.leaveArea();
+                 }
              }
              if (player.isDead()) resetArea();
              if (player2.isDead()) resetArea();
 
              area.setCameraScaleFactor(player, player2);
-             ((Spawn)getCurrentArea()).beginningDialog();
              super.update(deltaTime);
          }
     }
@@ -139,6 +146,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
         player.enterArea(area, area.getPlayerSpawnPosition(false));
         player2.enterArea(area, area.getPlayerSpawnPosition(true));
+
 
 
     }

@@ -48,6 +48,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private Damage damageType;
     private boolean immunity = false;
     private boolean isDead = false;
+    private boolean elementBoo;
 
     /**
      *
@@ -60,6 +61,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             element = "Water";
             keys = KeyBindings.BLUE_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player2";
+            elementBoo = a;
 
         }
 
@@ -67,6 +69,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             element = "Fire";
             keys = KeyBindings.RED_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player";
+            elementBoo =a;
         }
     }
 
@@ -237,9 +240,31 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             if (!isCellInteraction) {
                 other.activate();
             }
-
+            if (isCellInteraction) {
+                other.collect();
+            }
         }
+
+        @Override
+        public void interactWith( Orb other, boolean isCellInteraction){
+            if (other.getElement()==getElement()){
+                other.collect();
+                if (getElement()) {
+                    setInvulnerable(WATER, 100);
+                    other.setDialog();
+                }
+                else{
+                    setInvulnerable(FIRE, 100);
+                    other.setDialog();
+                }
+
+            }
+        }
+
+
     }
+
+    public boolean getElement(){ return elementBoo;}
     /**
      * makes the player entering a given area
      * @param area     (Area):  the area to be entered, not null
@@ -268,7 +293,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
 
     @Override
-    public boolean wantsViewInteraction() { // c'est OK pour useItem().
+    public boolean wantsViewInteraction() {
         Keyboard keyboard = getOwnerArea().getKeyboard();
         return keyboard.get(keys.useItem()).isDown();
     }

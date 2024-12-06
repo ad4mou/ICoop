@@ -4,6 +4,7 @@ import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.Explosif;
+import ch.epfl.cs107.icoop.actor.Orb;
 import ch.epfl.cs107.icoop.actor.Rocher;
 import ch.epfl.cs107.play.engine.actor.Background;
 import ch.epfl.cs107.play.engine.actor.Dialog;
@@ -19,8 +20,8 @@ public class Spawn extends ICoopArea {
     private Door[] doors = new Door[1];
     private Rocher rock;
     private Explosif bomb;
-    private DialogHandler ICoop;
-    private boolean welcome = false;
+    private static DialogHandler ICoop;
+    public static boolean welcome = false;
 
     public Spawn(DialogHandler ICoop) {
         super();
@@ -28,7 +29,6 @@ public class Spawn extends ICoopArea {
     }
     @Override
     protected void createArea() {
-
 
         registerActor(new Background(this));
         registerActor(new Foreground(this));
@@ -45,7 +45,7 @@ public class Spawn extends ICoopArea {
 
     }
 
-    public void beginningDialog(){
+    public static void beginningDialog(){
         if (!welcome) {
             ICoop.publish("welcome");
             welcome = true;
@@ -77,6 +77,9 @@ public class Spawn extends ICoopArea {
                 new DiscreteCoordinates(19, 15),new DiscreteCoordinates(19,16) );
 
     }
+
+    @Override
+    public Orb[] getOrbs(){return null;}
 
    @Override
     public Explosif getBombs(){ return bomb;}

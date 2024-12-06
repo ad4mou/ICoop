@@ -1,10 +1,7 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
 import ch.epfl.cs107.icoop.ICoopBehavior;
-import ch.epfl.cs107.icoop.actor.Door;
-import ch.epfl.cs107.icoop.actor.Explosif;
-import ch.epfl.cs107.icoop.actor.ICoopPlayer;
-import ch.epfl.cs107.icoop.actor.Rocher;
+import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -70,6 +67,7 @@ public abstract class ICoopArea extends Area {
     public boolean isViewCentered () { return true ; }
 
 
+    public abstract Orb[] getOrbs();
     /**
      * @return the Bombs in this area (To adapt if we have more than one bomb)
      */
