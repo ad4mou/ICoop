@@ -36,7 +36,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
     private ICoopPlayer player2;
     private Actor cOM;
     private Dialog dialog = null;
-    private boolean dialogActif=false;
 
 
 
@@ -44,8 +43,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Add all the ICoop areas
      */
     private void createAreas() {
-        addArea(new OrbWay());
-        addArea(new Spawn());
+        addArea(new OrbWay((DialogHandler)this));
+        addArea(new Spawn((DialogHandler)this));
     }
 
 
@@ -75,7 +74,9 @@ public final class ICoop extends AreaGame implements DialogHandler{
      public void update(float deltaTime) {
          Keyboard keyboard = getCurrentArea().getKeyboard();
          if (dialog != null) {
-             keyboard.get(KeyBindings.NEXT_DIALOG).isPressed();
+             getCurrentArea().draw(getWindow());
+             dialog.draw(getWindow());
+             if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
              if (dialog.isCompleted()) dialog= null;
          }else {
 
@@ -106,6 +107,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (player2.isDead()) resetArea();
 
              area.setCameraScaleFactor(player, player2);
+             ((Spawn)getCurrentArea()).beginningDialog();
              super.update(deltaTime);
          }
     }
@@ -121,14 +123,13 @@ public final class ICoop extends AreaGame implements DialogHandler{
         return "ICoop";
     }
 
+    public DialogHandler getDialogHandler() {return (DialogHandler) this;}
 
     /**
      * Starts the area, creates the players.
      */
     private void initArea() {
         ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
-        dialog=new Dialog("welcome");
-        publish(dialog);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
@@ -185,6 +186,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
         player.enterArea(area, area.getPlayerSpawnPosition(false));
         player2.enterArea(area, area.getPlayerSpawnPosition(true));
+        player.resetOrientation();
+        player2.resetOrientation();
         player.resetHealth();
         player2.resetHealth();
 
@@ -198,9 +201,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
     }
 
     @Override
-    public void publish(Dialog dialog) {
-        this.dialog = new Dialog(dialog.toString());
-        dialogActif=true;
+    public void publish(String dialog) {
+        this.dialog = new Dialog(dialog);
     }
 }
 

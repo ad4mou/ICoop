@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
 import ch.epfl.cs107.icoop.DialogHandler;
+import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.Explosif;
 import ch.epfl.cs107.icoop.actor.Rocher;
@@ -14,13 +15,21 @@ import ch.epfl.cs107.play.signal.logic.Logic;
 /*
  *	Author:      Adam
  */
-public class Spawn extends ICoopArea implements DialogHandler {
+public class Spawn extends ICoopArea {
     private Door[] doors = new Door[1];
     private Rocher rock;
     private Explosif bomb;
+    private DialogHandler ICoop;
+    private boolean welcome = false;
 
+    public Spawn(DialogHandler ICoop) {
+        super();
+        this.ICoop = ICoop;
+    }
     @Override
     protected void createArea() {
+
+
         registerActor(new Background(this));
         registerActor(new Foreground(this));
         createDoors();
@@ -32,6 +41,15 @@ public class Spawn extends ICoopArea implements DialogHandler {
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());
 
+
+
+    }
+
+    public void beginningDialog(){
+        if (!welcome) {
+            ICoop.publish("welcome");
+            welcome = true;
+        }
     }
 
     public String getTitle() {
@@ -64,10 +82,6 @@ public class Spawn extends ICoopArea implements DialogHandler {
     public Explosif getBombs(){ return bomb;}
 
     @Override
-    public Rocher getRocks(){ return rock;}
-
-    @Override
-    public void publish(Dialog dialog) {
-        new Dialog(dialog.toString());
+    public Rocher getRocks(){ return rock;
     }
 }

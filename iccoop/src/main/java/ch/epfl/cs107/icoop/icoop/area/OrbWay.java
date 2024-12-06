@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
+import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.actor.Door;
 import ch.epfl.cs107.icoop.actor.Explosif;
 import ch.epfl.cs107.icoop.actor.Rocher;
@@ -14,8 +15,12 @@ import ch.epfl.cs107.play.signal.logic.Logic;
  */
 public class OrbWay extends ICoopArea{
     private final Door[] doors = new Door[2];
+    private DialogHandler ICoop;
 
-
+    public OrbWay(DialogHandler ICoop) {
+        super();
+        this.ICoop = ICoop;
+    }
     @Override
     protected void createArea() {
         registerActor(new Background(this));

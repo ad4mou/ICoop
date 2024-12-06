@@ -189,6 +189,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
 
+    public void resetOrientation(){
+        this.orientate(Orientation.DOWN);
+    }
+
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction );
