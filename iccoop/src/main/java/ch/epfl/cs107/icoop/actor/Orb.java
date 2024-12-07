@@ -64,28 +64,19 @@ public class Orb extends ElementalItem{
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
-
-    //useless, might want to remove it at some point.
-    public void element(boolean a){
-        if (a){
-            this.element = "Water";
-        }
-        else {
-            this.element = "Fire";
-        }
-    }
-
     public void update(float deltaTime){animation.update(deltaTime);}
 
     public void draw(Canvas canvas){
         animation.draw(canvas);
     }
+
     public void enterArea(Area area, DiscreteCoordinates position) {
         area.registerActor(this);
         setOwnerArea(area);
         setCurrentPosition(position.toVector());
     }
 
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );

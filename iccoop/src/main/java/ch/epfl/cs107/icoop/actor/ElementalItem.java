@@ -16,7 +16,7 @@ public abstract class ElementalItem extends ICoopCollectable implements Elementa
         this.element = element;
     }
 
-    public boolean getElement(){return element;}
+    public boolean element(){return element;}
 
     @Override
     public boolean isOn(){

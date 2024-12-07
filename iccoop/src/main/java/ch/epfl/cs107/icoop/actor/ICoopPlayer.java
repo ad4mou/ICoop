@@ -30,12 +30,11 @@ import static ch.epfl.cs107.play.math.Orientation.*;
  */
 public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor {
 
-    private final static int MOVE_DURATION = 8;
+    private final static int MOVE_DURATION = 5; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
-    private float hp;
     private KeyBindings.PlayerKeyBindings keys;
     private String prefix;
-    private String element;
+    private boolean element;
     private OrientedAnimation animation;
     private boolean changeArea = false;
     private Door passingDoor;
@@ -48,7 +47,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private Damage damageType;
     private boolean immunity = false;
     private boolean isDead = false;
-    private boolean elementBoo;
 
     /**
      *
@@ -58,18 +56,16 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     public void element(boolean a) {
 
         if (a) {
-            element = "Water";
+            element = a;
             keys = KeyBindings.BLUE_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player2";
-            elementBoo = a;
 
         }
 
         else {
-            element = "Fire";
+            element = a ;
             keys = KeyBindings.RED_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player";
-            elementBoo =a;
         }
     }
 
@@ -82,7 +78,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     public ICoopPlayer(Area owner, Orientation orientation, DiscreteCoordinates coordinates, boolean element) {
         super(owner, orientation, coordinates);
-        this.hp = 10;
         element(element);
 
         final Vector anchor = new Vector (0 , 0) ;
@@ -148,10 +143,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
 
-    public void takeAHit(Damage damageType){
+    public void takeAHit(int damage, Damage damageType){
         if ((!isVulnerable)&&((this.damageType== damageType) || this.damageType == ALL));
         else{
-            health.decrease(2);
+            health.decrease(damage);
             tookAHit = true;
         }
 
@@ -247,9 +242,9 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
         @Override
         public void interactWith( Orb other, boolean isCellInteraction){
-            if (other.getElement()==getElement()){
+            if (other.element()==element()){
                 other.collect();
-                if (getElement()) {
+                if (element()) {
                     setInvulnerable(WATER, 100);
                     other.setDialog();
                 }
@@ -264,7 +259,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     }
 
-    public boolean getElement(){ return elementBoo;}
+    public boolean element(){ return element;}
     /**
      * makes the player entering a given area
      * @param area     (Area):  the area to be entered, not null

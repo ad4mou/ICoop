@@ -126,7 +126,7 @@ public class Explosif extends ICoopCollectable implements Interactor {
             for (DiscreteCoordinates a : getFieldOfViewCells()){
                 if (a.x == player.x && a.y == player.y){
                     if (!isCellInteraction){
-                        other.takeAHit(Damage.PHYSICAL);
+                        other.takeAHit(2, Damage.PHYSICAL);
                     }
                 }
             }

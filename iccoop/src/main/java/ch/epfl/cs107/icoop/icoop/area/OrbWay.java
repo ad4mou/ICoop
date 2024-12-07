@@ -1,13 +1,11 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
 import ch.epfl.cs107.icoop.DialogHandler;
-import ch.epfl.cs107.icoop.actor.Door;
-import ch.epfl.cs107.icoop.actor.Explosif;
-import ch.epfl.cs107.icoop.actor.Orb;
-import ch.epfl.cs107.icoop.actor.Rocher;
+import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.engine.actor.Background;
 import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
+import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 
@@ -18,6 +16,10 @@ public class OrbWay extends ICoopArea{
     private final Door[] doors = new Door[2];
     private Orb[] orbs = new Orb[2];
     private DialogHandler ICoop;
+    private final FireWall[] fireWalls = new FireWall[5];
+    private final WaterWall[] waterWalls = new WaterWall[5];
+    private FireWall testwall;
+    private WaterWall testwall2;
 
     public OrbWay(DialogHandler ICoop) {
         super();
@@ -70,6 +72,21 @@ public class OrbWay extends ICoopArea{
 
         orbs[1] = new Orb(this, new DiscreteCoordinates(17,6), Orb.OrbType.WATER, ICoop);
         orbs[1].enterArea(this, orbs[1].getCurrentMainCellCoordinates());
+
+        for (int i=0; i<fireWalls.length; i++){
+            fireWalls[i] = new FireWall(this, Orientation.LEFT, new DiscreteCoordinates(12, 10+i), Logic.TRUE);
+            fireWalls[i].enterArea(this, fireWalls[i].getCurrentMainCellCoordinates());
+            waterWalls[i] = new WaterWall(this, Orientation.LEFT, new DiscreteCoordinates(12, 4+i), Logic.TRUE);
+            waterWalls[i].enterArea(this, waterWalls[i].getCurrentMainCellCoordinates());
+        }
+
+        testwall =  new FireWall(this, Orientation.LEFT, new DiscreteCoordinates(7,6), Logic.TRUE);
+        testwall.enterArea(this, testwall.getCurrentMainCellCoordinates());
+        testwall2 = new WaterWall(this, Orientation.LEFT, new DiscreteCoordinates(7,12), Logic.TRUE);
+        testwall2.enterArea(this, testwall2.getCurrentMainCellCoordinates());
+
+
+
     }
 
 

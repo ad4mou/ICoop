@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop;
 
+import ch.epfl.cs107.icoop.actor.ElementalEntity;
 import ch.epfl.cs107.icoop.actor.Obstacle;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
@@ -92,6 +93,12 @@ public class ICoopBehavior extends AreaBehavior {
             for (Interactable interactable : entities) {
                 if (interactable.takeCellSpace()){
                     return false;
+                }
+                if ((entity instanceof ElementalEntity)&&(interactable instanceof ElementalEntity)){
+                    if (((ElementalEntity) entity).element() != ((ElementalEntity) interactable).element()){
+                        return false;
+
+                    }
                 }
             }
             return true;
