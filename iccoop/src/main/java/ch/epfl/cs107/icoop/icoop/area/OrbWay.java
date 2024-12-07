@@ -10,6 +10,7 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
+import ch.epfl.cs107.play.signal.logic.Not;
 import ch.epfl.cs107.play.window.Window;
 
 import java.util.ArrayList;
@@ -97,10 +98,10 @@ public class OrbWay extends ICoopArea{
             pressurePlate.enterArea(this, pressurePlate.getCurrentMainCellCoordinates());
         }
         for (int i=0; i<fireWalls.length; i++){
-            fireWalls[i] = new FireWall(this, Orientation.LEFT, new DiscreteCoordinates(12, 10+i), pressurePlates[0]);
+            fireWalls[i] = new FireWall(this, Orientation.LEFT, new DiscreteCoordinates(12, 10+i), new Not(pressurePlates[0]) );
             fireWalls[i].enterArea(this, fireWalls[i].getCurrentMainCellCoordinates());
             walls.add(fireWalls[i]);
-            waterWalls[i] = new WaterWall(this, Orientation.LEFT, new DiscreteCoordinates(12, 4+i), pressurePlates[1]);
+            waterWalls[i] = new WaterWall(this, Orientation.LEFT, new DiscreteCoordinates(12, 4+i), new Not(pressurePlates[1]));
             waterWalls[i].enterArea(this, waterWalls[i].getCurrentMainCellCoordinates());
             walls.add(waterWalls[i]);
         }

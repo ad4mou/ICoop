@@ -71,7 +71,6 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
     @Override
     public List<DiscreteCoordinates> getCurrentCells(){
         return Collections.singletonList(getCurrentMainCellCoordinates());
-
     }
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){

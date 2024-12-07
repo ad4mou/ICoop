@@ -82,6 +82,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (dialog.isCompleted()) dialog= null;
          }else {
              //Spawn.beginningDialog(); Parce que c'est chiant, on le remettra plus tard
+
+
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) {
                  resetGame();
              }
@@ -119,7 +121,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              }
 
 
-             if (player.isDead()) resetArea();
+             if (player.isDead())  resetArea();
              if (player2.isDead()) resetArea();
 
              area.setCameraScaleFactor(player, player2);

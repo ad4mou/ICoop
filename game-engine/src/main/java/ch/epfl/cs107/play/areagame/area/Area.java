@@ -110,7 +110,7 @@ public abstract class Area implements Playable, Graphics, PauseMenu.Pausable {
      * @param a        (Actor): the actor to remove, not null
      * @param safeMode (Boolean): if True, the method ends
      */
-    private void removeActor(Actor a, boolean safeMode) {
+    private void  removeActor(Actor a, boolean safeMode) {
         boolean errorHappen = false;
 
         if (a instanceof Interactor)

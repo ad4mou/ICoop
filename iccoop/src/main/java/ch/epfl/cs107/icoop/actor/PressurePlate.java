@@ -29,11 +29,11 @@ public class PressurePlate extends AreaEntity implements Logic {
 
     }
     @Override
-    public boolean isOn(){return false;}
+    public boolean isOn(){return true;}
 
 
     @Override
-    public boolean isOff(){return true;}
+    public boolean isOff(){return false;}
 
     public void activate(){pressed = true;}
 

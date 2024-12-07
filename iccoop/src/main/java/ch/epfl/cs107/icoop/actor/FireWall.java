@@ -16,7 +16,6 @@ import java.util.List;
  */
 public class FireWall extends ElementalWall{
     private FireWallInteractionHandler handler = new FireWallInteractionHandler();
-    private boolean hasLeftArea = false;
 
     public FireWall(Area a, Orientation o, DiscreteCoordinates position, Logic active) {
         super(a, o, position, active, "fire_wall", false);
@@ -43,23 +42,6 @@ public class FireWall extends ElementalWall{
     @Override
     public boolean element() {
         return super.element();
-    }
-
-    @Override
-    public void leaveArea() {
-        if (!hasLeftArea) {
-            if (getOwnerArea() != null) {
-                getOwnerArea().unregisterActor(this); // Unregister the actor
-                setOwnerArea(null); // Clear the reference to the owner area
-            }
-            hasLeftArea = true;
-        }
-    }
-
-    @Override
-    public List<DiscreteCoordinates> getCurrentCells(){
-        return Collections.singletonList(getCurrentMainCellCoordinates());
-
     }
 
 
