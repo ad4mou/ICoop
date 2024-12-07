@@ -123,6 +123,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  }
 
              }
+             centerCamera(cOM);
 
 
 

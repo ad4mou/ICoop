@@ -74,7 +74,7 @@ public class Maze extends ICoopArea{
             waterWalls[i].enterArea(this, waterWalls[i].getCurrentMainCellCoordinates());
             walls.add(waterWalls[i]);
         }
-        for (int i=2; i<4; i++){
+        for (int i=0; i<2; i++){
             fireWalls[i] = new FireWall(this, Orientation.DOWN, new DiscreteCoordinates(2+i,34), Logic.TRUE);
             fireWalls[i].enterArea(this, fireWalls[i].getCurrentMainCellCoordinates());
             walls.add(fireWalls[i]);
@@ -96,6 +96,7 @@ public class Maze extends ICoopArea{
         walls.add(waterWalls[4]);
 
         bomb = new Explosif(this,new DiscreteCoordinates(6,25));
+        bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
 
 
     }

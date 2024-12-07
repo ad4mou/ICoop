@@ -3,12 +3,16 @@ package ch.epfl.cs107.icoop.actor;
 import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.KeyBindings;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.handler.ICoopInventory;
+import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
+import ch.epfl.cs107.play.areagame.handler.Inventory;
+import ch.epfl.cs107.play.areagame.handler.InventoryItem;
 import ch.epfl.cs107.play.engine.actor.*;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
@@ -46,6 +50,9 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private boolean tookAHit = false;
     private Damage damageType;
     private boolean immunity = false;
+    private ICoopInventory inventory;
+    private InventoryItem currentItem;
+    private ICoopItem[] itemOrder = ICoopItem.values();
 
     /**
      *
@@ -87,6 +94,71 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         health = new Health ( this , Transform.I. translated (0 , 1.75f) , MAX_LIFE ,
                 true );
         resetMotion();
+        inventory = new ICoopInventory();
+        inventory.addPocketItem(ICoopItem.SWORD,1);
+        inventory.addPocketItem(ICoopItem.EXPLOSIVE,1);
+        currentItem = ICoopItem.SWORD;
+
+    }
+
+    public boolean possess(InventoryItem item) {
+        return inventory.contains(item);
+    }
+
+    public void switchItem() {
+        int currentIndex = 0;
+        for (int i = 0; i < itemOrder.length; i++) {
+            if (itemOrder[i] == currentItem) {
+                currentIndex = i;
+                break;
+            }
+        }
+
+        for (int i = 1; i <= itemOrder.length; i++) {
+            int nextIndex = (currentIndex + i) % itemOrder.length;
+            if (possess(itemOrder[nextIndex])) {
+                currentItem = itemOrder[nextIndex];
+                break;
+            }
+        }
+    }
+    public void useItem() {
+        if (currentItem instanceof ICoopItem) {
+            ICoopItem item = (ICoopItem) currentItem;
+
+            if (item == ICoopItem.EXPLOSIVE) {
+                Vector target = getPosition();
+                int targetX = (int) target.getX();
+                int targetY = (int) target.getY();
+
+                switch (getOrientation()) {
+                    case UP:
+                        targetY -= 1;
+                        break;
+                    case DOWN:
+                        targetY += 1;
+                        break;
+                    case LEFT:
+                        targetX -= 1;
+                        break;
+                    case RIGHT:
+                        targetX += 1;
+                        break;
+                    default:
+                        break;
+                }
+
+                DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
+                java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
+                if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
+                    Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
+                    getOwnerArea().registerActor(explosive);
+                    inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1);
+                } else {
+                    System.out.println("Impossible de placer un explosif ici !");
+                }
+            }
+        }
     }
 
     /**
@@ -101,6 +173,17 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         moveIfPressed(UP, keyboard.get(keys.up()));
         moveIfPressed(RIGHT, keyboard.get(keys.right()));
         moveIfPressed(DOWN, keyboard.get(keys.down()));
+        if (element){
+            if (keyboard.get(KeyBindings.BLUE_PLAYER_KEY_BINDINGS.switchItem()).isDown()) {
+                switchItem();}
+            if (keyboard.get(KeyBindings.BLUE_PLAYER_KEY_BINDINGS.useItem()).isDown()) {
+                useItem();}
+        }else {
+            if (keyboard.get(KeyBindings.RED_PLAYER_KEY_BINDINGS.switchItem()).isDown()) {
+                switchItem();}
+            if (keyboard.get(KeyBindings.RED_PLAYER_KEY_BINDINGS.useItem()).isDown()) {
+                useItem();}
+        }
 
         if (isDisplacementOccurs()) {
             animation.update(deltaTime);

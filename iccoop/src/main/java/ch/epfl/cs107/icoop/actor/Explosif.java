@@ -66,7 +66,7 @@ public class Explosif extends ICoopCollectable implements Interactor {
         isExploding = true;
         animation = new Animation("icoop/explosion", 7, 1, 1, this , 32,
                 32, ANIMATION_DURATION/7, false);
-    }
+        }
 
 
     public boolean hasExploded() {return hasExploded;}
