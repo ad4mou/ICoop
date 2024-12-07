@@ -46,7 +46,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private boolean tookAHit = false;
     private Damage damageType;
     private boolean immunity = false;
-    private boolean isDead = false;
 
     /**
      *

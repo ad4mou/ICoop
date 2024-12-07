@@ -24,6 +24,8 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
     private Sprite[] wallSprites;
     private Logic active;
     private boolean isDestroyed = false ;
+    private boolean isActivated = true;
+    private boolean reActivate = false ;
     private boolean hasLeftArea = false;
 
     public ElementalWall(Area a, Orientation o, DiscreteCoordinates position, Logic active, String spriteName, boolean element) {
@@ -38,14 +40,26 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
 
     @Override
-    public boolean element() { return element; }
+    public boolean element() {return element;}
 
 
-    public void destroy() { isDestroyed = true; }
+    public void destroy() {isDestroyed = true;}
 
     public boolean isDestroyed() {return isDestroyed; }
 
-    public boolean isActive() { return active.isOn();}
+    public boolean isActive() {return active.isOn();}
+
+    public void desActivate() { isActivated = false ; }
+
+    public void activate() { isActivated = true ; }
+
+    public boolean isActivated() {return isActivated;}
+
+
+    @Override
+    public void update(float deltaTime) {
+    }
+
 
     public void enterArea(Area area, DiscreteCoordinates position) {
         area.registerActor(this);
@@ -65,7 +79,7 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
     @Override
     public void draw(Canvas canvas) {
-        if (!isDestroyed) wallSprites[getOrientation().ordinal()].draw(canvas);
+        if (isActivated) wallSprites[getOrientation().ordinal()].draw(canvas);
     }
 
     @Override
@@ -82,7 +96,7 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
     public boolean wantsViewInteraction(){ return false; }
 
     @Override
-    public boolean wantsCellInteraction(){ return true; }
+    public boolean wantsCellInteraction(){ return isActivated; }
 
 
     public List<DiscreteCoordinates> getFieldOfViewCells(){

@@ -76,9 +76,6 @@ public class Spawn extends ICoopArea {
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
         collectables.add(bomb);
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());
-        testwall =  new FireWall(this, Orientation.LEFT, new DiscreteCoordinates(7,7), Logic.FALSE);
-        testwall.enterArea(this, testwall.getCurrentMainCellCoordinates());
-        walls.add(testwall);
 
     }
 
@@ -90,7 +87,7 @@ public class Spawn extends ICoopArea {
     }
 
     @Override
-    public ArrayList<ElementalWall> getWalls() { return walls; }
+    public ArrayList<ElementalWall> getWalls() { return null; }
 
    @Override
     public Explosif getBombs(){ return bomb;}

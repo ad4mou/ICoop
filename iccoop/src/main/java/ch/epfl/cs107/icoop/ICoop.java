@@ -116,14 +116,16 @@ public final class ICoop extends AreaGame implements DialogHandler{
              }
              if (walls!=null){
                  for (ElementalWall wall : walls) {
-                     if (!wall.isActive()) wall.leaveArea();
+                     if (!wall.isActive()) wall.desActivate();
+                     else wall.activate();
                  }
+
              }
+
 
 
              if (player.isDead())  resetArea();
              if (player2.isDead()) resetArea();
-
              area.setCameraScaleFactor(player, player2);
              super.update(deltaTime);
          }

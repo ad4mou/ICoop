@@ -24,8 +24,6 @@ public class OrbWay extends ICoopArea{
     private DialogHandler ICoop;
     private final FireWall[] fireWalls = new FireWall[5];
     private final WaterWall[] waterWalls = new WaterWall[5];
-    private FireWall testwall;
-    private WaterWall testwall2;
     private final Heart[] hearts = new Heart[4];
     private PressurePlate[] pressurePlates = new PressurePlate[2];
     private ArrayList <ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
@@ -105,13 +103,6 @@ public class OrbWay extends ICoopArea{
             waterWalls[i].enterArea(this, waterWalls[i].getCurrentMainCellCoordinates());
             walls.add(waterWalls[i]);
         }
-
-        testwall =  new FireWall(this, Orientation.LEFT, new DiscreteCoordinates(7,6), Logic.TRUE);
-        testwall.enterArea(this, testwall.getCurrentMainCellCoordinates());
-        testwall2 = new WaterWall(this, Orientation.LEFT, new DiscreteCoordinates(7,12), Logic.TRUE);
-        testwall2.enterArea(this, testwall2.getCurrentMainCellCoordinates());
-
-
 
 
     }

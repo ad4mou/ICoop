@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop;
 
 import ch.epfl.cs107.icoop.actor.ElementalEntity;
+import ch.epfl.cs107.icoop.actor.ElementalWall;
 import ch.epfl.cs107.icoop.actor.Obstacle;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
@@ -96,6 +97,7 @@ public class ICoopBehavior extends AreaBehavior {
                 }
                 if ((entity instanceof ElementalEntity)&&(interactable instanceof ElementalEntity)){
                     if (((ElementalEntity) entity).element() != ((ElementalEntity) interactable).element()){
+                        if (interactable instanceof ElementalWall)  return !((ElementalWall) interactable).isActivated();
                         return false;
 
                     }

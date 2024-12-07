@@ -29,18 +29,23 @@ public class PressurePlate extends AreaEntity implements Logic {
 
     }
     @Override
-    public boolean isOn(){return true;}
+    public boolean isOn(){return pressed;}
 
 
     @Override
-    public boolean isOff(){return false;}
+    public boolean isOff(){return !pressed;}
 
     public void activate(){pressed = true;}
-
 
     @Override
     public void draw(Canvas canvas) {
         plateSprites[0].draw(canvas);
+    }
+
+    public void update(float deltaTime){
+        if (pressed) {
+            pressed = false;
+        }
     }
 
     public void enterArea(Area area, DiscreteCoordinates position) {
