@@ -16,14 +16,12 @@ import java.util.ArrayList;
  *	Author:      Adam
  */
 public class Spawn extends ICoopArea {
-    private Door[] doors = new Door[1];
+    private Door[] doors = new Door[2];
     private Rocher rock;
     private Explosif bomb;
     private static DialogHandler ICoop;
     public static boolean welcome = false;
     private ArrayList <ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
-    private FireWall testwall;
-    private ArrayList <ElementalWall> walls = new ArrayList <ElementalWall>();
 
     public Spawn(DialogHandler ICoop) {
         super();
@@ -68,11 +66,16 @@ public class Spawn extends ICoopArea {
         arrivalCoordinates[1] = new DiscreteCoordinates(1, 5);
         doors[0] = new Door("OrbWay", Logic.TRUE, arrivalCoordinates, this,
                 new DiscreteCoordinates(19, 15),new DiscreteCoordinates(19,16) );
+        DiscreteCoordinates[] arrivalCoordinates2 = new DiscreteCoordinates[2];
+        arrivalCoordinates2[0] = new DiscreteCoordinates(2, 39);
+        arrivalCoordinates2[1] = new DiscreteCoordinates(3, 39);
+        doors[1] = new Door("Maze", Logic.TRUE, arrivalCoordinates2, this, new DiscreteCoordinates(4,0), new DiscreteCoordinates(5,0));
+
         for (Door door : doors) {
             door.enterArea(this,door.getCurrentMainCellCoordinates());
         }
-        bomb = new Explosif(this, Orientation.DOWN,new DiscreteCoordinates(11,10), 50);
-        rock = new Rocher(this, Orientation.DOWN, new DiscreteCoordinates(10,10));
+        bomb = new Explosif(this, new DiscreteCoordinates(11,10));
+        rock = new Rocher(this, new DiscreteCoordinates(10,10));
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
         collectables.add(bomb);
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());

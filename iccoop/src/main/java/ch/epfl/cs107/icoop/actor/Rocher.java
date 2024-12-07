@@ -22,8 +22,8 @@ public class Rocher extends Obstacle{
     private boolean isDestroyed = false;
     private boolean hasLeftArea = false;
 
-    public Rocher(Area area, Orientation orientation, DiscreteCoordinates coords){
-        super(area, orientation, coords);
+    public Rocher(Area area, DiscreteCoordinates coords){
+        super(area, Orientation.DOWN, coords);
     }
 
     public void draw(Canvas canvas){

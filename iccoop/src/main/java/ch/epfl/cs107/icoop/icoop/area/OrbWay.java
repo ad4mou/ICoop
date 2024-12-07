@@ -55,7 +55,7 @@ public class OrbWay extends ICoopArea{
         else return new DiscreteCoordinates(1, 12);
     }
     /**
-     * Creates all the Doors for this Area
+     * Creates all the Objects for this Area
      */
     private void createObjects() {
         DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
