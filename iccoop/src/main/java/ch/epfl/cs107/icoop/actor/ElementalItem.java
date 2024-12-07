@@ -11,8 +11,8 @@ import ch.epfl.cs107.play.signal.logic.Logic;
 public abstract class ElementalItem extends ICoopCollectable implements ElementalEntity, Logic {
     private boolean element;
 
-    public ElementalItem(Area area, Orientation orientation, DiscreteCoordinates position, boolean isCollected, boolean element){
-        super(area, orientation, position,  isCollected);
+    public ElementalItem(Area area, Orientation orientation, DiscreteCoordinates position, boolean element){
+        super(area, orientation, position);
         this.element = element;
     }
 

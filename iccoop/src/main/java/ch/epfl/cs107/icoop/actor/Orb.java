@@ -47,7 +47,7 @@ public class Orb extends ElementalItem{
 
 
     public Orb(Area area, DiscreteCoordinates position, OrbType type, DialogHandler ICoop) {
-        super(area, Orientation.UP, position, false, type.element);
+        super(area, Orientation.UP, position, type.element);
         final Sprite[] sprites = new Sprite [ ANIMATION_FRAMES ];
         for ( int i = 0; i < ANIMATION_FRAMES ; i ++) {
             sprites [i] = new RPGSprite("icoop/orb", 1, 1, this ,
@@ -60,9 +60,7 @@ public class Orb extends ElementalItem{
 
     public void setDialog() { ICoop.publish(type.dialog); }
 
-    public List<DiscreteCoordinates>  getCurrentCells(){
-        return Collections.singletonList(getCurrentMainCellCoordinates());
-    }
+
 
     public void update(float deltaTime){animation.update(deltaTime);}
 

@@ -24,6 +24,7 @@ import ch.epfl.cs107.play.window.Keyboard;
 import ch.epfl.cs107.play.window.Window;
 import ch.epfl.cs107.play.window.swing.SwingWindow;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static ch.epfl.cs107.Play.*;
@@ -98,19 +99,26 @@ public final class ICoop extends AreaGame implements DialogHandler{
              ICoopArea area = (ICoopArea) getCurrentArea();
              Explosif bomb = area.getBombs();
              Rocher rock = area.getRocks();
-             Orb[] orbs = area.getOrbs();
-             if (bomb != null)
-                 if (bomb.hasExploded()|| bomb.isCollected()) {
-                    bomb.leaveArea();
+             ArrayList<ICoopCollectable> collectables = area.getCollectables();
+             ArrayList <ElementalWall> walls = area.getWalls();
+
+             if (bomb != null) if (bomb.hasExploded()) {
+                 bomb.leaveArea();
              }
+
              if (rock != null) if (rock.isDestroyed()) {
                  rock.leaveArea();
              }
-             if (orbs != null){
-                 for (Orb orb : orbs) {
-                     if (orb.isCollected()) orb.leaveArea();
+             for (ICoopCollectable collectable : collectables) {
+                     if (collectable.isCollected()) collectable.leaveArea();
+             }
+             if (walls!=null){
+                 for (ElementalWall wall : walls) {
+                     if (!wall.isActive()) wall.leaveArea();
                  }
              }
+
+
              if (player.isDead()) resetArea();
              if (player2.isDead()) resetArea();
 

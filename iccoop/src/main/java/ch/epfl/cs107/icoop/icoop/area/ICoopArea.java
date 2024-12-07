@@ -8,6 +8,8 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Window;
 
+import java.util.ArrayList;
+
 /*
  *	Author:      Adam
  */
@@ -67,18 +69,13 @@ public abstract class ICoopArea extends Area {
     public boolean isViewCentered () { return true ; }
 
 
-    public abstract Orb[] getOrbs();
-    /**
-     * @return the Bombs in this area (To adapt if we have more than one bomb)
-     */
+    public abstract ArrayList<ICoopCollectable> getCollectables();
+
+    public abstract ArrayList<ElementalWall> getWalls();
+
     public abstract Explosif getBombs();
 
-
-    /**
-     * @return the Rocks in this area (To adapt if we have more than one rock)
-     */
     public abstract Rocher getRocks();
-
 
 }
 

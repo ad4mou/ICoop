@@ -8,11 +8,15 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.signal.logic.Logic;
 
+import java.util.Collections;
+import java.util.List;
+
 /*
  *	Author:      Adam
  */
 public class WaterWall extends ElementalWall {
     private WaterWallInteractionHandler handler = new WaterWallInteractionHandler();
+    private boolean hasLeftArea  = false;
 
     public WaterWall(Area a, Orientation o, DiscreteCoordinates position, Logic active) {
         super(a, o, position, active, "water_wall", true);
@@ -34,5 +38,21 @@ public class WaterWall extends ElementalWall {
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+    }
+
+    @Override
+    public void leaveArea() {
+        if (!hasLeftArea) {
+            if (getOwnerArea() != null) {
+                getOwnerArea().unregisterActor(this); // Unregister the actor
+                setOwnerArea(null); // Clear the reference to the owner area
+            }
+            hasLeftArea = true;
+        }
+    }
+    @Override
+    public List<DiscreteCoordinates> getCurrentCells(){
+        return Collections.singletonList(getCurrentMainCellCoordinates());
+
     }
 }

@@ -43,13 +43,16 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
     public void destroy() { isDestroyed = true; }
 
-    public boolean isDestroyed() { return isDestroyed; }
+    public boolean isDestroyed() {return isDestroyed; }
+
+    public boolean isActive() { return active.isOn();}
 
     public void enterArea(Area area, DiscreteCoordinates position) {
         area.registerActor(this);
         setOwnerArea(area);
         setCurrentPosition(position.toVector());
     }
+
     public void leaveArea() {
         if (!hasLeftArea) {
             if (getOwnerArea() != null) {

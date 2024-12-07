@@ -34,7 +34,7 @@ public class Explosif extends ICoopCollectable implements Interactor {
 
 
     public Explosif(Area area, Orientation orientation, DiscreteCoordinates coords, int timer) {
-        super(area, orientation, coords, false);
+        super(area, orientation, coords);
         this.timer = timer;
         animation =  new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
                 ANIMATION_DURATION/2, true);
