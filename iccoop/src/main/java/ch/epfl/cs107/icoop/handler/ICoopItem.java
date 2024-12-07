@@ -12,12 +12,10 @@ public enum ICoopItem implements InventoryItem {
     EXPLOSIVE("Explosive", "explosive");
 
     private final String name;
-    private final String spriteName;
     private final Sprite sprite;
 
     ICoopItem(String name, String spriteName) {
         this.name = name;
-        this.spriteName = spriteName;
         this.sprite = new Sprite(spriteName,1,1, this.getSprite());
     }
 
