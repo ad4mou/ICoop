@@ -3,10 +3,12 @@ package ch.epfl.cs107.icoop;
 import ch.epfl.cs107.icoop.actor.ElementalEntity;
 import ch.epfl.cs107.icoop.actor.ElementalWall;
 import ch.epfl.cs107.icoop.actor.Obstacle;
+import ch.epfl.cs107.icoop.actor.Unstoppable;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.AreaBehavior;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
+import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.window.Window;
@@ -62,6 +64,7 @@ public class ICoopBehavior extends AreaBehavior {
             }
             return NULL;
         }
+
     }
 
 
@@ -85,25 +88,30 @@ public class ICoopBehavior extends AreaBehavior {
             return true;
         }
 
+
         @Override
         protected boolean canEnter(Interactable entity) {
 
-            if (takeCellSpace()) return false;
+            if (entity instanceof Unstoppable) return true;
+            else {
+                if (takeCellSpace()) return false;
 
-            // Check if there is an actor that cannot be walked on in the cell.
-            for (Interactable interactable : entities) {
-                if (interactable.takeCellSpace()){
-                    return false;
-                }
-                if ((entity instanceof ElementalEntity)&&(interactable instanceof ElementalEntity)){
-                    if (((ElementalEntity) entity).element() != ((ElementalEntity) interactable).element()){
-                        if (interactable instanceof ElementalWall)  return !((ElementalWall) interactable).isActivated();
+                // Check if there is an actor that cannot be walked on in the cell.
+                for (Interactable interactable : entities) {
+                    if (interactable.takeCellSpace()) {
                         return false;
+                    }
+                    if ((entity instanceof ElementalEntity) && (interactable instanceof ElementalEntity)) {
+                        if (((ElementalEntity) entity).element() != ((ElementalEntity) interactable).element()) {
+                            if (interactable instanceof ElementalWall)
+                                return !((ElementalWall) interactable).isActivated();
+                            return false;
 
+                        }
                     }
                 }
+                return true;
             }
-            return true;
         }
 
         @Override

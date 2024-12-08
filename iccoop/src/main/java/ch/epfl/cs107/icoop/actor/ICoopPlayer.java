@@ -58,7 +58,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private ICoopPlayerStatusGUI statusGUI;
     private ArrayList<Explosif> createdBombs = new ArrayList<Explosif>();
     private boolean notswitcheable = false;
-    private int notSwitcheableTimer =5;
+    private int coooldown;
 
 
     /**
@@ -186,8 +186,13 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         else if (keyboard.get(keys.switchItem()).isDown()){
             notswitcheable = true;
             switchItem();
-
+            coooldown= 20;
         }
+
+        if (coooldown > 0) {
+            coooldown -= deltaTime;
+        }
+
         if (keyboard.get(keys.useItem()).isDown()) useItem();
 
         if (isDisplacementOccurs()) {
