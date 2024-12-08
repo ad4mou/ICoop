@@ -33,10 +33,9 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     default void interactWith( Orb other, boolean isCellInteraction){
     }
 
-    default void interactWith(FireWall other, boolean isCellInteraction){
+    default void interactWith( ElementalWall other, boolean isCellInteraction){
     }
 
-    default void interactWith(WaterWall other, boolean isCellInteraction){}
 
     default void interactWith(Heart other, boolean isCellInteraction){}
 

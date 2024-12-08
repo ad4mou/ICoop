@@ -144,11 +144,29 @@ public class Explosif extends ICoopCollectable implements Interactor {
                 }
             }
         }
+        @Override
+        public void interactWith(Explosif other, boolean isCellInteraction) {
+            DiscreteCoordinates bomb = other.getCurrentMainCellCoordinates();
+            for (DiscreteCoordinates a : getFieldOfViewCells()) {
+                if (a.x == bomb.x && a.y == bomb.y) {
+                    other.activate();
+                }
+            }
+        }
+        @Override
+        public void interactWith(ElementalWall other, boolean isCellInteraction ) {
+            DiscreteCoordinates wall = other.getCurrentMainCellCoordinates();
+            DiscreteCoordinates bomb = getCurrentMainCellCoordinates();
+            if (bomb.x == wall.x && bomb.y == wall.y){
+                    other.destroy();
+                }
+        }
+
     }
 
     @Override
     public boolean wantsCellInteraction() {
-        return true;
+        return isExploding;
     }
 
     @Override

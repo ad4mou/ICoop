@@ -43,7 +43,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private OrientedAnimation animation;
     private boolean changeArea = false;
     private Door passingDoor;
-    private final ICoopPlayerInteractionHandler handler = new  ICoopPlayerInteractionHandler();
+    private final ICoopPlayerInteractionHandler handler = new ICoopPlayerInteractionHandler();
     private static final int MAX_LIFE = 5;
     private boolean isVulnerable = true;
     private int invulnerabilityDuration;
@@ -52,15 +52,16 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private Damage damageType;
     private boolean immunity = false;
     private ICoopInventory inventory;
-    private ICoopItem currentItem;
+    private int currentItemIndex = 0;
     private ICoopItem[] itemOrder = ICoopItem.values();
+    private ICoopItem currentItem;
     private ICoopPlayerStatusGUI statusGUI;
     private ArrayList<Explosif> createdBombs = new ArrayList<Explosif>();
+    private boolean notswitcheable = false;
+    private int notSwitcheableTimer =5;
 
-    
 
     /**
-     *
      * @param a : True stands for water, False for Fire.
      */
 
@@ -71,38 +72,36 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             keys = KeyBindings.BLUE_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player2";
 
-        }
-
-        else {
-            element = a ;
+        } else {
+            element = a;
             keys = KeyBindings.RED_PLAYER_KEY_BINDINGS;
             prefix = "icoop/player";
         }
     }
 
     /**
-     * @param owner (Area) area to which the player belong
+     * @param owner       (Area) area to which the player belong
      * @param orientation (Orientation) the initial orientation of the player
      * @param coordinates (DiscreteCoordinates) the initial position in the grid
-     * @param element indicates if it is Blue Player (True) or Red Player (False).
+     * @param element     indicates if it is Blue Player (True) or Red Player (False).
      */
 
     public ICoopPlayer(Area owner, Orientation orientation, DiscreteCoordinates coordinates, boolean element) {
         super(owner, orientation, coordinates);
         element(element);
 
-        final Vector anchor = new Vector (0 , 0) ;
-        final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
-        animation = new OrientedAnimation ( prefix , ANIMATION_DURATION , this ,
-                anchor , orders , 4, 1, 2, 16 , 32 ,
-                true );
-        health = new Health ( this , Transform.I. translated (0 , 1.75f) , MAX_LIFE ,
-                true );
+        final Vector anchor = new Vector(0, 0);
+        final Orientation[] orders = {DOWN, RIGHT, UP, LEFT};
+        animation = new OrientedAnimation(prefix, ANIMATION_DURATION, this,
+                anchor, orders, 4, 1, 2, 16, 32,
+                true);
+        health = new Health(this, Transform.I.translated(0, 1.75f), MAX_LIFE,
+                true);
         resetMotion();
         inventory = new ICoopInventory();
-        inventory.addPocketItem(ICoopItem.SWORD,1);
-        inventory.addPocketItem(ICoopItem.EXPLOSIVE,1);
-        currentItem = ICoopItem.SWORD;
+        inventory.addPocketItem(ICoopItem.SWORD, 1);
+        inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
+        currentItem = itemOrder[0];
 
     }
 
@@ -111,65 +110,60 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
     public void switchItem() {
-        int currentIndex = 0;
-        for (int i = 0; i < itemOrder.length; i++) {
-            if (itemOrder[i] == currentItem) {
-                currentIndex = i;
-                break;
-            }
-        }
-
+        int temp = currentItemIndex;
         for (int i = 1; i <= itemOrder.length; i++) {
-            int nextIndex = (currentIndex + i) % itemOrder.length;
-            if (possess(itemOrder[nextIndex])) {
-                currentItem = itemOrder[nextIndex];
-                break;
+            currentItemIndex = ((temp + i) % itemOrder.length);
+            System.out.println(currentItemIndex);
+            if (possess(itemOrder[currentItemIndex])) {
+                currentItem = itemOrder[currentItemIndex];
+                return;
             }
         }
     }
+
+
     public void useItem() {
-        if (currentItem instanceof ICoopItem) {
-            ICoopItem item = (ICoopItem) currentItem;
+        if (currentItem == ICoopItem.EXPLOSIVE) {
+            Vector target = getPosition();
+            int targetX = (int) target.getX();
+            int targetY = (int) target.getY();
 
-            if (item == ICoopItem.EXPLOSIVE) {
-                Vector target = getPosition();
-                int targetX = (int) target.getX();
-                int targetY = (int) target.getY();
+            switch (getOrientation()) {
+                case UP:
+                    targetY += 1;
+                    break;
+                case DOWN:
+                    targetY -= 1;
+                    break;
+                case LEFT:
+                    targetX -= 1;
+                    break;
+                case RIGHT:
+                    targetX += 1;
+                    break;
+                default:
+                    break;
+            }
 
-                switch (getOrientation()) {
-                    case UP:
-                        targetY += 1;
-                        break;
-                    case DOWN:
-                        targetY -= 1;
-                        break;
-                    case LEFT:
-                        targetX -= 1;
-                        break;
-                    case RIGHT:
-                        targetX += 1;
-                        break;
-                    default:
-                        break;
+            DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
+            java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
+            if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
+                if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
+                    Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
+                    createdBombs.add(explosive);
+                    explosive.enterArea(getOwnerArea(), new DiscreteCoordinates(targetX, targetY));
                 }
-
-                DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
-                java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
-                if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
-                    if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
-                        Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
-                        createdBombs.add(explosive);
-                        explosive.enterArea(getOwnerArea(), new DiscreteCoordinates(targetX, targetY));
-                    }
-                }
-                else {
-                    System.out.println("Impossible de placer un explosif ici !");
-                }
+            } else {
+                System.out.println("Impossible de placer un explosif ici !");
             }
         }
+
     }
 
-    public ICoopItem getCurrentItem() { return currentItem;}
+    public ICoopItem getCurrentItem() {
+        return currentItem;
+
+    }
 
     public ArrayList<Explosif> getCreatedBombs() { return createdBombs;}
 
@@ -178,6 +172,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
     @Override
     public void update(float deltaTime) {
+
         Keyboard keyboard = getOwnerArea().getKeyboard();
 
         moveIfPressed(Orientation.LEFT, keyboard.get(keys.left()));
@@ -185,7 +180,14 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         moveIfPressed(RIGHT, keyboard.get(keys.right()));
         moveIfPressed(DOWN, keyboard.get(keys.down()));
 
-        if (keyboard.get(keys.switchItem()).isDown()) switchItem();
+        if (notswitcheable){
+            notswitcheable = false;
+        }
+        else if (keyboard.get(keys.switchItem()).isDown()){
+            notswitcheable = true;
+            switchItem();
+
+        }
         if (keyboard.get(keys.useItem()).isDown()) useItem();
 
         if (isDisplacementOccurs()) {
@@ -324,8 +326,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 other.activate();
             }
             if (isCellInteraction) {
-                other.collect();
-                inventory.addPocketItem(ICoopItem.EXPLOSIVE,1);
+                if (inventory.addPocketItem(ICoopItem.EXPLOSIVE,1)) other.collect();
+
             }
         }
 

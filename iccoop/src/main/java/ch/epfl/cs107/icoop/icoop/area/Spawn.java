@@ -77,7 +77,6 @@ public class Spawn extends ICoopArea {
         bomb = new Explosif(this, new DiscreteCoordinates(11,10));
         rock = new Rocher(this, new DiscreteCoordinates(10,10));
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
-        collectables.add(bomb);
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());
 
     }

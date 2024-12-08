@@ -56,10 +56,6 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
     public boolean isActivated() {return isActivated;}
 
 
-    @Override
-    public void update(float deltaTime) {
-    }
-
 
     public void enterArea(Area area, DiscreteCoordinates position) {
         area.registerActor(this);
@@ -109,7 +105,7 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
 
     @Override
-    public boolean isViewInteractable(){ return false;}
+    public boolean isViewInteractable(){ return     false;}
 
 
     @Override

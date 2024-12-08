@@ -109,7 +109,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              ArrayList <ElementalWall> walls = area.getWalls();
 
              for (Explosif bomb : bombs) {
-                 if (bomb != null) if (bomb.hasExploded()) {
+                 if (bomb != null) if ((bomb.hasExploded())||(bomb.isCollected())) {
                      bomb.leaveArea();
                  }
              }
@@ -122,8 +122,13 @@ public final class ICoop extends AreaGame implements DialogHandler{
              }
              if (walls!=null){
                  for (ElementalWall wall : walls) {
-                     if (!wall.isActive()) wall.desActivate();
-                     else wall.activate();
+                     if (wall.isDestroyed()) {
+                         wall.leaveArea();
+                     }
+                     else {
+                        if (!wall.isActive()) wall.desActivate();
+                        else wall.activate();
+                    }
                  }
 
              }
