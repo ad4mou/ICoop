@@ -11,4 +11,6 @@ public class ICoopInventory extends Inventory {
         super(DEFAULT_POCKET_NAME);
     }
 
+
+
 }

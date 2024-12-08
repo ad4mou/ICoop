@@ -31,6 +31,8 @@ public class Explosif extends ICoopCollectable implements Interactor {
     private Animation animation;
     private final int ANIMATION_DURATION = 24;
     private final ExplosifInteractionHandler handler = new ExplosifInteractionHandler();
+    private boolean immunity = true;
+    private int immunityTimer = 8;
 
 
     public Explosif(Area area, DiscreteCoordinates coords) {
@@ -40,8 +42,19 @@ public class Explosif extends ICoopCollectable implements Interactor {
                 ANIMATION_DURATION/2, true);
     }
 
+    public boolean immunity() { return immunity; }
+
+
+
     @Override
     public void update(float deltaTime) {
+        if (immunity){
+            immunityTimer--;
+            if (immunityTimer <= 0){
+                immunity = false;
+            }
+        }
+
         if (isActivated) {
             animation.update(deltaTime);
             if (!isExploding) {

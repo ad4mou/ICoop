@@ -5,13 +5,14 @@ import ch.epfl.cs107.icoop.KeyBindings;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.icoop.handler.ICoopItem;
+import ch.epfl.cs107.icoop.handler.ICoopPlayerStatusGUI;
 import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
-import ch.epfl.cs107.play.areagame.handler.Inventory;
+import ch.epfl.cs107.play.areagame.handler.Inventory.Holder;
 import ch.epfl.cs107.play.areagame.handler.InventoryItem;
 import ch.epfl.cs107.play.engine.actor.*;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -23,6 +24,7 @@ import ch.epfl.cs107.play.window.Canvas;
 import ch.epfl.cs107.play.window.Keyboard;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -32,8 +34,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor {
-
+public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor, Holder {
     private final static int MOVE_DURATION = 5; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
@@ -51,8 +52,12 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private Damage damageType;
     private boolean immunity = false;
     private ICoopInventory inventory;
-    private InventoryItem currentItem;
+    private ICoopItem currentItem;
     private ICoopItem[] itemOrder = ICoopItem.values();
+    private ICoopPlayerStatusGUI statusGUI;
+    private ArrayList<Explosif> createdBombs = new ArrayList<Explosif>();
+
+    
 
     /**
      *
@@ -133,10 +138,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
                 switch (getOrientation()) {
                     case UP:
-                        targetY -= 1;
+                        targetY += 1;
                         break;
                     case DOWN:
-                        targetY += 1;
+                        targetY -= 1;
                         break;
                     case LEFT:
                         targetX -= 1;
@@ -151,39 +156,37 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
                 java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
                 if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
-                    Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
-                    getOwnerArea().registerActor(explosive);
-                    inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1);
-                } else {
+                    if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
+                        Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
+                        createdBombs.add(explosive);
+                        explosive.enterArea(getOwnerArea(), new DiscreteCoordinates(targetX, targetY));
+                    }
+                }
+                else {
                     System.out.println("Impossible de placer un explosif ici !");
                 }
             }
         }
     }
 
+    public ICoopItem getCurrentItem() { return currentItem;}
+
+    public ArrayList<Explosif> getCreatedBombs() { return createdBombs;}
+
     /**
      * @param deltaTime elapsed time since last update, in seconds, non-negative
      */
     @Override
     public void update(float deltaTime) {
-
         Keyboard keyboard = getOwnerArea().getKeyboard();
 
         moveIfPressed(Orientation.LEFT, keyboard.get(keys.left()));
         moveIfPressed(UP, keyboard.get(keys.up()));
         moveIfPressed(RIGHT, keyboard.get(keys.right()));
         moveIfPressed(DOWN, keyboard.get(keys.down()));
-        if (element){
-            if (keyboard.get(KeyBindings.BLUE_PLAYER_KEY_BINDINGS.switchItem()).isDown()) {
-                switchItem();}
-            if (keyboard.get(KeyBindings.BLUE_PLAYER_KEY_BINDINGS.useItem()).isDown()) {
-                useItem();}
-        }else {
-            if (keyboard.get(KeyBindings.RED_PLAYER_KEY_BINDINGS.switchItem()).isDown()) {
-                switchItem();}
-            if (keyboard.get(KeyBindings.RED_PLAYER_KEY_BINDINGS.useItem()).isDown()) {
-                useItem();}
-        }
+
+        if (keyboard.get(keys.switchItem()).isDown()) switchItem();
+        if (keyboard.get(keys.useItem()).isDown()) useItem();
 
         if (isDisplacementOccurs()) {
             animation.update(deltaTime);
@@ -205,6 +208,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             tookAHit = false;
             immunity = true;
         }
+
 
         super.update(deltaTime);
     }
@@ -264,8 +268,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             }
         }
         else {animation.draw(canvas);}
-
         health.draw(canvas);
+        statusGUI = new ICoopPlayerStatusGUI(this, !element);
+        statusGUI.draw(canvas);
+
     }
 
 
@@ -314,11 +320,12 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         }
         @Override
         public void interactWith( Explosif other, boolean isCellInteraction) {
-            if (!isCellInteraction) {
+            if ((!isCellInteraction)&&(!other.immunity())) {
                 other.activate();
             }
             if (isCellInteraction) {
                 other.collect();
+                inventory.addPocketItem(ICoopItem.EXPLOSIVE,1);
             }
         }
 
