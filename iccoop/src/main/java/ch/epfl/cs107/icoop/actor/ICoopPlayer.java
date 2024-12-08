@@ -57,8 +57,11 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private ICoopItem currentItem;
     private ICoopPlayerStatusGUI statusGUI;
     private ArrayList<Explosif> createdBombs = new ArrayList<Explosif>();
-    private boolean notswitcheable = false;
-    private int coooldown;
+    private boolean switcheable = true;
+    private int cooldown = 10;
+    private boolean useable = true;
+    private int cooldown2 = 10;
+
 
 
     /**
@@ -113,7 +116,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         int temp = currentItemIndex;
         for (int i = 1; i <= itemOrder.length; i++) {
             currentItemIndex = ((temp + i) % itemOrder.length);
-            System.out.println(currentItemIndex);
             if (possess(itemOrder[currentItemIndex])) {
                 currentItem = itemOrder[currentItemIndex];
                 return;
@@ -147,15 +149,21 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
             DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
             java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
-            if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
-                if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
+            if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)){
+                if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
                     Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
                     createdBombs.add(explosive);
                     explosive.enterArea(getOwnerArea(), new DiscreteCoordinates(targetX, targetY));
                 }
-            } else {
-                System.out.println("Impossible de placer un explosif ici !");
+                else {
+                    System.out.println("Impossible de placer un explosif ici !");
+                    inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
+                }
             }
+            else {
+                System.out.println("Plus de munitions.");
+            }
+
         }
 
     }
@@ -180,20 +188,35 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         moveIfPressed(RIGHT, keyboard.get(keys.right()));
         moveIfPressed(DOWN, keyboard.get(keys.down()));
 
-        if (notswitcheable){
-            notswitcheable = false;
+        if (keyboard.get(keys.switchItem()).isDown()) {
+            if (switcheable) {
+                switcheable = false;
+                cooldown = 10;
+                switchItem();
+            }
         }
-        else if (keyboard.get(keys.switchItem()).isDown()){
-            notswitcheable = true;
-            switchItem();
-            coooldown= 20;
+        if (!switcheable) {
+            if (cooldown > 0) {
+                cooldown--;
+            } else {
+                switcheable = true;
+            }
         }
 
-        if (coooldown > 0) {
-            coooldown -= deltaTime;
+        if (keyboard.get(keys.useItem()).isDown()) {
+            if (useable) {
+                useable = false;
+                cooldown2 = 10;
+                useItem();
+            }
         }
-
-        if (keyboard.get(keys.useItem()).isDown()) useItem();
+        if (!useable) {
+            if (cooldown2 > 0) {
+                cooldown2--;
+            } else {
+                useable = true;
+            }
+        }
 
         if (isDisplacementOccurs()) {
             animation.update(deltaTime);
