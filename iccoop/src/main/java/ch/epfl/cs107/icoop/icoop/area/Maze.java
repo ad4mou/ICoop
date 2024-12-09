@@ -23,6 +23,7 @@ public class Maze extends ICoopArea{
     private Explosif bomb;
     private ArrayList<ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
     private ArrayList <ElementalWall> walls = new ArrayList <ElementalWall>();
+    private HellSkull[] hellSkulls;
 
 
     public Maze(DialogHandler ICoop) {
@@ -98,6 +99,21 @@ public class Maze extends ICoopArea{
         bomb = new Explosif(this,new DiscreteCoordinates(6,25));
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
 
+
+        hellSkulls = new HellSkull[10];
+        hellSkulls[0] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(12, 33));
+        hellSkulls[1] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(12, 31));
+        hellSkulls[2] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(12, 29));
+        hellSkulls[3] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(12, 27));
+        hellSkulls[4] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(12, 25));
+        hellSkulls[5] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(10, 33));
+        hellSkulls[6] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(10, 32));
+        hellSkulls[7] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(10, 30));
+        hellSkulls[8] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(10, 28));
+        hellSkulls[9] = new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(10, 26));
+        for (HellSkull hellSkull : hellSkulls) {
+            hellSkull.enterArea(this,hellSkull.getCurrentMainCellCoordinates());
+        }
 
     }
 
