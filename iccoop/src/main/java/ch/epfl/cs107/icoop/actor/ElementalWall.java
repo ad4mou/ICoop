@@ -105,7 +105,7 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
 
     @Override
-    public boolean isViewInteractable(){ return     false;}
+    public boolean isViewInteractable(){ return true;}
 
 
     @Override
