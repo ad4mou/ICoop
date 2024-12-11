@@ -40,4 +40,8 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     default void interactWith(Heart other, boolean isCellInteraction){}
 
     default void interactWith( PressurePlate other, boolean isCellInteraction){}
+
+    default void interactWith(Foe other, boolean isCellInteraction){
+    }
+
 }

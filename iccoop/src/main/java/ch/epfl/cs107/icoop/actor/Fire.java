@@ -1,63 +1,70 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.List;
 
-public class Fire extends Projectile implements Unstoppable{
+public class Fire extends Projectile{
     private static final int FIRE_DAMAGE = 1;
+    private final Animation animation;
+    private FireInteractionHandler handler = new FireInteractionHandler();
 
     public Fire(Area area, Orientation orientation, DiscreteCoordinates coords, int speed, int maxDistance) {
         super(area, orientation,coords, speed, maxDistance);
+        animation = new Animation("icoop/fire", 7, 1, 1, this , 16, 16,
+                        4, true);
     }
 
-    @Override
-    protected void interactWith(Entity entity) {
-        if (entity instanceof Foe) {
-            Foe foe = (Foe) entity;
-            foe.takeDamage(Damage.FIRE, FIRE_DAMAGE);
-        } else if (entity instanceof ICoopPlayer) {
-            ICoopPlayer player = (ICoopPlayer) entity;
-            player.takeAHit(FIRE_DAMAGE, Damage.FIRE);
-        }else if (entity instanceof Explosif) {
-            Explosif explosive = (Explosif) entity;
-            explosive.explode();
+    public void update(float deltaTime){ super.update(deltaTime); }
+
+
+
+    public void interactWith(Interactable other, boolean isCellInteraction){
+        other.acceptInteraction(handler, isCellInteraction);
+    }
+
+
+
+
+    private class FireInteractionHandler implements ICoopInteractionVisitor {
+        @Override
+        public void interactWith(Foe other, boolean isCellInteraction){
+            other.takeDamage(Damage.FIRE, FIRE_DAMAGE);
+        }
+        @Override
+        public void interactWith(ICoopPlayer other, boolean isCellInteraction){
+            other.takeAHit(FIRE_DAMAGE, Damage.FIRE);
+        }
+        @Override
+        public void interactWith(Explosif other, boolean isCellInteraction){
+            other.explode();
         }
     }
 
-    @Override
-    protected void disappear() {
-        super.disappear();
-        new Animation("icoop/fire", 7, 1, 1, this , 16, 16, 4, true);
+
+    public List<DiscreteCoordinates> getFieldOfViewCells() {
+        return List.of(getCurrentMainCellCoordinates());
     }
 
     @Override
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return List.of();
+    public void draw(Canvas canvas) {
+        animation.draw(canvas);
     }
 
-    @Override
-    public boolean takeCellSpace() {
-        return false;
-    }
 
-    @Override
-    public boolean isCellInteractable() {
-        return false;
-    }
 
-    @Override
-    public boolean isViewInteractable() {
-        return false;
-    }
 
-    @Override
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
 
-    }
+
+
+
+
 }

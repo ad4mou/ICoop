@@ -33,7 +33,7 @@ import static ch.epfl.cs107.Play.*;
 
 public final class ICoop extends AreaGame implements DialogHandler{
 
-    private final String[] areas = {"Spawn","OrbWay"};
+    private final String[] areas = {"Spawn","OrbWay","Maze"};
     private ICoopPlayer player;
     private ICoopPlayer player2;
     private Actor cOM;
@@ -160,7 +160,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Maze", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
