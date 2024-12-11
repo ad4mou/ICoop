@@ -12,6 +12,7 @@ import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
+import ch.epfl.cs107.play.math.random.RandomGenerator;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
@@ -23,6 +24,9 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 public class BombFoe extends Foe{
     private static final int MAX_HEALTH = 2;
     private static final int MAX_INACTION = 24;
+    private boolean inactive= false;
+    private int inactionTimer;
+    private int speedFactor = 1;
     private static final int MAX_PROTECTION = 72;
     private static final int MIN_PROTECTION = 120;
     private static final int FOV = 8;
@@ -43,15 +47,33 @@ public class BombFoe extends Foe{
     }
 
     public void update(float deltaTime){
-        switch (state){
-            case Idle :
+        if (inactive){
+            inactionDuration--;
+            if (inactionDuration<=0){
+                inactive= false;
+            }
 
-                break;
-                case Protecting :
+        }
+        else{
+            switch (state) {
+                case Idle:
+                    if (!isDisplacementOccurs()) {
+                        randomMove();
+                        inactive = true;
+                        inactionTimer = RandomGenerator.getInstance().nextInt(MAX_INACTION);
+
+                    }
+
                     break;
-                    case Attacking :
-                        break;
+                case Protecting:
+                    break;
+                case Attacking:
+                    targetedMove();
+                    lauchBomb();
+                    state = State.Protecting;
+                    break;
 
+            }
         }
 
 
@@ -61,24 +83,61 @@ public class BombFoe extends Foe{
         super.update(deltaTime);
     }
 
+    private void randomMove(){
+        double randDouble = RandomGenerator.getInstance().nextDouble() ;
+        if (randDouble < 0.4){ //orientation change
+            int randomInt = RandomGenerator.getInstance().nextInt(99);
+            switch(randomInt/25) {
+                case 0:
+                    orientate(DOWN);
+                    break;
+                case 1:
+                    orientate(UP);
+                    break;
+                case 2:
+                    orientate(LEFT);
+                    break;
+                case 3:
+                    orientate(RIGHT);
+                    break;
+                default:
+                    break;
+            }
+            move(ANIMATION_DURATION/speedFactor);
+        }
+        else {
+            move(ANIMATION_DURATION/speedFactor);
+        }
+    }
+
+    private void targetedMove(){
+
+    }
+
+    private void lauchBomb(){
+
+    }
 
     @Override
     public void draw(Canvas canvas) {
         final Vector anchor = new Vector( -0.5f , 0) ;
         final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
-        switch (state){
-            case Idle :
-                setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION /3, this, anchor,
-                                        orders , 4, 2, 2, 32 , 32 , true ));
+        switch (state) {
+            case Idle:
+                setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
+                        orders, 4, 2, 2, 32, 32, true));
+                speedFactor =2;
                 break;
-                case Protecting :
-                    setAnimation(new OrientedAnimation ("icoop/bombFoe.protecting", ANIMATION_DURATION /3 ,this,
-                                   anchor , orders , 4, 2, 2, 32, 32, false ));
-                    break;
-                    case Attacking :
-                        break;
-                        default :
-                            break;
+            case Protecting:
+                setAnimation(new OrientedAnimation("icoop/bombFoe.protecting", ANIMATION_DURATION / 3, this,
+                        anchor, orders, 4, 2, 2, 32, 32, false));
+                speedFactor =6;
+                break;
+            case Attacking:
+                speedFactor =1;
+                break;
+            default :
+                break;
         }
 
         super.draw(canvas);
@@ -94,20 +153,20 @@ public class BombFoe extends Foe{
             DiscreteCoordinates currentCell = getCurrentMainCellCoordinates();
             for (int i=1; i<=this.FOV; i++){
                 switch (getOrientation()) {
-                    case UP :
-                        FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y+i)));
+                    case UP:
+                        FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y + i)));
                         break;
-                        case DOWN :
-                            FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y-i)));
-                            break;
-                            case LEFT :
-                                FOV.add(currentCell.jump(new Vector(currentCell.x-i, currentCell.y)));
-                                break;
-                                case RIGHT :
-                                    FOV.add(currentCell.jump(new Vector(currentCell.x+i, currentCell.y)));
-                                    break;
-                                    default :
-                                        break;
+                    case DOWN:
+                        FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y - i)));
+                        break;
+                    case LEFT:
+                        FOV.add(currentCell.jump(new Vector(currentCell.x - i, currentCell.y)));
+                        break;
+                    case RIGHT:
+                        FOV.add(currentCell.jump(new Vector(currentCell.x + i, currentCell.y)));
+                        break;
+                    default :
+                        break;
                 }
 
             }
