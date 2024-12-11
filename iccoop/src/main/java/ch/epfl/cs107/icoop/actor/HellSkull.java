@@ -37,9 +37,10 @@ public class HellSkull extends Foe{
 
     private void shootFlame() {
         DiscreteCoordinates targetPosition = getCurrentMainCellCoordinates().jump(getOrientation().toVector());
-        //if (getOwnerArea().canEnterAreaCells(this, List.of(targetPosition))) {
         Fire fire = new Fire(getOwnerArea(), getOrientation(), targetPosition, 1, 30);
-        fire.enterArea(getOwnerArea(), targetPosition);
+        if (getOwnerArea().canEnterAreaCells(fire, List.of(targetPosition))) {
+            fire.enterArea(getOwnerArea(), targetPosition);
+        }
 
     }
 
@@ -57,11 +58,6 @@ public class HellSkull extends Foe{
     @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
-    }
-
-    @Override
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return List.of(getCurrentMainCellCoordinates());
     }
 
     @Override

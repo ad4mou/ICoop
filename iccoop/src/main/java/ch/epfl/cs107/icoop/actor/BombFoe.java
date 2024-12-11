@@ -4,28 +4,144 @@ package ch.epfl.cs107.icoop.actor;
  *	Author:      Adam
  */
 
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.play.areagame.actor.Interactable;
+import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
+import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
+import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
-/*
+import ch.epfl.cs107.play.math.Vector;
+import ch.epfl.cs107.play.window.Canvas;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import static ch.epfl.cs107.play.math.Orientation.*;
+
 public class BombFoe extends Foe{
     private static final int MAX_HEALTH = 2;
     private static final int MAX_INACTION = 24;
     private static final int MAX_PROTECTION = 72;
     private static final int MIN_PROTECTION = 120;
-    private static final int MAX_INTERACTION_RANGE = 8;
-    private static Orientation startOrientation = Orientation.DOWN;
-
-    private int health;
-    private String state;
+    private static final int FOV = 8;
     private int inactionDuration;
+    private State state;
+    private BombFoeInteractionHandler handler = new BombFoeInteractionHandler();
 
-
-    public BombFoe (Area owner, DiscreteCoordinates coordinates){
-        super(owner, startOrientation, coordinates, 2, List.of(Damage.PHYSICAL, Damage.FIRE));
-        this.health = MAX_HEALTH;
-
+    private enum State{
+        Idle, Protecting, Attacking;
     }
 
 
-}*/
+
+    public BombFoe (Area owner, DiscreteCoordinates coordinates){
+        super(owner, DOWN, coordinates, 2, Damage.PHYSICAL, Damage.FIRE);
+        this.state = State.Idle;
+
+    }
+
+    public void update(float deltaTime){
+        switch (state){
+            case Idle :
+
+                break;
+                case Protecting :
+                    break;
+                    case Attacking :
+                        break;
+
+        }
+
+
+
+
+
+        super.update(deltaTime);
+    }
+
+
+    @Override
+    public void draw(Canvas canvas) {
+        final Vector anchor = new Vector( -0.5f , 0) ;
+        final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
+        switch (state){
+            case Idle :
+                setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION /3, this, anchor,
+                                        orders , 4, 2, 2, 32 , 32 , true ));
+                break;
+                case Protecting :
+                    setAnimation(new OrientedAnimation ("icoop/bombFoe.protecting", ANIMATION_DURATION /3 ,this,
+                                   anchor , orders , 4, 2, 2, 32, 32, false ));
+                    break;
+                    case Attacking :
+                        break;
+                        default :
+                            break;
+        }
+
+        super.draw(canvas);
+    }
+
+    @Override
+    public List<DiscreteCoordinates> getFieldOfViewCells() {
+        if (state== State.Attacking){
+            return Collections.singletonList (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
+        }
+        else {
+            List<DiscreteCoordinates> FOV = new ArrayList<DiscreteCoordinates>();
+            DiscreteCoordinates currentCell = getCurrentMainCellCoordinates();
+            for (int i=1; i<=this.FOV; i++){
+                switch (getOrientation()) {
+                    case UP :
+                        FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y+i)));
+                        break;
+                        case DOWN :
+                            FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y-i)));
+                            break;
+                            case LEFT :
+                                FOV.add(currentCell.jump(new Vector(currentCell.x-i, currentCell.y)));
+                                break;
+                                case RIGHT :
+                                    FOV.add(currentCell.jump(new Vector(currentCell.x+i, currentCell.y)));
+                                    break;
+                                    default :
+                                        break;
+                }
+
+            }
+            return FOV;
+        }
+
+    }
+
+    public void interactWith(Interactable other, boolean isCellInteraction){
+        other.acceptInteraction(handler, isCellInteraction);
+    }
+
+
+    private class BombFoeInteractionHandler implements ICoopInteractionVisitor {
+        @Override
+        public void interactWith(ICoopPlayer other, boolean isCellInteraction) {
+            state = State.Attacking;
+
+        }
+    }
+
+
+    @Override
+    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
+        if (v==null);
+        else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+    }
+
+
+    @Override
+    public boolean wantsCellInteraction(){ return false; }
+
+    @Override
+    public boolean wantsViewInteraction(){ return state==State.Idle || state==State.Attacking ; }
+}
 
 

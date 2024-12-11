@@ -29,6 +29,7 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     private boolean isDying = false;
     private boolean isDead = false;
     private final int MAX_HEALTH;
+    public static final int ANIMATION_DURATION = 24;
 
 
 
@@ -94,6 +95,11 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     }
 
     public void leaveArea() {getOwnerArea().unregisterActor(this);}
+
+    @Override
+    public List<DiscreteCoordinates> getCurrentCells() {
+        return List.of(getCurrentMainCellCoordinates());
+    }
 
     @Override
     public boolean isCellInteractable() { return true;}

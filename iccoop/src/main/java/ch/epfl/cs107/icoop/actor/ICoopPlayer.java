@@ -150,8 +150,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
             java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
             if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)){
-                if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
-                    Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
+                Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
+                if (getOwnerArea().canEnterAreaCells(explosive, targetPositions)) {
                     createdBombs.add(explosive);
                     explosive.enterArea(getOwnerArea(), new DiscreteCoordinates(targetX, targetY));
                 }

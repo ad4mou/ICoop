@@ -23,7 +23,10 @@ public class Fire extends Projectile{
                         4, true);
     }
 
-    public void update(float deltaTime){ super.update(deltaTime); }
+    public void update(float deltaTime){
+        animation.update(deltaTime);
+        super.update(deltaTime);
+    }
 
 
 
@@ -45,7 +48,7 @@ public class Fire extends Projectile{
         }
         @Override
         public void interactWith(Explosif other, boolean isCellInteraction){
-            other.explode();
+            other.activate();
         }
     }
 

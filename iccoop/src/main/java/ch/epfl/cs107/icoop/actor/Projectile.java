@@ -17,22 +17,25 @@ import java.util.List;
 public abstract class Projectile extends MovableAreaEntity implements Interactor, Unstoppable {
     private final int speed;
     private int distanceLeft;
-    private final int MOVE_DURATION = 5;
+    private final int MOVE_DURATION = 6;
 
     public Projectile(Area area, Orientation orientation, DiscreteCoordinates coords, int speed, int Distance) {
         super(area, orientation, coords);
         this.speed = speed;
         this.distanceLeft = Distance;
+        resetMotion();
     }
 
     @Override
     public void update(float deltaTime) {
         if (distanceLeft <= 0) {
             leaveArea();
-        } else {
+        }
+        else {
             move(MOVE_DURATION/speed);
             distanceLeft--;
         }
+        super.update(deltaTime);
     }
 
     public void acceptInteraction(AreaInteractionVisitor visitor, boolean isCellInteraction) {}
