@@ -33,6 +33,9 @@ public class BombFoe extends Foe{
     private int inactionDuration;
     private State state;
     private BombFoeInteractionHandler handler = new BombFoeInteractionHandler();
+    final Vector anchor = new Vector(-0.5f, 0);
+    final Orientation[] orders = {DOWN , RIGHT , UP, LEFT};
+
 
     private enum State{
         Idle, Protecting, Attacking;
@@ -43,6 +46,8 @@ public class BombFoe extends Foe{
     public BombFoe (Area owner, DiscreteCoordinates coordinates){
         super(owner, DOWN, coordinates, 2, Damage.PHYSICAL, Damage.FIRE);
         this.state = State.Idle;
+        setAnimation(new OrientedAnimation("icoop/bombMonster", ANIMATION_DURATION / 3, this, anchor,
+                orders, 4, 2, 2, 32, 32, true));
 
     }
 
@@ -75,11 +80,6 @@ public class BombFoe extends Foe{
 
             }
         }
-
-
-
-
-
         super.update(deltaTime);
     }
 
@@ -112,9 +112,37 @@ public class BombFoe extends Foe{
 
     private void targetedMove(){
 
+
+
     }
 
     private void lauchBomb(){
+        Vector currentPosition = getPosition();
+        int targetX = (int) currentPosition.getX();
+        int targetY = (int) currentPosition.getY();
+
+        switch (getOrientation()) {
+            case UP:
+                targetY += 1;
+                break;
+            case DOWN:
+                targetY -= 1;
+                break;
+            case LEFT:
+                targetX -= 1;
+                break;
+            case RIGHT:
+                targetX += 1;
+                break;
+            default:
+                break;
+        }
+        DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
+        List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
+        if (getOwnerArea().canEnterAreaCells(this, targetPositions)) {
+            Explosif bomb = new Explosif(getOwnerArea(), targetPosition);
+            bomb.enterArea(getOwnerArea(), targetPosition);
+        }
 
     }
 
@@ -124,19 +152,23 @@ public class BombFoe extends Foe{
         final Orientation [] orders = { DOWN , RIGHT , UP , LEFT };
         switch (state) {
             case Idle:
-                setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
+                setAnimation(new OrientedAnimation("icoop/bombMonster", ANIMATION_DURATION / 3, this, anchor,
                         orders, 4, 2, 2, 32, 32, true));
                 speedFactor =2;
                 break;
             case Protecting:
-                setAnimation(new OrientedAnimation("icoop/bombFoe.protecting", ANIMATION_DURATION / 3, this,
+                setAnimation(new OrientedAnimation("icoop/bombMonster.protecting", ANIMATION_DURATION / 3, this,
                         anchor, orders, 4, 2, 2, 32, 32, false));
                 speedFactor =6;
                 break;
             case Attacking:
+                setAnimation(new OrientedAnimation("icoop/bombMonster", ANIMATION_DURATION / 3, this, anchor,
+                        orders, 4, 2, 2, 32, 32, true));
                 speedFactor =1;
                 break;
             default :
+                setAnimation(new OrientedAnimation("icoop/bombMonster", ANIMATION_DURATION / 3, this, anchor,
+                        orders, 4, 2, 2, 32, 32, true));
                 break;
         }
 
@@ -201,6 +233,12 @@ public class BombFoe extends Foe{
 
     @Override
     public boolean wantsViewInteraction(){ return state==State.Idle || state==State.Attacking ; }
+
+    public void enterArea(Area area, DiscreteCoordinates position) {
+        area.registerActor(this);
+        setOwnerArea(area);
+        setCurrentPosition(position.toVector());
+    }
 }
 
 
