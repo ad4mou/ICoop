@@ -59,6 +59,7 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
 
     public void setAnimation(OrientedAnimation animation) { this.animation = animation;}
 
+    protected OrientedAnimation getAnimation() { return animation; }
 
     public void draw(Canvas canvas) {
         if (isImmune){
@@ -81,7 +82,6 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
 
     @Override
     public void update(float deltaTime) {
-        animation.update(deltaTime);
         if (isImmune) {
             immunityTimer -= deltaTime;
             if (immunityTimer <= 0) {
@@ -92,6 +92,7 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
             isDying = true;
             if (deathAnimation.isCompleted()) isDead = true;
         }
+        super.update(deltaTime);
     }
 
     public void leaveArea() {getOwnerArea().unregisterActor(this);}
@@ -108,7 +109,7 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     public boolean isViewInteractable() { return true;}
 
     @Override
-    public boolean takeCellSpace() { return isDying;}
+    public boolean takeCellSpace() { return !isDying;}
 
 
 }

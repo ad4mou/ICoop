@@ -44,8 +44,8 @@ public class Maze extends ICoopArea{
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
-        if (element) return new DiscreteCoordinates(3, 39);
-        else return new DiscreteCoordinates(2, 39);
+        if (element) return new DiscreteCoordinates(4, 14); //a remettre a 3,39
+        else return new DiscreteCoordinates(5, 14);
     }
 
     private void createObjects() {
