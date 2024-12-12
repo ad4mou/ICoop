@@ -37,6 +37,7 @@ public class BombFoe extends Foe{
     final Vector anchor = new Vector(-0.5f, 0);
     final Orientation[] orders = {DOWN , RIGHT , UP, LEFT};
     private ICoopPlayer target;
+    private ArrayList<Explosif> createdBombs = new ArrayList<>();
 
 
     private enum State{
@@ -93,11 +94,13 @@ public class BombFoe extends Foe{
 
                     break;
                 case Attacking:
+                    speedFactor = 4;
                     targetedMove();
-                    lauchBomb();
-                    startProtection = true;
-                    state = State.Protecting;
-
+                    if (DiscreteCoordinates.distanceBetween(target.getCurrentMainCellCoordinates(),getCurrentMainCellCoordinates())<3) {
+                        lauchBomb();
+                        startProtection = true;
+                        state = State.Protecting;
+                    }
                     break;
 
             }
@@ -138,18 +141,17 @@ public class BombFoe extends Foe{
     private void targetedMove(){
         DiscreteCoordinates player = target.getCurrentMainCellCoordinates();
         DiscreteCoordinates BombFoe = getCurrentMainCellCoordinates();
-        while (DiscreteCoordinates.distanceBetween(player,BombFoe)>3) {
-            Vector a = BombFoe.toVector().sub(player.toVector());
-            int deltaX = (int) a.x;
-            int deltaY = (int) a.y;
 
-            if (abs(deltaX) > abs(deltaY)) {
-                orientate(Orientation.fromVector(new Vector(deltaX, 0)));
-            } else if (abs(deltaX) < abs(deltaY)) {
-                orientate(Orientation.fromVector(new Vector(0, deltaY)));
-            }
-            move(ANIMATION_DURATION / speedFactor);
+        Vector a = player.toVector().sub(BombFoe.toVector());
+        float deltaX =  a.x;
+        float deltaY =  a.y;
+        if (abs(deltaX) > abs(deltaY)) {
+            orientate(Orientation.fromVector(new Vector(deltaX, 0)));
         }
+        else if (abs(deltaX) < abs(deltaY)) {
+            orientate(Orientation.fromVector(new Vector(0, deltaY)));
+        }
+        move(ANIMATION_DURATION / speedFactor);
     }
 
     private void lauchBomb(){
@@ -178,6 +180,8 @@ public class BombFoe extends Foe{
         Explosif bomb = new Explosif(getOwnerArea(), targetPosition);
         if (getOwnerArea().canEnterAreaCells(bomb, targetPositions)) {
             bomb.enterArea(getOwnerArea(), targetPosition);
+            bomb.activate();
+            createdBombs.add(bomb);
         }
 
     }
@@ -199,16 +203,20 @@ public class BombFoe extends Foe{
             for (int i=1; i<=8; i++){
                 switch (getOrientation()) {
                     case UP:
-                        FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y + i)));
+                        //FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y + i)));
+                        FOV.add(new DiscreteCoordinates(currentCell.x,currentCell.y+i));
                         break;
                     case DOWN:
-                        FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y - i)));
+                        //FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y - i)));
+                        FOV.add(new DiscreteCoordinates(currentCell.x,currentCell.y-i));
                         break;
                     case LEFT:
-                        FOV.add(currentCell.jump(new Vector(currentCell.x - i, currentCell.y)));
+                        //FOV.add(currentCell.jump(new Vector(currentCell.x - i, currentCell.y)));
+                        FOV.add(new DiscreteCoordinates(currentCell.x-i,currentCell.y));
                         break;
                     case RIGHT:
-                        FOV.add(currentCell.jump(new Vector(currentCell.x + i, currentCell.y)));
+                        //FOV.add(currentCell.jump(new Vector(currentCell.x + i, currentCell.y)));
+                        FOV.add(new DiscreteCoordinates(currentCell.x+i,currentCell.y));
                         break;
                     default :
                         break;
@@ -218,6 +226,8 @@ public class BombFoe extends Foe{
         }
 
     }
+
+    public ArrayList<Explosif> getCreatedBombs() { return createdBombs;}
 
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction);

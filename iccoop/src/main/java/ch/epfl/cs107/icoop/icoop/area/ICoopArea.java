@@ -9,6 +9,7 @@ import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Window;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /*
  *	Author:      Adam
@@ -76,6 +77,8 @@ public abstract class ICoopArea extends Area {
     public abstract Explosif getBombs();
 
     public abstract Rocher getRocks();
+
+    public List<BombFoe> getBombFoes() { return null;}
 
 }
 

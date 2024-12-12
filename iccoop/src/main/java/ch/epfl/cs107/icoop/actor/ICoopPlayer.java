@@ -56,7 +56,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private ICoopItem[] itemOrder = ICoopItem.values();
     private ICoopItem currentItem;
     private ICoopPlayerStatusGUI statusGUI;
-    private ArrayList<Explosif> createdBombs = new ArrayList<Explosif>();
+    private ArrayList<Explosif> createdBombs = new ArrayList<>();
     private boolean switcheable = true;
     private int cooldown = 10;
     private boolean useable = true;

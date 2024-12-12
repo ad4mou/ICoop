@@ -10,6 +10,7 @@ import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.signal.logic.Not;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /*
  *	Author:      Adam
@@ -24,7 +25,7 @@ public class Maze extends ICoopArea{
     private ArrayList<ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
     private ArrayList <ElementalWall> walls = new ArrayList <ElementalWall>();
     private final HellSkull[] hellSkulls = new HellSkull[9];
-    private final BombFoe[] bombFoes  = new BombFoe[4];
+    private final List<BombFoe> bombFoes  = new ArrayList<BombFoe>();
 
     public Maze(DialogHandler ICoop) {
         super();
@@ -115,10 +116,10 @@ public class Maze extends ICoopArea{
             hellSkull.enterArea(this,hellSkull.getCurrentMainCellCoordinates());
         }
 
-        bombFoes[0] = new BombFoe(this, new DiscreteCoordinates(5, 15));
-        bombFoes[1] = new BombFoe(this, new DiscreteCoordinates(6, 17));
-        bombFoes[2] = new BombFoe(this, new DiscreteCoordinates(10, 17));
-        bombFoes[3] = new BombFoe(this, new DiscreteCoordinates(5, 14));
+        bombFoes.add(new BombFoe(this, new DiscreteCoordinates(5, 15)));
+        bombFoes.add(new BombFoe(this, new DiscreteCoordinates(6, 17)));
+        bombFoes.add(new BombFoe(this, new DiscreteCoordinates(10, 17)));
+        bombFoes.add(new BombFoe(this, new DiscreteCoordinates(5, 14)));
 
         for (BombFoe bombFoe : bombFoes) {
             bombFoe.enterArea(this,bombFoe.getCurrentMainCellCoordinates());
@@ -138,6 +139,9 @@ public class Maze extends ICoopArea{
 
     @Override
     public Rocher getRocks(){ return null;}
+
+    @Override
+    public List<BombFoe> getBombFoes() {return bombFoes;}
 
 
 
