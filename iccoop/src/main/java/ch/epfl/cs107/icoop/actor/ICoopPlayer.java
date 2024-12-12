@@ -359,6 +359,15 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             }
         }
 
+        public void interactWith(Staff other, boolean isCellInteraction) {
+            if (isCellInteraction) {
+                if (other.getType()== Staff.StaffType.FIRE) if (inventory.addPocketItem(ICoopItem.FIRE_STAFF,1)) other.collect();
+                else if (inventory.addPocketItem(ICoopItem.WATER_STAFF,1)) other.collect();
+
+                }
+
+        }
+
         @Override
         public void interactWith( Orb other, boolean isCellInteraction){
             if (other.element()==element()){

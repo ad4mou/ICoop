@@ -49,7 +49,7 @@ public class BombFoe extends Foe{
     public BombFoe (Area owner, DiscreteCoordinates coordinates){
         super(owner, DOWN, coordinates, 2, Damage.PHYSICAL, Damage.FIRE);
         state = State.Idle;
-        setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
+        setAnimation(new OrientedAnimation("icoop/bombMonster", ANIMATION_DURATION / 3, this, anchor,
                 orders, 4, 2, 2, 32, 32, true));
 
     }
@@ -77,7 +77,7 @@ public class BombFoe extends Foe{
                     if (startProtection) {
                         protectionTimer = RandomGenerator.getInstance().nextInt(MIN_PROTECTION, MAX_PROTECTION);
 
-                        setAnimation(new OrientedAnimation("icoop/bombFoe.protecting", ANIMATION_DURATION / 3, this,
+                        setAnimation(new OrientedAnimation("icoop/bombMonster.protecting", ANIMATION_DURATION / 3, this,
                                 anchor, orders, 4, 2, 2, 32, 32, false));
                         getAnimation().update(deltaTime);
                         speedFactor = 1;
@@ -85,7 +85,7 @@ public class BombFoe extends Foe{
                     }
                     protectionTimer--;
                     if (protectionTimer <= 0) {
-                        setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
+                        setAnimation(new OrientedAnimation("icoop/bombMonster", ANIMATION_DURATION / 3, this, anchor,
                                 orders, 4, 2, 2, 32, 32, true));
                         speedFactor = 3;
                         state = State.Idle;

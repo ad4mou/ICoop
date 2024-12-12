@@ -125,6 +125,9 @@ public class Maze extends ICoopArea{
             bombFoe.enterArea(this,bombFoe.getCurrentMainCellCoordinates());
         }
 
+        registerActor(new Staff(this, Orientation.DOWN, new DiscreteCoordinates(13, 2), false));
+        registerActor(new Staff(this, Orientation.DOWN, new DiscreteCoordinates(8, 2), true));
+
     }
 
     public ArrayList<ICoopCollectable> getCollectables() {
