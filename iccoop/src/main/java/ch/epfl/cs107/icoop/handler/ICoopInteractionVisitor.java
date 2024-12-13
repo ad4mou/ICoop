@@ -44,4 +44,6 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     default void interactWith(Foe other, boolean isCellInteraction){
     }
 
+    default void interactWith( Staff other, boolean isCellInteraction){}
+
 }

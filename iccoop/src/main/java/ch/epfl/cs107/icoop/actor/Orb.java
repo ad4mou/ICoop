@@ -25,7 +25,6 @@ public class Orb extends ElementalItem{
     private final int ANIMATION_DURATION = 24;
     private final int ANIMATION_FRAMES = 6;
     private String element;
-    private boolean hasLeftArea = false;
     private OrbType type;
     private DialogHandler ICoop;
 
@@ -68,11 +67,7 @@ public class Orb extends ElementalItem{
         animation.draw(canvas);
     }
 
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-    }
+
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
@@ -80,15 +75,7 @@ public class Orb extends ElementalItem{
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
 
-    public void leaveArea() {
-        if (!hasLeftArea) {
-            if (getOwnerArea() != null) {
-                getOwnerArea().unregisterActor(this); // Unregister the actor
-                setOwnerArea(null); // Clear the reference to the owner area
-            }
-            hasLeftArea = true;
-        }
-    }
+
 
 
 }

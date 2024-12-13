@@ -78,7 +78,9 @@ public abstract class ICoopArea extends Area {
 
     public abstract Rocher getRocks();
 
-    public BombFoe[] getBombFoes() { return null;}
+    public List<BombFoe> getBombFoes() { return null;}
+
+    public List<Staff> getStaffs() { return null;}
 
 }
 

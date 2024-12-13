@@ -109,7 +109,7 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
 
     @Override
-    public boolean takeCellSpace(){ return false; }
+    public boolean takeCellSpace(){ return isActivated; }
 
 
 

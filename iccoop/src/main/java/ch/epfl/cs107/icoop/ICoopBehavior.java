@@ -98,15 +98,14 @@ public class ICoopBehavior extends AreaBehavior {
 
                 // Check if there is an actor that cannot be walked on in the cell.
                 for (Interactable interactable : entities) {
-                    if (interactable.takeCellSpace()) {
-                        return false;
-                    }
+                    //not ideal code
                     if ((entity instanceof ElementalEntity) && (interactable instanceof ElementalEntity)) {
-                        if (((ElementalEntity) entity).element() != ((ElementalEntity) interactable).element()) {
+                        if (((ElementalEntity) entity).element() == ((ElementalEntity) interactable).element()) {
                             if (interactable instanceof ElementalWall)
-                                return !((ElementalWall) interactable).isActivated();
+                                return ((ElementalWall) interactable).isActivated();
+                        }
+                        if (interactable.takeCellSpace()) {
                             return false;
-
                         }
                     }
                 }

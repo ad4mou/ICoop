@@ -26,6 +26,9 @@ public class Maze extends ICoopArea{
     private ArrayList <ElementalWall> walls = new ArrayList <ElementalWall>();
     private final HellSkull[] hellSkulls = new HellSkull[9];
     private final BombFoe[] bombFoes  = new BombFoe[4];
+    private final List<BombFoe> bombFoes2 = new ArrayList<>();
+    private final Staff[] staffs = new Staff[2];
+    private final List<Staff> Staffs = new ArrayList<>();
 
     public Maze(DialogHandler ICoop) {
         super();
@@ -45,8 +48,8 @@ public class Maze extends ICoopArea{
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
-        if (element) return new DiscreteCoordinates(4, 14); //a remettre a 3,39
-        else return new DiscreteCoordinates(5, 14);
+        if (element) return new DiscreteCoordinates(3, 39); //a remettre a 3,39
+        else return new DiscreteCoordinates(2, 39);
     }
 
     private void createObjects() {
@@ -123,10 +126,17 @@ public class Maze extends ICoopArea{
 
         for (BombFoe bombFoe : bombFoes) {
             bombFoe.enterArea(this,bombFoe.getCurrentMainCellCoordinates());
+            bombFoes2.add(bombFoe);
+
+        }
+        staffs[0] = new Staff(this, Orientation.DOWN, new DiscreteCoordinates(13, 2), false);
+        staffs[1] = new Staff(this, Orientation.DOWN, new DiscreteCoordinates(8, 2), true);
+
+        for (Staff staff : staffs) {
+            staff.enterArea(this,staff.getCurrentMainCellCoordinates());
+            Staffs.add(staff);
         }
 
-        registerActor(new Staff(this, Orientation.DOWN, new DiscreteCoordinates(13, 2), false));
-        registerActor(new Staff(this, Orientation.DOWN, new DiscreteCoordinates(8, 2), true));
 
     }
 
@@ -144,7 +154,10 @@ public class Maze extends ICoopArea{
     public Rocher getRocks(){ return null;}
 
     @Override
-    public BombFoe[] getBombFoes() {return bombFoes;}
+    public List<BombFoe> getBombFoes() {return bombFoes2;}
+
+    @Override
+    public List<Staff> getStaffs() { return Staffs;}
 
 
 

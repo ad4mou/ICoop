@@ -1,12 +1,10 @@
 package ch.epfl.cs107.icoop.actor;
 
-import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.KeyBindings;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.icoop.handler.ICoopPlayerStatusGUI;
-import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
@@ -23,7 +21,6 @@ import ch.epfl.cs107.play.window.Button;
 import ch.epfl.cs107.play.window.Canvas;
 import ch.epfl.cs107.play.window.Keyboard;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -41,6 +38,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private String prefix;
     private boolean element;
     private OrientedAnimation animation;
+    private OrientedAnimation idleAnimation;
+    private OrientedAnimation swordAnimation;
+    private OrientedAnimation staffAnimation;
+    private OrientedAnimation staff2Animation;
     private boolean changeArea = false;
     private Door passingDoor;
     private final ICoopPlayerInteractionHandler handler = new ICoopPlayerInteractionHandler();
@@ -61,6 +62,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private int cooldown = 10;
     private boolean useable = true;
     private int cooldown2 = 10;
+    private Staff staff;
+    private State state;
+    private enum State {Idle, SwordAttacking, StaffAttacking;}
+    private final static int ITEM_ANIMATION_DURATION =2;
 
 
 
@@ -93,11 +98,17 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         super(owner, orientation, coordinates);
         element(element);
 
-        final Vector anchor = new Vector(0, 0);
         final Orientation[] orders = {DOWN, RIGHT, UP, LEFT};
-        animation = new OrientedAnimation(prefix, ANIMATION_DURATION, this,
-                anchor, orders, 4, 1, 2, 16, 32,
+        idleAnimation = new OrientedAnimation(prefix, ANIMATION_DURATION, this,
+                new Vector(0, 0), orders, 4, 1, 2, 16, 32,
                 true);
+        swordAnimation = new OrientedAnimation(prefix + ".sword", ITEM_ANIMATION_DURATION,
+                    this, new Vector ( -.5f , 0), orders, 4, 2, 2, 32, 32);
+
+        staffAnimation = new OrientedAnimation ( "icoop/player.staff_water" , ITEM_ANIMATION_DURATION , this ,
+                new Vector ( -.5f , -.20f) , orders , 4, 2, 2, 32 , 32);
+        staff2Animation = new OrientedAnimation ( "icoop/player.staff_fire" , ITEM_ANIMATION_DURATION , this ,
+                new Vector ( -.5f , -.20f), orders , 4, 2, 2, 32 , 32);
         health = new Health(this, Transform.I.translated(0, 1.75f), MAX_LIFE,
                 true);
         resetMotion();
@@ -105,7 +116,32 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         inventory.addPocketItem(ICoopItem.SWORD, 1);
         inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
         currentItem = itemOrder[0];
+        state = State.Idle;
+        animation = idleAnimation;
 
+    }
+
+    public DiscreteCoordinates getCellInFront(){
+        Vector target = getPosition();
+        int targetX = (int) target.getX();
+        int targetY = (int) target.getY();
+        switch (getOrientation()) {
+            case UP:
+                targetY += 1;
+                break;
+            case DOWN:
+                targetY -= 1;
+                break;
+            case LEFT:
+                targetX -= 1;
+                break;
+            case RIGHT:
+                targetX += 1;
+                break;
+            default:
+                break;
+        }
+        return new DiscreteCoordinates(targetX,targetY);
     }
 
     public boolean possess(InventoryItem item) {
@@ -125,44 +161,42 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
 
     public void useItem() {
-        if (currentItem == ICoopItem.EXPLOSIVE) {
-            Vector target = getPosition();
-            int targetX = (int) target.getX();
-            int targetY = (int) target.getY();
+        Keyboard keyboard = getOwnerArea().getKeyboard();
+        switch (currentItem.getName()) {
 
-            switch (getOrientation()) {
-                case UP:
-                    targetY += 1;
-                    break;
-                case DOWN:
-                    targetY -= 1;
-                    break;
-                case LEFT:
-                    targetX -= 1;
-                    break;
-                case RIGHT:
-                    targetX += 1;
-                    break;
-                default:
-                    break;
-            }
+            case "Sword":
+                if (state == State.Idle) {
+                        state = State.SwordAttacking;
+                        animation = swordAnimation;
+                }
+                break;
+            case "Explosive":
+                if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
+                    Explosif explosive = new Explosif(getOwnerArea(), getCellInFront());
+                    if (getOwnerArea().canEnterAreaCells(explosive, List.of(getCellInFront()))) {
+                        createdBombs.add(explosive);
+                        explosive.enterArea(getOwnerArea(), getCellInFront());
+                    } else {
+                        System.out.println("Impossible de placer un explosif ici !");
+                        inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
+                    }
+                } else {
+                    System.out.println("Plus de munitions.");
+                }
+                break;
+            case "Fire Staff":
+                if (state == State.Idle ) {
+                    animation = staff2Animation;
+                    state = State.StaffAttacking;
+                }
+                break;
+            case "Water Staff":
+                if (state == State.Idle) {
+                    animation = staffAnimation;
+                    state = State.StaffAttacking;
 
-            DiscreteCoordinates targetPosition = new DiscreteCoordinates(targetX, targetY);
-            java.util.List<DiscreteCoordinates> targetPositions = Collections.singletonList(targetPosition);
-            if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)){
-                Explosif explosive = new Explosif(getOwnerArea(), targetPosition);
-                if (getOwnerArea().canEnterAreaCells(explosive, targetPositions)) {
-                    createdBombs.add(explosive);
-                    explosive.enterArea(getOwnerArea(), new DiscreteCoordinates(targetX, targetY));
                 }
-                else {
-                    System.out.println("Impossible de placer un explosif ici !");
-                    inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
-                }
-            }
-            else {
-                System.out.println("Plus de munitions.");
-            }
+                break;
 
         }
 
@@ -172,6 +206,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         return currentItem;
 
     }
+
+
 
     public ArrayList<Explosif> getCreatedBombs() { return createdBombs;}
 
@@ -202,11 +238,17 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 switcheable = true;
             }
         }
-
+        if (!keyboard.get(keys.useItem()).isDown()){
+            if (animation.isCompleted()){
+                state = State.Idle;
+                animation = idleAnimation;
+            }
+        }
         if (keyboard.get(keys.useItem()).isDown()) {
             if (useable) {
                 useable = false;
                 cooldown2 = 10;
+
                 useItem();
             }
         }
@@ -221,6 +263,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         if (isDisplacementOccurs()) {
             animation.update(deltaTime);
         }
+
+
         else{
             animation.reset();
         }
@@ -358,14 +402,14 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
             }
         }
-
+        @Override
         public void interactWith(Staff other, boolean isCellInteraction) {
-            if (isCellInteraction) {
-                if (other.getType()== Staff.StaffType.FIRE) if (inventory.addPocketItem(ICoopItem.FIRE_STAFF,1)) other.collect();
-                else if (inventory.addPocketItem(ICoopItem.WATER_STAFF,1)) other.collect();
-
-                }
-
+            if (other.element() == element()) {
+                staff = other;
+                if (element()) inventory.addPocketItem(ICoopItem.WATER_STAFF, 1);
+                else inventory.addPocketItem(ICoopItem.FIRE_STAFF, 1);
+                other.collect();
+            }
         }
 
         @Override
@@ -392,6 +436,14 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         @Override
         public void interactWith( PressurePlate other, boolean isCellInteraction){
             other.activate();
+        }
+
+        @Override
+        public void interactWith(Foe other, boolean isCellInteraction){
+            if (state == State.SwordAttacking) other.takeDamage(PHYSICAL, 1);
+            else if (state==State.StaffAttacking) staff.shoot(getCurrentMainCellCoordinates(), getOrientation());
+
+
         }
 
 
@@ -427,6 +479,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     @Override
     public boolean wantsViewInteraction() {
+        if (state==State.SwordAttacking) return true;
         Keyboard keyboard = getOwnerArea().getKeyboard();
         return keyboard.get(keys.useItem()).isDown();
     }

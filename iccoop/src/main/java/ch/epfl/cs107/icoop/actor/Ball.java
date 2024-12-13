@@ -3,23 +3,30 @@ package ch.epfl.cs107.icoop.actor;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
-import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
-import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.List;
 
-public class Water extends Projectile{
+public class Ball extends Projectile{
     private static final int WATER_DAMAGE = 1;
+    private static final int FIRE_DAMAGE = 1;
     private Animation animation;
-    private WaterInteractionHandler handler = new WaterInteractionHandler();
+    private BallInteractionHandler handler = new BallInteractionHandler();
+    private boolean element;
+    private String name;
 
-    public Water(Area area, Orientation orientation, DiscreteCoordinates coords, int speed, int maxDistance) {
+    public Ball(Area area, Orientation orientation, DiscreteCoordinates coords, int speed, int maxDistance, boolean element) {
         super(area, orientation,coords, speed, maxDistance);
-        animation = new Animation("icoop/water", 7, 1, 1, this , 16, 16,
+        this.element = element;
+        if (element) {
+            name = "icoop/magicWaterProjectile";
+            }
+        else {
+            name = "icoop/magicFireProjectile"; }
+        animation = new Animation(name, 7, 1, 1, this , 16, 16,
                 4, true);
     }
 
@@ -37,15 +44,19 @@ public class Water extends Projectile{
 
 
 
-    private class WaterInteractionHandler implements ICoopInteractionVisitor {
+    private class BallInteractionHandler implements ICoopInteractionVisitor {
         @Override
         public void interactWith(Foe other, boolean isCellInteraction){
-            other.takeDamage(Damage.FIRE, WATER_DAMAGE);
+            if (element) {
+                other.takeDamage(Damage.WATER, WATER_DAMAGE);
+            }else other.takeDamage(Damage.FIRE, FIRE_DAMAGE);
         }
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction){
-            other.takeAHit(WATER_DAMAGE, Damage.FIRE);
+            if (element) other.takeAHit(WATER_DAMAGE, Damage.WATER);
+            else other.takeAHit(FIRE_DAMAGE, Damage.FIRE);
         }
+
         @Override
         public void interactWith(Explosif other, boolean isCellInteraction){
             other.activate();

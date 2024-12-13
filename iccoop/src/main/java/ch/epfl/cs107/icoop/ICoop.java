@@ -83,7 +83,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
              if (dialog.isCompleted()) dialog= null;
          }else {
-             //Spawn.beginningDialog(); Parce que c'est chiant, on le remettra plus tard
+             //sSpawn.beginningDialog();
 
 
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) {
@@ -103,15 +103,20 @@ public final class ICoop extends AreaGame implements DialogHandler{
              ICoopArea area = (ICoopArea) getCurrentArea();
              ArrayList <Explosif> bombs = player.getCreatedBombs();
              bombs.addAll(player2.getCreatedBombs());
-             BombFoe[] bombFoes = area.getBombFoes();
+             List<BombFoe> bombFoes = area.getBombFoes();
              bombs.add(area.getBombs());
              Rocher rock = area.getRocks();
              ArrayList<ICoopCollectable> collectables = area.getCollectables();
              ArrayList <ElementalWall> walls = area.getWalls();
+             List<Staff> staffs = area.getStaffs();
 
-             for (BombFoe bombFoe : bombFoes){
-                 if (bombFoe != null) bombs.addAll(bombFoe.getCreatedBombs());
+
+             if (bombFoes!=null) {
+                 for (BombFoe bombFoe : bombFoes) {
+                     bombs.addAll(bombFoe.getCreatedBombs());
+                 }
              }
+
              for (Explosif bomb : bombs) {
                  if (bomb != null) if ((bomb.hasExploded())||(bomb.isCollected())) {
                      bomb.leaveArea();
@@ -164,7 +169,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Maze", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
