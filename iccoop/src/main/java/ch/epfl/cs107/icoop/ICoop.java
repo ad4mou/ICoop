@@ -103,7 +103,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              ICoopArea area = (ICoopArea) getCurrentArea();
              ArrayList <Explosif> bombs = player.getCreatedBombs();
              bombs.addAll(player2.getCreatedBombs());
-             List<BombFoe> bombFoes = area.getBombFoes();
+             BombFoe[] bombFoes = area.getBombFoes();
              bombs.add(area.getBombs());
              Rocher rock = area.getRocks();
              ArrayList<ICoopCollectable> collectables = area.getCollectables();
