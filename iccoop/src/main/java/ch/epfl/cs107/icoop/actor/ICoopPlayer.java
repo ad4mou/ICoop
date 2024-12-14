@@ -37,11 +37,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private KeyBindings.PlayerKeyBindings keys;
     private String prefix;
     private boolean element;
-    private OrientedAnimation animation;
-    private OrientedAnimation idleAnimation;
-    private OrientedAnimation swordAnimation;
-    private OrientedAnimation staffAnimation;
-    private OrientedAnimation staff2Animation;
+    private OrientedAnimation currentAnimation;
+    private OrientedAnimation[] animations = new OrientedAnimation[4];
     private boolean changeArea = false;
     private Door passingDoor;
     private final ICoopPlayerInteractionHandler handler = new ICoopPlayerInteractionHandler();
@@ -98,17 +95,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         super(owner, orientation, coordinates);
         element(element);
 
-        final Orientation[] orders = {DOWN, RIGHT, UP, LEFT};
-        idleAnimation = new OrientedAnimation(prefix, ANIMATION_DURATION, this,
-                new Vector(0, 0), orders, 4, 1, 2, 16, 32,
-                true);
-        swordAnimation = new OrientedAnimation(prefix + ".sword", ITEM_ANIMATION_DURATION,
-                    this, new Vector ( -.5f , 0), orders, 4, 2, 2, 32, 32);
-
-        staffAnimation = new OrientedAnimation ( "icoop/player.staff_water" , ITEM_ANIMATION_DURATION , this ,
-                new Vector ( -.5f , -.20f) , orders , 4, 2, 2, 32 , 32);
-        staff2Animation = new OrientedAnimation ( "icoop/player.staff_fire" , ITEM_ANIMATION_DURATION , this ,
-                new Vector ( -.5f , -.20f), orders , 4, 2, 2, 32 , 32);
+        createAnimations();
         health = new Health(this, Transform.I.translated(0, 1.75f), MAX_LIFE,
                 true);
         resetMotion();
@@ -117,7 +104,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
         currentItem = itemOrder[0];
         state = State.Idle;
-        animation = idleAnimation;
+        currentAnimation = animations[0];
 
     }
 
@@ -167,7 +154,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             case "Sword":
                 if (state == State.Idle) {
                         state = State.SwordAttacking;
-                        animation = swordAnimation;
+                        currentAnimation = animations[1];
                 }
                 break;
             case "Explosive":
@@ -186,13 +173,13 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 break;
             case "Fire Staff":
                 if (state == State.Idle ) {
-                    animation = staff2Animation;
+                    currentAnimation = animations[3];
                     state = State.StaffAttacking;
                 }
                 break;
             case "Water Staff":
                 if (state == State.Idle) {
-                    animation = staffAnimation;
+                    currentAnimation = animations[2];
                     state = State.StaffAttacking;
 
                 }
@@ -238,12 +225,17 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 switcheable = true;
             }
         }
-        if (!keyboard.get(keys.useItem()).isDown()){
-            if (animation.isCompleted()){
+        if (keyboard.get(keys.useItem()).isReleased()){
+                currentAnimation = animations[0];
                 state = State.Idle;
-                animation = idleAnimation;
+        }
+
+        if (state == State.StaffAttacking){
+            if (currentAnimation.isCompleted()){
+                staff.shoot(getCurrentMainCellCoordinates(), getOrientation());
             }
         }
+
         if (keyboard.get(keys.useItem()).isDown()) {
             if (useable) {
                 useable = false;
@@ -260,13 +252,14 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             }
         }
 
+
         if (isDisplacementOccurs()) {
-            animation.update(deltaTime);
+            currentAnimation.update(deltaTime);
         }
 
 
-        else{
-            animation.reset();
+        else {
+            currentAnimation.reset();
         }
 
         if (!isVulnerable){
@@ -331,6 +324,24 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     public Damage getDamageType(){ return damageType; }
 
     public void resetHealth(){ health.resetHealth();}
+
+
+    private void createAnimations() {
+
+        final Orientation[] orders = {DOWN, RIGHT, UP, LEFT};
+        animations[0] = new OrientedAnimation(prefix, ANIMATION_DURATION, this,
+                new Vector(0, 0), orders, 4, 1, 2, 16, 32,
+                true);
+
+        final Orientation [] orders2 = { DOWN , UP , RIGHT , LEFT };
+        animations[1] = new OrientedAnimation(prefix + ".sword", ITEM_ANIMATION_DURATION,
+                this, new Vector ( -.5f , 0), orders2, 4, 2, 2, 32, 32);
+
+        animations[2] = new OrientedAnimation ( prefix+".staff_water" , ITEM_ANIMATION_DURATION , this ,
+                new Vector ( -.5f , -.20f) , orders2 , 4, 2, 2, 32 , 32);
+        animations[3] = new OrientedAnimation ( prefix+ ".staff_fire" , ITEM_ANIMATION_DURATION , this ,
+                new Vector ( -.5f , -.20f), orders2 , 4, 2, 2, 32 , 32);
+    }
     /**
      * @param canvas target, not null
      */
@@ -338,10 +349,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     public void draw(Canvas canvas) {
         if (immunity){
             if (invulnerabilityDuration%2==0){
-                animation.draw(canvas);
+                currentAnimation.draw(canvas);
             }
         }
-        else {animation.draw(canvas);}
+        else {currentAnimation.draw(canvas);}
         health.draw(canvas);
         statusGUI = new ICoopPlayerStatusGUI(this, !element);
         statusGUI.draw(canvas);

@@ -188,7 +188,9 @@ public class BombFoe extends Foe{
 
     @Override
     public void draw(Canvas canvas) {
+        getHealth().draw(canvas);
         super.draw(canvas);
+
     }
 
     @Override

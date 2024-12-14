@@ -11,6 +11,7 @@ import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.signal.logic.Logic;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /*
  *	Author:      Adam
@@ -22,6 +23,7 @@ public class Spawn extends ICoopArea {
     private static DialogHandler ICoop;
     public static boolean welcome = false;
     private ArrayList <ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
+    private List<Staff> staffs = new ArrayList<>();
 
     public Spawn(DialogHandler ICoop) {
         super();
@@ -79,6 +81,9 @@ public class Spawn extends ICoopArea {
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());
 
+        Staff staff = new Staff(this, new DiscreteCoordinates(12,5), true);
+        staff.enterArea(this,staff.getCurrentMainCellCoordinates());
+        staffs.add(staff);
     }
 
 
@@ -97,4 +102,6 @@ public class Spawn extends ICoopArea {
     @Override
     public Rocher getRocks(){ return rock;
     }
+
+
 }

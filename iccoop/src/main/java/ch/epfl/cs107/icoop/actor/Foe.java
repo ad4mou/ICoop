@@ -75,10 +75,9 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
                 deathAnimation.draw(canvas);
             }
         }
-
-
     }
 
+    protected Health getHealth() { return health; }
 
     @Override
     public void update(float deltaTime) {

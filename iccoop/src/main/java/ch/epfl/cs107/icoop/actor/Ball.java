@@ -51,11 +51,6 @@ public class Ball extends Projectile{
                 other.takeDamage(Damage.WATER, WATER_DAMAGE);
             }else other.takeDamage(Damage.FIRE, FIRE_DAMAGE);
         }
-        @Override
-        public void interactWith(ICoopPlayer other, boolean isCellInteraction){
-            if (element) other.takeAHit(WATER_DAMAGE, Damage.WATER);
-            else other.takeAHit(FIRE_DAMAGE, Damage.FIRE);
-        }
 
         @Override
         public void interactWith(Explosif other, boolean isCellInteraction){
