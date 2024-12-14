@@ -52,6 +52,9 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
                 immunityTimer = IMMUNITY_DURATION;
             }
         }
+        if (isDead()){
+            leaveArea();
+        }
 
     }
 
@@ -62,17 +65,21 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     protected OrientedAnimation getAnimation() { return animation; }
 
     public void draw(Canvas canvas) {
-        if (isImmune){
-            if (immunityTimer%2==0){
-                animation.draw(canvas);
-            }
-        }
-        else {
-            if (!isDying){
-                animation.draw(canvas);
-            }
-            else {
-                deathAnimation.draw(canvas);
+        if (!isDead()) {
+            if (isImmune) {
+                if (immunityTimer % 2 == 0) {
+                    animation.draw(canvas);
+                }
+            } else {
+                if (!isDying) {
+                    animation.draw(canvas);
+                } else {
+                    deathAnimation.draw(canvas);
+                    if (deathAnimation.isCompleted()) {
+                        isDead=true;
+                        leaveArea();
+                    }
+                }
             }
         }
     }
@@ -81,19 +88,29 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
 
     @Override
     public void update(float deltaTime) {
+        if (isDead) {
+            leaveArea();
+            return;
+        }
+
         if (isImmune) {
             immunityTimer -= deltaTime;
             if (immunityTimer <= 0) {
                 isImmune = false;
             }
         }
-        else if (health.isOff()) {
+
+        if (isDying) {
+            deathAnimation.update(deltaTime);
+            if (deathAnimation.isCompleted()) {
+                isDead = true;
+            }
+        } else if (!isImmune && health.isOff()) {
             isDying = true;
-            if (deathAnimation.isCompleted()) isDead = true;
         }
+
         super.update(deltaTime);
     }
-
     public void leaveArea() {getOwnerArea().unregisterActor(this);}
 
     @Override

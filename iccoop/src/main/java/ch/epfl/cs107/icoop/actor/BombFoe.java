@@ -55,63 +55,64 @@ public class BombFoe extends Foe{
     }
 
     public void update(float deltaTime){
-        if (inactive){
-            inactionTimer--;
-            if (inactionTimer<=0){
-                inactive= false;
-            }
+        if (!isDead()) {
+            if (inactive) {
+                inactionTimer--;
+                if (inactionTimer <= 0) {
+                    inactive = false;
+                }
 
-        }
-        else {
-            switch (state) {
-                case Idle:
-                    if (!isDisplacementOccurs()) {
-                        randomMove();
-                        inactive = true;
-                        inactionTimer = RandomGenerator.getInstance().nextInt(MAX_INACTION);
-
-                    }
-
-                    break;
-                case Protecting:
-                    if (startProtection) {
-                        protectionTimer = RandomGenerator.getInstance().nextInt(MIN_PROTECTION, MAX_PROTECTION);
-
-                        setAnimation(new OrientedAnimation("icoop/bombFoe.protecting", ANIMATION_DURATION / 3, this,
-                                anchor, orders, 4, 2, 2, 32, 32, false));
-                        getAnimation().update(deltaTime);
-                        speedFactor = 1;
-                        startProtection = false;
-                    }
-                    protectionTimer--;
-                    if (protectionTimer <= 0) {
-                        setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
-                                orders, 4, 2, 2, 32, 32, true));
-                        speedFactor = 3;
-                        state = State.Idle;
-                    }
-
-
-                    break;
-                case Attacking:
-                    speedFactor = 4;
-                    targetedMove();
-                    if (DiscreteCoordinates.distanceBetween(target.getCurrentMainCellCoordinates(),getCurrentMainCellCoordinates())<3) {
-                        lauchBomb();
-                        startProtection = true;
-                        state = State.Protecting;
-                    }
-                    break;
-
-            }
-
-            if (isDisplacementOccurs()) {
-                getAnimation().update(deltaTime);
             } else {
-                getAnimation().reset();
+                switch (state) {
+                    case Idle:
+                        if (!isDisplacementOccurs()) {
+                            randomMove();
+                            inactive = true;
+                            inactionTimer = RandomGenerator.getInstance().nextInt(MAX_INACTION);
+
+                        }
+
+                        break;
+                    case Protecting:
+                        if (startProtection) {
+                            protectionTimer = RandomGenerator.getInstance().nextInt(MIN_PROTECTION, MAX_PROTECTION);
+
+                            setAnimation(new OrientedAnimation("icoop/bombFoe.protecting", ANIMATION_DURATION / 3, this,
+                                    anchor, orders, 4, 2, 2, 32, 32, false));
+                            getAnimation().update(deltaTime);
+                            speedFactor = 1;
+                            startProtection = false;
+                        }
+                        protectionTimer--;
+                        if (protectionTimer <= 0) {
+                            setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
+                                    orders, 4, 2, 2, 32, 32, true));
+                            speedFactor = 3;
+                            state = State.Idle;
+                        }
+
+
+                        break;
+                    case Attacking:
+                        speedFactor = 4;
+                        targetedMove();
+                        if (DiscreteCoordinates.distanceBetween(target.getCurrentMainCellCoordinates(), getCurrentMainCellCoordinates()) < 3) {
+                            lauchBomb();
+                            startProtection = true;
+                            state = State.Protecting;
+                        }
+                        break;
+
+                }
+
+                if (isDisplacementOccurs()) {
+                    getAnimation().update(deltaTime);
+                } else {
+                    getAnimation().reset();
+                }
+                super.update(deltaTime);
             }
-            super.update(deltaTime);
-        }
+        }else leaveArea();
     }
 
     private void randomMove(){
@@ -188,8 +189,10 @@ public class BombFoe extends Foe{
 
     @Override
     public void draw(Canvas canvas) {
-        getHealth().draw(canvas);
-        super.draw(canvas);
+        if (!isDead()) {
+            getHealth().draw(canvas);
+            super.draw(canvas);
+        }
 
     }
 

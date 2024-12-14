@@ -56,6 +56,11 @@ public class Ball extends Projectile{
         public void interactWith(Explosif other, boolean isCellInteraction){
             other.activate();
         }
+
+        @Override
+        public void interactWith(Rocher other, boolean isCellInteraction) {
+            other.destroy();
+        }
     }
 
 

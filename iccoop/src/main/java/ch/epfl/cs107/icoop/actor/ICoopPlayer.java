@@ -181,7 +181,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 if (state == State.Idle) {
                     currentAnimation = animations[2];
                     state = State.StaffAttacking;
-
                 }
                 break;
 
@@ -231,9 +230,9 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         }
 
         if (state == State.StaffAttacking){
-            if (currentAnimation.isCompleted()){
+            //if (currentAnimation.isCompleted()){
                 staff.shoot(getCurrentMainCellCoordinates(), getOrientation());
-            }
+            //}
         }
 
         if (keyboard.get(keys.useItem()).isDown()) {
