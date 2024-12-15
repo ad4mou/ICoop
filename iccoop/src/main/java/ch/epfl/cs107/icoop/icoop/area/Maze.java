@@ -19,6 +19,7 @@ public class Maze extends ICoopArea{
     private DialogHandler ICoop;
     private final FireWall[] fireWalls = new FireWall[6];
     private final WaterWall[] waterWalls = new WaterWall[5];
+    private Door door;
     private final Heart[] hearts = new Heart[4];
     private PressurePlate[] pressurePlates = new PressurePlate[2];
     private Explosif bomb;
@@ -53,8 +54,13 @@ public class Maze extends ICoopArea{
     }
 
     private void createObjects() {
+        DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
+        arrivalCoordinates[0] = new DiscreteCoordinates(4, 5);
+        arrivalCoordinates[1] = new DiscreteCoordinates(14, 15);
 
 
+        door = new Door("Arena", Logic.TRUE, arrivalCoordinates,this ,  new DiscreteCoordinates(19,6), new DiscreteCoordinates(19,7));
+        door.enterArea(this, door.getCurrentMainCellCoordinates());
 
         hearts[0] = new Heart(this, new DiscreteCoordinates(15,18));
         hearts[1] = new Heart(this, new DiscreteCoordinates(16,19));
@@ -149,9 +155,6 @@ public class Maze extends ICoopArea{
 
     @Override
     public Explosif getBombs() {return bomb;}
-
-    @Override
-    public Rocher getRocks(){ return null;}
 
     @Override
     public List<BombFoe> getBombFoes() {return bombFoes2;}

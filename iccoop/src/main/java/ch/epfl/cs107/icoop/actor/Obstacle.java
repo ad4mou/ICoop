@@ -18,8 +18,8 @@ public class Obstacle extends AreaEntity {
     private Sprite sprite = new Sprite("rock.2", 1.f, 1.f, this);
 
 
-    public Obstacle(Area area, Orientation orientation, DiscreteCoordinates coords) {
-        super(area, orientation, coords);
+    public Obstacle(Area area, DiscreteCoordinates coords) {
+        super(area, Orientation.DOWN, coords);
     }
 
     public void enterArea(Area area, DiscreteCoordinates position) {
@@ -50,8 +50,9 @@ public class Obstacle extends AreaEntity {
     }
 
     @Override
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
-        ((ICoopInteractionVisitor)v).interactWith (this, isCellInteraction);
+    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
+        if (v==null);
+        else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
 
     @Override

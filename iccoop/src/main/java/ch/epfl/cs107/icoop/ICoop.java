@@ -2,10 +2,7 @@ package ch.epfl.cs107.icoop;
 
 
 import ch.epfl.cs107.icoop.actor.*;
-import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
-import ch.epfl.cs107.icoop.icoop.area.Maze;
-import ch.epfl.cs107.icoop.icoop.area.OrbWay;
-import ch.epfl.cs107.icoop.icoop.area.Spawn;
+import ch.epfl.cs107.icoop.icoop.area.*;
 import ch.epfl.cs107.play.areagame.AreaGame;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.engine.Game;
@@ -48,6 +45,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
         addArea(new OrbWay((DialogHandler)this));
         addArea(new Spawn((DialogHandler)this));
         addArea(new Maze((DialogHandler)this));
+        addArea( new Arena());
     }
 
 
@@ -100,16 +98,24 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  passingDoor = player2.getPassingDoor();
                  changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
              }
+
+             // Je viens de me rendre compte que toute cette partie pour faire leaveArea() les objets, on peut la mettre dans
+             // chacun de leur update() au lieu de tout mettre ici. A FAIRE !
              ICoopArea area = (ICoopArea) getCurrentArea();
              ArrayList <Explosif> bombs = player.getCreatedBombs();
              bombs.addAll(player2.getCreatedBombs());
              List<BombFoe> bombFoes = area.getBombFoes();
              bombs.add(area.getBombs());
-             Rocher rock = area.getRocks();
+             List<Rocher> rocks = area.getRocks();
              ArrayList<ICoopCollectable> collectables = area.getCollectables();
              ArrayList <ElementalWall> walls = area.getWalls();
              List<Staff> staffs = area.getStaffs();
 
+            if (rocks !=null){
+                for (Rocher rock : rocks) {
+                    if (rock.isDestroyed()) rock.leaveArea();
+                }
+            }
 
              if (bombFoes!=null) {
                  for (BombFoe bombFoe : bombFoes) {
@@ -123,9 +129,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  }
              }
 
-             if (rock != null) if (rock.isDestroyed()) {
-                 rock.leaveArea();
-             }
              for (ICoopCollectable collectable : collectables) {
                      if (collectable.isCollected()) collectable.leaveArea();
              }

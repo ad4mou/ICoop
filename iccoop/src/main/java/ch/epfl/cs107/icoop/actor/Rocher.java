@@ -23,7 +23,7 @@ public class Rocher extends Obstacle{
     private boolean hasLeftArea = false;
 
     public Rocher(Area area, DiscreteCoordinates coords){
-        super(area, Orientation.DOWN, coords);
+        super(area, coords);
     }
 
     public void draw(Canvas canvas){

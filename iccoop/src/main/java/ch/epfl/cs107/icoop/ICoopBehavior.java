@@ -1,9 +1,6 @@
 package ch.epfl.cs107.icoop;
 
-import ch.epfl.cs107.icoop.actor.ElementalEntity;
-import ch.epfl.cs107.icoop.actor.ElementalWall;
-import ch.epfl.cs107.icoop.actor.Obstacle;
-import ch.epfl.cs107.icoop.actor.Unstoppable;
+import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.AreaBehavior;
@@ -13,11 +10,16 @@ import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.window.Window;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /*
  *	Author:      Adam
  */
 public class ICoopBehavior extends AreaBehavior {
-
+    // je pense pas que les profs vont aimer le static.
+    private static final List<DiscreteCoordinates> rockCoords = new ArrayList<>();
+    private static final List<DiscreteCoordinates> obstaclesCoords = new ArrayList<>();
     /**
      * Default ICoopBehavior Constructor
      *
@@ -32,9 +34,14 @@ public class ICoopBehavior extends AreaBehavior {
             for (int x = 0; x < width; x++) {
                 ICoopCellType color = ICoopCellType.toType(getRGB(height - 1 - y, x));
                 setCell(x, y, new ICoopCell(x, y, color));
+                if (color == ICoopCellType.ROCHER) rockCoords.add(new DiscreteCoordinates(x, y));
+                else if (color == ICoopCellType.OBSTACLE) obstaclesCoords.add(new DiscreteCoordinates(x, y));
             }
         }
     }
+
+    public static List<DiscreteCoordinates> getRockCoords() { return rockCoords; }
+    public static List<DiscreteCoordinates> getObstaclesCoords() { return obstaclesCoords; }
 
     public enum ICoopCellType {
 

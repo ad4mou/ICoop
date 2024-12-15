@@ -96,7 +96,7 @@ public class Spawn extends ICoopArea {
     public Explosif getBombs(){ return bomb;}
 
     @Override
-    public Rocher getRocks(){ return rock;
+    public List<Rocher> getRocks(){ return List.of(rock);
     }
 
 

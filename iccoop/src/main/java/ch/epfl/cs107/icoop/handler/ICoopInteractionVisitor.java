@@ -29,6 +29,10 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
     default void interactWith(Rocher other, boolean isCellInteraction) {
     }
 
+    default void interactWith( Obstacle other, boolean isCellInteraction) {
+    }
+
+    default void interactWith( Key other, boolean isCellInteraction) {}
 
     default void interactWith( Orb other, boolean isCellInteraction){
     }

@@ -436,6 +436,11 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
             }
         }
+
+        @Override
+        public void interactWith(Key other, boolean isCellInteraction) {
+            other.collect();
+        }
         @Override
         public void interactWith(Heart other, boolean isCellInteraction){
             other.collect();

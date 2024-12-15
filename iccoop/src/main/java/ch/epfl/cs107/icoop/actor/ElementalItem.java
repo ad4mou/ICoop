@@ -58,5 +58,4 @@ public abstract class ElementalItem extends ICoopCollectable implements Elementa
 
 
 
-
 }
