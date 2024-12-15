@@ -50,11 +50,11 @@ public class Staff  extends ElementalItem{
     }
 
 
-    public void shoot(DiscreteCoordinates position, Orientation orientation) {
+    public void shoot(Area area, DiscreteCoordinates position, Orientation orientation) {
         DiscreteCoordinates targetPosition = position.jump(orientation.toVector());
-        Ball ball = new Ball(getOwnerArea(), orientation, targetPosition, 1, 30, element());
-        if (getOwnerArea().canEnterAreaCells(ball, List.of(targetPosition))) {
-            ball.enterArea(getOwnerArea(), targetPosition);
+        Ball ball = new Ball(area, orientation, targetPosition, 1, element());
+        if (area.canEnterAreaCells(ball, List.of(targetPosition))) {
+            ball.enterArea(area, targetPosition);
         }
     }
 

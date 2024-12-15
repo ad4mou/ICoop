@@ -18,6 +18,7 @@ public abstract class Projectile extends MovableAreaEntity implements Interactor
     private final int speed;
     private int distanceLeft;
     private final int MOVE_DURATION = 6;
+    private boolean hasLeftArea = false;
 
     public Projectile(Area area, Orientation orientation, DiscreteCoordinates coords, int speed, int Distance) {
         super(area, orientation, coords);
@@ -66,7 +67,15 @@ public abstract class Projectile extends MovableAreaEntity implements Interactor
         resetMotion();
     }
 
-    public void leaveArea() {getOwnerArea().unregisterActor(this);}
+    public void leaveArea() {
+        if (!hasLeftArea) {
+            if (getOwnerArea() != null) {
+                getOwnerArea().unregisterActor(this); // Unregister the actor
+                setOwnerArea(null); // Clear the reference to the owner area
+            }
+            hasLeftArea = true;
+        }
+    }
 
 
 

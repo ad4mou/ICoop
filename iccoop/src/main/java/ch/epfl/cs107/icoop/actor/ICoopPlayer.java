@@ -148,9 +148,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
 
     public void useItem() {
-        Keyboard keyboard = getOwnerArea().getKeyboard();
         switch (currentItem.getName()) {
-
             case "Sword":
                 if (state == State.Idle) {
                         state = State.SwordAttacking;
@@ -202,7 +200,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
     @Override
     public void update(float deltaTime) {
-
         Keyboard keyboard = getOwnerArea().getKeyboard();
 
         moveIfPressed(Orientation.LEFT, keyboard.get(keys.left()));
@@ -224,22 +221,11 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 switcheable = true;
             }
         }
-        if (keyboard.get(keys.useItem()).isReleased()){
-                currentAnimation = animations[0];
-                state = State.Idle;
-        }
-
-        if (state == State.StaffAttacking){
-            //if (currentAnimation.isCompleted()){
-                staff.shoot(getCurrentMainCellCoordinates(), getOrientation());
-            //}
-        }
 
         if (keyboard.get(keys.useItem()).isDown()) {
             if (useable) {
                 useable = false;
                 cooldown2 = 10;
-
                 useItem();
             }
         }
@@ -250,17 +236,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 useable = true;
             }
         }
-
-
-        if (isDisplacementOccurs()) {
-            currentAnimation.update(deltaTime);
-        }
-
-
-        else {
-            currentAnimation.reset();
-        }
-
         if (!isVulnerable){
             invulnerabilityDuration--;
             if (invulnerabilityDuration <=0) {
@@ -275,6 +250,30 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             immunity = true;
         }
 
+        switch (state) {
+            case Idle:
+                if (isDisplacementOccurs()) currentAnimation.update(deltaTime);
+                else currentAnimation.reset();
+                break;
+            case SwordAttacking:
+                currentAnimation.update(deltaTime);
+                if (currentAnimation.isCompleted()) {
+                    currentAnimation.reset();
+                    currentAnimation = animations[0];
+                    state = State.Idle;
+                }
+                break;
+            case StaffAttacking:
+                currentAnimation.update(deltaTime);
+                if (currentAnimation.isCompleted()) {
+                    currentAnimation.reset();
+                    staff.shoot(getOwnerArea(),getCurrentMainCellCoordinates(), getOrientation());
+                    currentAnimation = animations[0];
+                    state = State.Idle;
+                }
+                break;
+
+        }
 
         super.update(deltaTime);
     }
@@ -450,8 +449,10 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
         @Override
         public void interactWith(Foe other, boolean isCellInteraction){
-            if (state == State.SwordAttacking) other.takeDamage(PHYSICAL, 1);
-            else if (state==State.StaffAttacking) staff.shoot(getCurrentMainCellCoordinates(), getOrientation());
+            if (state == State.SwordAttacking) {
+                //if (currentAnimation.isCompleted())
+                other.takeDamage(PHYSICAL, 1);
+            }
 
 
         }

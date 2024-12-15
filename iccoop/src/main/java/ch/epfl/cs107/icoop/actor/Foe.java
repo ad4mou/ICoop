@@ -1,8 +1,10 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
@@ -22,14 +24,15 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     private final Health health;
     private final Damage[] vulnerabilities;
     private boolean isImmune = false;
-    private static final int IMMUNITY_DURATION = 100;
+    private static final int IMMUNITY_DURATION = 20;
     private int immunityTimer = 0;
     private OrientedAnimation animation;
     private Animation deathAnimation;
-    private boolean isDying = false;
-    private boolean isDead = false;
     private final int MAX_HEALTH;
     public static final int ANIMATION_DURATION = 24;
+    private DeathState deathState;
+    private enum DeathState {Alive, Dying, Dead}
+    private boolean hasLeftArea = false;
 
 
 
@@ -41,6 +44,7 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
         this.vulnerabilities = vulnerabilities;
         deathAnimation = new Animation("icoop/vanish", 7, 2, 2, this , 32, 32, new
                 Vector(-0.5f, 0f), ANIMATION_DURATION/7, false);
+        deathState = DeathState.Alive;
     }
 
     public void takeDamage(Damage type, int damage) {
@@ -52,35 +56,31 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
                 immunityTimer = IMMUNITY_DURATION;
             }
         }
-        if (isDead()){
-            leaveArea();
-        }
-
     }
 
-    public boolean isDead() { return isDead; }
+    public boolean isAlive() {return deathState == DeathState.Alive;}
+
+    public boolean isDead() { return deathState == DeathState.Dead; }
 
     public void setAnimation(OrientedAnimation animation) { this.animation = animation;}
 
     protected OrientedAnimation getAnimation() { return animation; }
 
     public void draw(Canvas canvas) {
-        if (!isDead()) {
-            if (isImmune) {
-                if (immunityTimer % 2 == 0) {
-                    animation.draw(canvas);
-                }
-            } else {
-                if (!isDying) {
-                    animation.draw(canvas);
-                } else {
-                    deathAnimation.draw(canvas);
-                    if (deathAnimation.isCompleted()) {
-                        isDead=true;
-                        leaveArea();
+        switch (deathState) {
+            case Alive:
+                if (isImmune) {
+                    if (immunityTimer % 2 == 0) {
+                        animation.draw(canvas);
                     }
                 }
-            }
+                else animation.draw(canvas);
+                break;
+            case Dying:
+                deathAnimation.draw(canvas);
+                break;
+            default:
+                    break;
         }
     }
 
@@ -88,34 +88,48 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
 
     @Override
     public void update(float deltaTime) {
-        if (isDead) {
-            leaveArea();
-            return;
+        switch (deathState) {
+            case Alive:
+                if (health.isOff()) {
+                    deathState = DeathState.Dying;
+                }
+                else if (isImmune) {
+                    immunityTimer -= deltaTime;
+                    if (immunityTimer <= 0) {
+                        isImmune = false;
+                    }
+                } else animation.update(deltaTime);
+                super.update(deltaTime);
+                break;
+            case Dying:
+                deathAnimation.update(deltaTime);
+                if (deathAnimation.isCompleted()) deathState = DeathState.Dead;
+                break;
+            case Dead:
+                leaveArea();
+                break;
         }
 
-        if (isImmune) {
-            immunityTimer -= deltaTime;
-            if (immunityTimer <= 0) {
-                isImmune = false;
-            }
-        }
-
-        if (isDying) {
-            deathAnimation.update(deltaTime);
-            if (deathAnimation.isCompleted()) {
-                isDead = true;
-            }
-        } else if (!isImmune && health.isOff()) {
-            isDying = true;
-        }
-
-        super.update(deltaTime);
     }
-    public void leaveArea() {getOwnerArea().unregisterActor(this);}
+    public void leaveArea() {
+        if (!hasLeftArea) {
+            if (getOwnerArea() != null) {
+                getOwnerArea().unregisterActor(this); // Unregister the actor
+                setOwnerArea(null); // Clear the reference to the owner area
+            }
+            hasLeftArea = true;
+        }
+    }
 
     @Override
     public List<DiscreteCoordinates> getCurrentCells() {
         return List.of(getCurrentMainCellCoordinates());
+    }
+
+    @Override
+    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
+        if (v==null);
+        else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
 
     @Override
@@ -125,7 +139,7 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     public boolean isViewInteractable() { return true;}
 
     @Override
-    public boolean takeCellSpace() { return !isDying;}
+    public boolean takeCellSpace() { return deathState == DeathState.Alive; }
 
 
 }

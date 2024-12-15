@@ -129,8 +129,8 @@ public class Maze extends ICoopArea{
             bombFoes2.add(bombFoe);
 
         }
-        staffs[1] = new Staff(this, new DiscreteCoordinates(8, 2), true);
-        staffs[0] = new Staff(this, new DiscreteCoordinates(13, 2), false);
+        staffs[0] = new Staff(this, new DiscreteCoordinates(8, 2), true);
+        staffs[1] = new Staff(this, new DiscreteCoordinates(13, 2), false);
 
         for (Staff staff : staffs) {
             staff.enterArea(this,staff.getCurrentMainCellCoordinates());

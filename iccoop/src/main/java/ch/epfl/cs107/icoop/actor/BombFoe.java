@@ -105,11 +105,6 @@ public class BombFoe extends Foe{
 
                 }
 
-                if (isDisplacementOccurs()) {
-                    getAnimation().update(deltaTime);
-                } else {
-                    getAnimation().reset();
-                }
                 super.update(deltaTime);
             }
         }else leaveArea();
@@ -189,10 +184,8 @@ public class BombFoe extends Foe{
 
     @Override
     public void draw(Canvas canvas) {
-        if (!isDead()) {
-            getHealth().draw(canvas);
-            super.draw(canvas);
-        }
+        getHealth().draw(canvas);
+        super.draw(canvas);
 
     }
 
@@ -255,11 +248,7 @@ public class BombFoe extends Foe{
     }
 
 
-    @Override
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        if (v==null);
-        else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
-    }
+
 
 
     @Override

@@ -23,7 +23,7 @@ public class HellSkull extends Foe{
 
 
     public HellSkull(Area owner, Orientation orientation, DiscreteCoordinates coordinates) {
-        super(owner, orientation, coordinates, 3, Damage.PHYSICAL, Damage.WATER);
+        super(owner, orientation, coordinates, 1, Damage.PHYSICAL, Damage.WATER);
         regenerateFlameTimer();
         Orientation[] orders = new Orientation []{ Orientation.UP,
                 Orientation.LEFT , Orientation.DOWN , Orientation.RIGHT};
@@ -56,11 +56,6 @@ public class HellSkull extends Foe{
     }
 
     @Override
-    public void draw(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {return List.of(getCurrentMainCellCoordinates());}
 
     @Override
@@ -68,19 +63,12 @@ public class HellSkull extends Foe{
         return false;
     }
 
-    @Override
-    public boolean isViewInteractable() {
-        return false;
-    }
 
     @Override
     public boolean wantsViewInteraction(){ return false; }
 
     @Override
     public boolean wantsCellInteraction(){ return true; }
-
-    @Override
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {}
 
 
     public void interactWith(Interactable other, boolean isCellInteraction) {
@@ -92,11 +80,13 @@ public class HellSkull extends Foe{
 
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction) {
-            DiscreteCoordinates a = getCurrentMainCellCoordinates();
-            DiscreteCoordinates b = other.getCurrentMainCellCoordinates();
-            if (a.x==b.x && a.y==b.y) {
-                if (isCellInteraction) {
-                    other.takeAHit(1, Damage.FIRE);
+            if (isAlive()) {
+                DiscreteCoordinates a = getCurrentMainCellCoordinates();
+                DiscreteCoordinates b = other.getCurrentMainCellCoordinates();
+                if (a.x == b.x && a.y == b.y) {
+                    if (isCellInteraction) {
+                        other.takeAHit(1, Damage.FIRE);
+                    }
                 }
             }
         }
@@ -104,11 +94,12 @@ public class HellSkull extends Foe{
         public void interactWith(Foe other, boolean isCellInteraction) {
             DiscreteCoordinates a = getCurrentMainCellCoordinates();
             DiscreteCoordinates b = other.getCurrentMainCellCoordinates();
-            if (a.x==b.x && a.y==b.y) {
+            if (a.x == b.x && a.y == b.y) {
                 if (isCellInteraction) {
-                    other.takeDamage(Damage.FIRE,1);
+                    other.takeDamage(Damage.FIRE, 1);
                 }
             }
+
         }
     }
 
