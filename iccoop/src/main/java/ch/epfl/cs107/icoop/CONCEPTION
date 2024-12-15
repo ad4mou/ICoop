@@ -1,0 +1,13 @@
+## ARCHITECTURE DE BASE
+l'archiytecture de base reste inchange
+
+## Classe et Interface importante
+AREA --> CLasses pour chque aire qui herite de ICoopArea
+HANDLER --> Classes pour gerer les intercations entre les cterus, L'inventaire des joueurs, les differnts Item possivle dans les inventaire (ENUM)
+ACTOR --> Classes pour chaque acteur :
+    ICooplayer gere les 2 joeurs principaux
+    Puis nous avons des classes pour tous les objets ( Heart, Explosif ...)
+    Classes pour les enmies qui herite tous de Foe une classe abstraite
+    Classe  porjectile qui gere les porjetiles utilsie par les HellSkull et les batons
+    Interface unstoppable piour les objets qui peuvent voler.
+    Tout les objets qui depndent des elements yel que les mur qui bloc le joeur bleu mais pas le rouge qui decoule d une interface.

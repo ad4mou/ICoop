@@ -153,6 +153,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              area.setCameraScaleFactor(player, player2);
              super.update(deltaTime);
          }
+
     }
 
     @Override

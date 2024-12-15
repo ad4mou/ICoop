@@ -400,6 +400,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 changeArea = true;
                 passingDoor = other;
             }
+
         }
         @Override
         public void interactWith( Explosif other, boolean isCellInteraction) {
@@ -439,7 +440,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
         @Override
         public void interactWith(Key other, boolean isCellInteraction) {
-            other.collect();
+            other.collect(element);
         }
         @Override
         public void interactWith(Heart other, boolean isCellInteraction){

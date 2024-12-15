@@ -22,6 +22,7 @@ public class Arena extends ICoopArea{
     private Key[] keys= new Key[2];
     private List<Rocher> rocks = new ArrayList<>();
     private List<Obstacle> obstacles = new ArrayList<>();
+    private Logic logic = Logic.FALSE;
 
 
     @Override
@@ -60,7 +61,7 @@ public class Arena extends ICoopArea{
         DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
         arrivalCoordinates[0] = new DiscreteCoordinates(7,7 );
         arrivalCoordinates[1] = new DiscreteCoordinates(8, 7);
-        teleporter = new Teleporter("Spawn", new And(keys[0],keys[1]), arrivalCoordinates, this, new DiscreteCoordinates(10,10));
+        teleporter = new Teleporter("Spawn", logic, arrivalCoordinates, this, new DiscreteCoordinates(10,10), new DiscreteCoordinates[] { new DiscreteCoordinates(9, 4), new DiscreteCoordinates(9, 16) });
         teleporter.enterArea(this, teleporter.getCurrentMainCellCoordinates());
 
 
@@ -84,6 +85,13 @@ public class Arena extends ICoopArea{
         }
 
 
+    }
+    public boolean isMet() {
+        return keys[0].isCollected() && keys[1].isCollected();
+    }
+    public void update (float delta) {
+        if (isMet()) logic = Logic.TRUE;
+        super.update(delta);
     }
 
 

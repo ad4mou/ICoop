@@ -17,12 +17,16 @@ import java.util.List;
  *	Author:      Adam
  */
 public class Spawn extends ICoopArea {
-    private Door[] doors = new Door[2];
+    private Door[] doors = new Door[3];
     private Rocher rock;
     private Explosif bomb;
     private static DialogHandler ICoop;
     public static boolean welcome = false;
     private ArrayList <ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
+    private Logic manorKey = Logic.FALSE;
+    private Logic mazeChallengeStatus = Logic.FALSE;
+    private Logic arenaChallengeStatus = Logic.FALSE;
+
 
     public Spawn(DialogHandler ICoop) {
         super();
@@ -71,6 +75,10 @@ public class Spawn extends ICoopArea {
         arrivalCoordinates2[0] = new DiscreteCoordinates(2, 39);
         arrivalCoordinates2[1] = new DiscreteCoordinates(3, 39);
         doors[1] = new Door("Maze", Logic.TRUE, arrivalCoordinates2, this, new DiscreteCoordinates(4,0), new DiscreteCoordinates(5,0));
+        DiscreteCoordinates[] arrivalCoordinates3 = new DiscreteCoordinates[1];
+        arrivalCoordinates3[0] = new DiscreteCoordinates(6, 11);
+        doors[2]= new Door("Spawn", manorKey,arrivalCoordinates3,this,new DiscreteCoordinates(6,11));
+
 
         for (Door door : doors) {
             door.enterArea(this,door.getCurrentMainCellCoordinates());
@@ -79,7 +87,6 @@ public class Spawn extends ICoopArea {
         rock = new Rocher(this, new DiscreteCoordinates(10,10));
         bomb.enterArea(this,bomb.getCurrentMainCellCoordinates());
         rock.enterArea(this,rock.getCurrentMainCellCoordinates());
-
     }
 
 
@@ -98,6 +105,35 @@ public class Spawn extends ICoopArea {
     @Override
     public List<Rocher> getRocks(){ return List.of(rock);
     }
+
+    public void collectMazeStick() {
+        mazeChallengeStatus = Logic.TRUE;
+        updatePorteStatus();
+    }
+
+    public void collectArenaKey() {
+        arenaChallengeStatus = Logic.TRUE;
+        updatePorteStatus();
+    }
+
+    public void updatePorteStatus() {
+        if (mazeChallengeStatus == Logic.TRUE && arenaChallengeStatus == Logic.TRUE) {
+            manorKey = Logic.TRUE;
+        } else {
+            manorKey = Logic.FALSE;
+        }
+    }
+    public void interactWith() {
+        updatePorteStatus();
+
+        if (manorKey == Logic.TRUE) {
+            ICoop.publish( "victory");
+        } else {
+            ICoop.publish("key_required");
+        }
+    }
+
+
 
 
 }

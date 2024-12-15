@@ -14,8 +14,8 @@ public class Teleporter extends Door{
     private RPGSprite sprite;
 
     public Teleporter(String arrivalArea, Logic key, DiscreteCoordinates[] arrivalCoordinates,
-                      Area belongingArea, DiscreteCoordinates mainCell) {
-        super(arrivalArea, key, arrivalCoordinates, belongingArea, mainCell);
+                      Area belongingArea, DiscreteCoordinates mainCell, DiscreteCoordinates ... extraCells) {
+        super(arrivalArea, key, arrivalCoordinates, belongingArea, mainCell, extraCells);
         sprite = new RPGSprite ("shadow", 1, 1, this, new RegionOfInterest(0,0,32, 32));
     }
 

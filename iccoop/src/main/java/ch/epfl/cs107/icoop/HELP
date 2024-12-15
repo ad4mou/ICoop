@@ -1,0 +1,30 @@
+# Description du jeu
+
+
+## ICoop
+
+Jeu inspiré du jeu Fireboy and Watergirl (https://en.wikipedia.org/wiki/Fireboy_and_Watergirl)
+
+## But du jeu
+Le but du jeu est de passer par chaque aire pour recuperer des objets (challenge) en battant des enemies pour ouvrir la porte du manoir. Le challenge se constitue de recuperer
+les batons dans l'aire MAZE ( les protection de OrbWay peuvent etre utile) et aussi les cles de l'arene.
+
+## Lancement du jeu
+
+Le programme principal Ã  lancer est `ch.epfl.cs107.Play`
+
+## ContrÃ´les
+- Deplacer les personnages : ROUGE ( WASD + Q utiliser Item + E switch Item), BLEU (de maniere analogue IJKL +U +O)
+- Attaquer/Utilise n'importe quel item = la touche  utiliser de chaque personnage
+- Reinitialsier le jeu : **R**
+- Reinitialsier l'aore : **T**
+
+##  Solution
+
+des l'entre dans l aire monter en haut a droite pour renter dans l aire Orbway.
+Dams l air orbway il faut traviller en equipe avec les pressures plates pour acceder aux Orb de protectuin sans prednre de degat.Puis ressbrousser chemin.
+De retour dans le spawn allait vers la porte du bas. Une fois dans l aire Maze, il faut que chanque joeur passe par sa couleur en prenant des degats
+ou en exploant une bome. Puis le joueur rouge permet au bleu d avancer grace aux pressures plates. Le joueru bleu quant a lui passe en courant a pleine vitesse
+les HellSkull et reprend des coeurs en bas. Puis ils passent ensemble battre les Bomb foe avec leurs epees. Une fois fait, ils continuent vers le bas recuperer leurs batons ce qui est essentiel.
+Puis ils prennet le chemin en bas a droite et arriive dans l'arene. Dans l'arene, chque joeur recupere sa cle en cassant les rochers avec les batons.
+Pusi ils se feront teleporter et pourront aller au manoir gagner.
