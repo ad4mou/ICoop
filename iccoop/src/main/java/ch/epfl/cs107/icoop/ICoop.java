@@ -42,10 +42,12 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Add all the ICoop areas
      */
     private void createAreas() {
+        Maze maze = new Maze((DialogHandler)this);
+        Arena arena = new Arena();
         addArea(new OrbWay((DialogHandler)this));
-        addArea(new Spawn((DialogHandler)this));
-        addArea(new Maze((DialogHandler)this));
-        addArea( new Arena());
+        addArea(new Spawn((DialogHandler)this, (Logic) maze, (Logic) arena));
+        addArea(maze);
+        addArea(arena );
     }
 
 
@@ -81,7 +83,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
              if (dialog.isCompleted()) dialog= null;
          }else {
-             //sSpawn.beginningDialog();
+             Spawn.beginningDialog();
 
 
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) {

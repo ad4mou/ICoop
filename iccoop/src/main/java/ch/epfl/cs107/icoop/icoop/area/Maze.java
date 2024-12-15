@@ -6,6 +6,7 @@ import ch.epfl.cs107.play.engine.actor.Background;
 import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.signal.logic.And;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.signal.logic.Not;
 
@@ -15,7 +16,7 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public class Maze extends ICoopArea{
+public class Maze extends ICoopArea implements Logic{
     private DialogHandler ICoop;
     private final FireWall[] fireWalls = new FireWall[6];
     private final WaterWall[] waterWalls = new WaterWall[5];
@@ -30,10 +31,21 @@ public class Maze extends ICoopArea{
     private final List<BombFoe> bombFoes2 = new ArrayList<>();
     private final Staff[] staffs = new Staff[2];
     private final List<Staff> Staffs = new ArrayList<>();
+    private boolean isCreated = false;
 
     public Maze(DialogHandler ICoop) {
         super();
         this.ICoop = ICoop;
+    }
+
+    public boolean isOn(){
+        if (!isCreated) return false;
+        return new And(staffs[0], staffs[1]).isOn();
+    }
+
+    public boolean isOff(){
+        if (!isCreated) return true;
+        return new And(staffs[0], staffs[1]).isOff();
     }
 
     @Override
@@ -41,6 +53,7 @@ public class Maze extends ICoopArea{
         registerActor(new Background(this));
         registerActor(new Foreground(this));
         createObjects();
+        isCreated = true;
     }
 
     public String getTitle() {
@@ -131,13 +144,13 @@ public class Maze extends ICoopArea{
         bombFoes[3] =new BombFoe(this, new DiscreteCoordinates(5, 14));
 
         for (BombFoe bombFoe : bombFoes) {
-            bombFoe.enterArea(this,bombFoe.getCurrentMainCellCoordinates());
+            bombFoe.enterArea(this, bombFoe.getCurrentMainCellCoordinates());
             bombFoes2.add(bombFoe);
 
         }
+
         staffs[0] = new Staff(this, new DiscreteCoordinates(8, 2), true);
         staffs[1] = new Staff(this, new DiscreteCoordinates(13, 2), false);
-
         for (Staff staff : staffs) {
             staff.enterArea(this,staff.getCurrentMainCellCoordinates());
             Staffs.add(staff);

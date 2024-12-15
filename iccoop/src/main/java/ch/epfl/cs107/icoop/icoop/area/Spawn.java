@@ -9,6 +9,7 @@ import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.signal.logic.Logic;
+import ch.epfl.cs107.play.signal.logic.MultipleAnd;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,13 +24,13 @@ public class Spawn extends ICoopArea {
     private static DialogHandler ICoop;
     public static boolean welcome = false;
     private ArrayList <ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
-    private Logic manorKey = Logic.FALSE;
-    private Logic mazeChallengeStatus = Logic.FALSE;
-    private Logic arenaChallengeStatus = Logic.FALSE;
+    private MainDoor mainDoor;
+    private Logic challenge;
 
 
-    public Spawn(DialogHandler ICoop) {
+    public Spawn(DialogHandler ICoop, Logic ... challenge) {
         super();
+        this.challenge = new MultipleAnd(challenge);
         this.ICoop = ICoop;
     }
     @Override
@@ -57,8 +58,22 @@ public class Spawn extends ICoopArea {
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
             if (element) return new DiscreteCoordinates(14, 6);
             else return new DiscreteCoordinates(13, 6);
-        }
+    }
 
+    public void update(float deltaTime){
+        if (mainDoor.isLaunchDialog()){
+            if (mainDoor.isOn()){
+                ICoop.publish("victory");
+            }
+            else {
+                ICoop.publish("key_required");
+            }
+            mainDoor.dialogDone();
+
+        }
+        super.update(deltaTime);
+
+    }
 
 
 
@@ -75,10 +90,9 @@ public class Spawn extends ICoopArea {
         arrivalCoordinates2[0] = new DiscreteCoordinates(2, 39);
         arrivalCoordinates2[1] = new DiscreteCoordinates(3, 39);
         doors[1] = new Door("Maze", Logic.TRUE, arrivalCoordinates2, this, new DiscreteCoordinates(4,0), new DiscreteCoordinates(5,0));
-        DiscreteCoordinates[] arrivalCoordinates3 = new DiscreteCoordinates[1];
-        arrivalCoordinates3[0] = new DiscreteCoordinates(6, 11);
-        doors[2]= new Door("Spawn", manorKey,arrivalCoordinates3,this,new DiscreteCoordinates(6,11));
 
+        mainDoor = new MainDoor(challenge,this, new DiscreteCoordinates(6,11) );
+        doors[2] = mainDoor;
 
         for (Door door : doors) {
             door.enterArea(this,door.getCurrentMainCellCoordinates());
@@ -106,32 +120,6 @@ public class Spawn extends ICoopArea {
     public List<Rocher> getRocks(){ return List.of(rock);
     }
 
-    public void collectMazeStick() {
-        mazeChallengeStatus = Logic.TRUE;
-        updatePorteStatus();
-    }
-
-    public void collectArenaKey() {
-        arenaChallengeStatus = Logic.TRUE;
-        updatePorteStatus();
-    }
-
-    public void updatePorteStatus() {
-        if (mazeChallengeStatus == Logic.TRUE && arenaChallengeStatus == Logic.TRUE) {
-            manorKey = Logic.TRUE;
-        } else {
-            manorKey = Logic.FALSE;
-        }
-    }
-    public void interactWith() {
-        updatePorteStatus();
-
-        if (manorKey == Logic.TRUE) {
-            ICoop.publish( "victory");
-        } else {
-            ICoop.publish("key_required");
-        }
-    }
 
 
 

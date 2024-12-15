@@ -15,14 +15,14 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public class Arena extends ICoopArea{
+public class Arena extends ICoopArea implements Logic {
     private Teleporter teleporter;
     private Rocher rock;
     private ArrayList<ICoopCollectable> collectables= new ArrayList<ICoopCollectable>();
     private Key[] keys= new Key[2];
     private List<Rocher> rocks = new ArrayList<>();
     private List<Obstacle> obstacles = new ArrayList<>();
-    private Logic logic = Logic.FALSE;
+    private boolean isCreated = false;
 
 
     @Override
@@ -30,6 +30,7 @@ public class Arena extends ICoopArea{
         registerActor(new Background(this));
         registerActor(new Foreground(this));
         createObjects();
+        isCreated = true;
 
     }
 
@@ -43,25 +44,36 @@ public class Arena extends ICoopArea{
         if (element) return new DiscreteCoordinates(14, 6);
         else return new DiscreteCoordinates(13, 6);
     }
+    @Override
+    public boolean isOn(){
+        if (!isCreated) return false;
+        return new And(keys[0], keys[1]).isOn();
+    }
 
-
+    @Override
+    public boolean isOff(){
+        if (!isCreated) return true;
+        return new And(keys[0], keys[1]).isOff();
+    }
 
 
     /**
      * Creates all the Doors for this Area
      */
     private void createObjects() {
+
         keys[0] = new Key(this, new DiscreteCoordinates(9,4), true);
         keys[1] = new Key(this, new DiscreteCoordinates(9,16), false);
-
         for (Key key : keys) {
             key.enterArea(this, key.getCurrentMainCellCoordinates());
             collectables.add(key);
         }
+
         DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
         arrivalCoordinates[0] = new DiscreteCoordinates(7,7 );
         arrivalCoordinates[1] = new DiscreteCoordinates(8, 7);
-        teleporter = new Teleporter("Spawn", logic, arrivalCoordinates, this, new DiscreteCoordinates(10,10), new DiscreteCoordinates[] { new DiscreteCoordinates(9, 4), new DiscreteCoordinates(9, 16) });
+
+        teleporter = new Teleporter("Spawn", new And(keys[0], keys[1]), arrivalCoordinates, this, new DiscreteCoordinates(10,11));
         teleporter.enterArea(this, teleporter.getCurrentMainCellCoordinates());
 
 
@@ -85,13 +97,6 @@ public class Arena extends ICoopArea{
         }
 
 
-    }
-    public boolean isMet() {
-        return keys[0].isCollected() && keys[1].isCollected();
-    }
-    public void update (float delta) {
-        if (isMet()) logic = Logic.TRUE;
-        super.update(delta);
     }
 
 

@@ -106,6 +106,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         state = State.Idle;
         currentAnimation = animations[0];
 
+
     }
 
     public DiscreteCoordinates getCellInFront(){
@@ -461,6 +462,11 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
             }
 
 
+        }
+        @Override
+        public void interactWith( MainDoor other, boolean isCellInteraction){
+            other.launchDialog();
+            other.startCoolDown();
         }
 
 
