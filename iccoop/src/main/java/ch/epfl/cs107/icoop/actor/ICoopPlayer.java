@@ -444,11 +444,11 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             if (other.element()==element()){
                 other.collect();
                 if (element()) {
-                    setInvulnerable(WATER, 100);
+                    setInvulnerable(WATER, 1000000000);
                     other.setDialog();
                 }
                 else{
-                    setInvulnerable(FIRE, 100);
+                    setInvulnerable(FIRE, 1000000000);
                     other.setDialog();
                 }
 
@@ -485,7 +485,22 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             other.startCoolDown();
         }
 
+        @Override
+        public void interactWith(Chest other, boolean isCellInteraction) {
+            if ((!isCellInteraction)) {
+                other.open();
+            }
+            if (isCellInteraction) {
+                List<ICoopCollectable> itemsInChest = other.getItems();
+                for (int j =0; j < itemsInChest.size(); j++) {
+                    inventory.addPocketItem((InventoryItem) itemsInChest.get(j), 1);
+                    other.removeItem(itemsInChest.get(j));
+                }
 
+                other.collect();
+                other.close();
+            }
+        }
     }
 
     /**

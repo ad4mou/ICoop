@@ -2,6 +2,7 @@ package ch.epfl.cs107.icoop.icoop.area;
 
 import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.actor.*;
+import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.play.engine.actor.Background;
 import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
@@ -10,6 +11,7 @@ import ch.epfl.cs107.play.signal.logic.MultipleAnd;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /*
  *	Author:      Adam
@@ -104,6 +106,11 @@ public class Spawn extends ICoopArea implements Logic {
 
         addActor(new Bomb(this, new DiscreteCoordinates(11,10)));
         addActor(new Rock(this, new DiscreteCoordinates(10,10)));
+
+        List<ICoopCollectable> chestItems = new ArrayList<>();
+        chestItems.add(new Bomb(this, new DiscreteCoordinates(5, 5)));
+        Chest chest = new Chest(this, new DiscreteCoordinates(5, 5), chestItems);
+        addActor(chest);
     }
 
 
