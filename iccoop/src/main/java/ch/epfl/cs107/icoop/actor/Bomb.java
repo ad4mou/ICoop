@@ -86,7 +86,7 @@ public class Bomb extends ICoopCollectable implements Interactor {
     }
 
     @Override
-    public void collect(ICoopInventory inventory, boolean element) {
+    public void collect(ICoopInventory inventory, boolean element){
         if (inventory.addPocketItem(ICoopItem.EXPLOSIVE,1)) super.collect();
     }
 
@@ -136,6 +136,16 @@ public class Bomb extends ICoopCollectable implements Interactor {
         return fieldOfView;
     }
 
+    /**
+     * Handles interactions with other interactable objects.
+     *
+     * @param other               the object to interact with
+     * @param isCellInteraction   true if the interaction is cell-based, false if not
+     */
+    @Override
+    public void interactWith(Interactable other, boolean isCellInteraction) {
+        other.acceptInteraction(handler, isCellInteraction);
+    }
     /**
      * Defines the behavior for interactions when the bomb collides with various objects.
      */
@@ -231,16 +241,7 @@ public class Bomb extends ICoopCollectable implements Interactor {
     @Override
     public boolean wantsViewInteraction() {return isExploding;}
 
-    /**
-     * Handles interactions with other interactable objects.
-     *
-     * @param other               the object to interact with
-     * @param isCellInteraction   true if the interaction is cell-based, false if not
-     */
-    @Override
-    public void interactWith(Interactable other, boolean isCellInteraction) {
-        other.acceptInteraction(handler, isCellInteraction);
-    }
+
 
     /**
      * Indicates whether the bomb occupies a cell space.

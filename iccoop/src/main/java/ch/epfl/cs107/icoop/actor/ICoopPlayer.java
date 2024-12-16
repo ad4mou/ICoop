@@ -387,6 +387,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     }
 
 
+
     /**
      * Handles interactions with other objects.
      * @param other (Interactable): the object to interact with.
@@ -421,11 +422,15 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         }
         @Override
         public void interactWith(Bomb other, boolean isCellInteraction) {
-            if ((!isCellInteraction)&&(!other.immunity())) {
-                other.activate();
-            }
-            if (isCellInteraction) {
-                if (inventory.addPocketItem(ICoopItem.EXPLOSIVE,1)) other.collect();
+            if (!isCellInteraction) {
+                if (!other.immunity()) {
+                    other.activate();
+                }
+            } else if (isCellInteraction) {
+                if(inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1)){
+                    other.leaveArea();
+
+                    other.collect();}
 
             }
         }
