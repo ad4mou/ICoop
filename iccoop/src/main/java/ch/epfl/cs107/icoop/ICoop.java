@@ -4,28 +4,17 @@ package ch.epfl.cs107.icoop;
 import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.icoop.icoop.area.*;
 import ch.epfl.cs107.play.areagame.AreaGame;
-import ch.epfl.cs107.play.areagame.area.Area;
-import ch.epfl.cs107.play.engine.Game;
 import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Dialog;
-import ch.epfl.cs107.play.engine.actor.Entity;
-import ch.epfl.cs107.play.io.DefaultFileSystem;
 import ch.epfl.cs107.play.io.FileSystem;
-import ch.epfl.cs107.play.io.ResourceFileSystem;
-import ch.epfl.cs107.play.io.ResourcePath;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
-import ch.epfl.cs107.play.math.Positionable;
-import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Keyboard;
 import ch.epfl.cs107.play.window.Window;
-import ch.epfl.cs107.play.window.swing.SwingWindow;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static ch.epfl.cs107.Play.*;
 
 
 public final class ICoop extends AreaGame implements DialogHandler{
@@ -83,15 +72,14 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
              if (dialog.isCompleted()) dialog= null;
          }else {
-             Spawn.beginningDialog();
+             //Spawn.beginningDialog();
 
+             if (keyboard.get(KeyBindings.RESET_GAME).isDown()) resetGame();
+             if (keyboard.get(KeyBindings.RESET_AREA).isDown()) resetArea();
 
-             if (keyboard.get(KeyBindings.RESET_GAME).isDown()) {
-                 resetGame();
-             }
-             if (keyboard.get(KeyBindings.RESET_AREA).isDown()) {
-                 resetArea();
-             }
+             if (player.isDead())  resetArea();
+             if (player2.isDead()) resetArea();
+
              Door passingDoor;
              if (player.changeArea()) {
                  passingDoor = player.getPassingDoor();
@@ -101,58 +89,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
              }
 
-             // Je viens de me rendre compte que toute cette partie pour faire leaveArea() les objets, on peut la mettre dans
-             // chacun de leur update() au lieu de tout mettre ici. A FAIRE !
-             ICoopArea area = (ICoopArea) getCurrentArea();
-             ArrayList <Explosif> bombs = player.getCreatedBombs();
-             bombs.addAll(player2.getCreatedBombs());
-             List<BombFoe> bombFoes = area.getBombFoes();
-             bombs.add(area.getBombs());
-             List<Rocher> rocks = area.getRocks();
-             ArrayList<ICoopCollectable> collectables = area.getCollectables();
-             ArrayList <ElementalWall> walls = area.getWalls();
-             List<Staff> staffs = area.getStaffs();
-
-            if (rocks !=null){
-                for (Rocher rock : rocks) {
-                    if (rock.isDestroyed()) rock.leaveArea();
-                }
-            }
-
-             if (bombFoes!=null) {
-                 for (BombFoe bombFoe : bombFoes) {
-                     bombs.addAll(bombFoe.getCreatedBombs());
-                 }
-             }
-
-             for (Explosif bomb : bombs) {
-                 if (bomb != null) if ((bomb.hasExploded())||(bomb.isCollected())) {
-                     bomb.leaveArea();
-                 }
-             }
-
-             for (ICoopCollectable collectable : collectables) {
-                     if (collectable.isCollected()) collectable.leaveArea();
-             }
-             if (walls!=null){
-                 for (ElementalWall wall : walls) {
-                     if (wall.isDestroyed()) {
-                         wall.leaveArea();
-                     }
-                     else {
-                        if (!wall.isActive()) wall.desActivate();
-                        else wall.activate();
-                    }
-                 }
-
-             }
              centerCamera(cOM);
-
-
-
-             if (player.isDead())  resetArea();
-             if (player2.isDead()) resetArea();
-             area.setCameraScaleFactor(player, player2);
+             ((ICoopArea)getCurrentArea()).setCameraScaleFactor(player, player2);
              super.update(deltaTime);
          }
 
@@ -229,6 +167,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
     public void resetArea() {
         ICoopArea area = (ICoopArea) getCurrentArea();
 
+        area.resetActors();
         area.begin(getWindow(), getFileSystem());
 
         player.enterArea(area, area.getPlayerSpawnPosition(false));

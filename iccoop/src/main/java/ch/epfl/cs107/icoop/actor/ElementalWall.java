@@ -19,25 +19,32 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public abstract class ElementalWall extends AreaEntity implements ElementalEntity, Interactor {
+public abstract class ElementalWall extends ICoopEntity implements ElementalEntity, Interactor {
     private boolean element;
     private Sprite[] wallSprites;
     private Logic active;
-    private boolean isDestroyed = false ;
-    private boolean isActivated = true;
-    private boolean reActivate = false ;
-    private boolean hasLeftArea = false;
+    private boolean isDestroyed;
+    private boolean isActivated;
 
     public ElementalWall(Area a, Orientation o, DiscreteCoordinates position, Logic active, String spriteName, boolean element) {
         super(a, o, position);
         this.active = active;
         this.element = element;
+        isDestroyed = false;
+        isActivated = true;
         wallSprites = RPGSprite.extractSprites (spriteName, 4, 1, 1, this,
                 Vector.ZERO, 256, 256);
 
     }
 
+    @Override
+    public void update(float deltaTime){
+        if (isDestroyed) leaveArea();
 
+        if (!active.isOn()) isActivated = false;
+        else isActivated = true;
+
+    }
 
     @Override
     public boolean element() {return element;}
@@ -45,33 +52,6 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
     public void destroy() {isDestroyed = true;}
 
-    public boolean isDestroyed() {return isDestroyed; }
-
-    public boolean isActive() {return active.isOn();}
-
-    public void desActivate() { isActivated = false ; }
-
-    public void activate() { isActivated = true ; }
-
-    public boolean isActivated() {return isActivated;}
-
-
-
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-    }
-
-    public void leaveArea() {
-        if (!hasLeftArea) {
-            if (getOwnerArea() != null) {
-                getOwnerArea().unregisterActor(this); // Unregister the actor
-                setOwnerArea(null); // Clear the reference to the owner area
-            }
-            hasLeftArea = true;
-        }
-    }
 
     @Override
     public void draw(Canvas canvas) {
@@ -79,13 +59,14 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
     }
 
     @Override
-    public List<DiscreteCoordinates> getCurrentCells(){
-        return Collections.singletonList(getCurrentMainCellCoordinates());
-    }
-    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+    }
+
+
+    public List<DiscreteCoordinates> getFieldOfViewCells(){
+        return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
     @Override
@@ -93,15 +74,6 @@ public abstract class ElementalWall extends AreaEntity implements ElementalEntit
 
     @Override
     public boolean wantsCellInteraction(){ return isActivated; }
-
-
-    public List<DiscreteCoordinates> getFieldOfViewCells(){
-        return Collections.singletonList (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
-    }
-
-
-    @Override
-    public boolean isCellInteractable(){ return true;}
 
 
     @Override

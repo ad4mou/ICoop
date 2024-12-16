@@ -60,13 +60,13 @@ public class Ball extends Projectile implements ElementalEntity{
         }
 
         @Override
-        public void interactWith(Explosif other, boolean isCellInteraction){
+        public void interactWith(Bomb other, boolean isCellInteraction){
             other.explode();
             leaveArea();
         }
 
         @Override
-        public void interactWith(Rocher other, boolean isCellInteraction) {
+        public void interactWith(Rock other, boolean isCellInteraction) {
             other.destroy();
             leaveArea();
         }

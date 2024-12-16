@@ -24,9 +24,10 @@ public class Orb extends ElementalItem{
     private Animation animation;
     private final int ANIMATION_DURATION = 24;
     private final int ANIMATION_FRAMES = 6;
-    private String element;
     private OrbType type;
     private DialogHandler ICoop;
+    private boolean dialogPublished = false;
+    private int cooldown;
 
     public enum OrbType{
         WATER (true , "orb_water_msg" , 0 ),
@@ -57,11 +58,24 @@ public class Orb extends ElementalItem{
         this.ICoop = ICoop;
     }
 
-    public void setDialog() { ICoop.publish(type.dialog); }
+    public void setDialog() {
+        if (!dialogPublished) {
+            ICoop.publish(type.dialog);
+            dialogPublished = true;
+            cooldown = 2;
+        }
+    }
 
 
 
-    public void update(float deltaTime){animation.update(deltaTime);}
+    public void update(float deltaTime){
+        if (dialogPublished){
+            cooldown--;
+            if (cooldown<=0) dialogPublished = false;
+        }
+        animation.update(deltaTime);
+        super.update(deltaTime);
+    }
 
     public void draw(Canvas canvas){
         animation.draw(canvas);

@@ -18,9 +18,10 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public class PressurePlate extends AreaEntity implements Logic {
+public class PressurePlate extends ICoopEntity implements Logic {
     private boolean pressed = false;
     private Sprite[] plateSprites;
+    private int cooldown;
 
     public PressurePlate(Area a, DiscreteCoordinates position) {
         super(a, Orientation.DOWN, position);
@@ -35,7 +36,10 @@ public class PressurePlate extends AreaEntity implements Logic {
     @Override
     public boolean isOff(){return !pressed;}
 
-    public void activate(){pressed = true;}
+    public void activate(){
+        pressed = true;
+        cooldown = 2;
+    }
 
     @Override
     public void draw(Canvas canvas) {
@@ -44,26 +48,12 @@ public class PressurePlate extends AreaEntity implements Logic {
 
     public void update(float deltaTime){
         if (pressed) {
-            pressed = false;
+            cooldown--;
+            if (cooldown<=0) pressed = false;
         }
     }
 
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-    }
 
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return Collections.singletonList(getCurrentMainCellCoordinates());
-    }
-
-    @Override
-    public boolean takeCellSpace(){ return false;}
-    @Override
-    public boolean isCellInteractable() { return true;}
-    @Override
-    public boolean isViewInteractable() { return false;}
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

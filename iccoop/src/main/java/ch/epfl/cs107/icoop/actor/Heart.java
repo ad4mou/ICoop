@@ -24,6 +24,7 @@ public class Heart extends ICoopCollectable{
 
     public void update(float deltaTime){
         animation.update(deltaTime);
+        super.update(deltaTime);
     }
 
     public void draw(Canvas canvas){

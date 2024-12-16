@@ -14,40 +14,17 @@ import ch.epfl.cs107.play.window.Canvas;
 import java.util.Collections;
 import java.util.List;
 
-public class Obstacle extends AreaEntity {
-    private Sprite sprite = new Sprite("rock.2", 1.f, 1.f, this);
+public class Obstacle extends ICoopEntity {
+    private Sprite sprite;
 
 
     public Obstacle(Area area, DiscreteCoordinates coords) {
         super(area, Orientation.DOWN, coords);
-    }
-
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-    }
-
-
-    @Override
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return Collections.singletonList(getCurrentMainCellCoordinates());
+        sprite  = new Sprite("rock.2", 1.f, 1.f, this);
     }
 
     @Override
     public boolean takeCellSpace() {return true;}
-
-
-
-    @Override
-    public boolean isCellInteractable() {
-        return true;
-    }
-
-    @Override
-    public boolean isViewInteractable() {
-        return true;
-    }
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){

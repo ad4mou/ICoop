@@ -20,7 +20,7 @@ public class Staff  extends ElementalItem{
     private static final int ANIMATION_DURATION = 32;
     private static final int ANIMATION_FRAMES = 8;
     private Animation animation;
-    private ICoopPlayer carrier;
+
 
     public Staff(Area area, DiscreteCoordinates position, boolean element) {
         super(area, Orientation.DOWN, position, element);
@@ -37,17 +37,14 @@ public class Staff  extends ElementalItem{
 
     @Override
     public void update(float deltaTime) {
-        if (isCollected()){
-
-        }
-        else {
-            animation.update(deltaTime);
-        }
+        animation.update(deltaTime);
+        super.update(deltaTime);
     }
 
     public void draw(Canvas canvas){
         if (!isCollected()) animation.draw(canvas);
     }
+
 
 
     public void shoot(Area area, DiscreteCoordinates position, Orientation orientation) {
@@ -58,13 +55,10 @@ public class Staff  extends ElementalItem{
         }
     }
 
+
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
-
-
-
-
 
 }

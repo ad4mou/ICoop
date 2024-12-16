@@ -29,19 +29,15 @@ public class FireWall extends ElementalWall{
     private class FireWallInteractionHandler implements ICoopInteractionVisitor {
         @Override
         public void interactWith( ICoopPlayer other, boolean isCellInteraction){
-            other.takeAHit(1, Damage.FIRE);
+            other.takeAHit( Damage.FIRE,1);
         }
     }
+
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
-    }
-
-    @Override
-    public boolean element() {
-        return super.element();
     }
 
 

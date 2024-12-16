@@ -20,7 +20,7 @@ import java.util.List;
 
 import static ch.epfl.cs107.icoop.actor.ICoopPlayer.ANIMATION_DURATION;
 
-public abstract class Foe extends MovableAreaEntity implements Interactor {
+public abstract class Foe extends MoveableICoopEntity{
     private final Health health;
     private final Damage[] vulnerabilities;
     private boolean isImmune = false;
@@ -32,7 +32,6 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
     public static final int ANIMATION_DURATION = 24;
     private DeathState deathState;
     private enum DeathState {Alive, Dying, Dead}
-    private boolean hasLeftArea = false;
 
 
 
@@ -111,32 +110,14 @@ public abstract class Foe extends MovableAreaEntity implements Interactor {
         }
 
     }
-    public void leaveArea() {
-        if (!hasLeftArea) {
-            if (getOwnerArea() != null) {
-                getOwnerArea().unregisterActor(this); // Unregister the actor
-                setOwnerArea(null); // Clear the reference to the owner area
-            }
-            hasLeftArea = true;
-        }
-    }
 
-    @Override
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return List.of(getCurrentMainCellCoordinates());
-    }
+
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
     }
-
-    @Override
-    public boolean isCellInteractable() { return true;}
-
-    @Override
-    public boolean isViewInteractable() { return true;}
 
     @Override
     public boolean takeCellSpace() { return deathState == DeathState.Alive; }

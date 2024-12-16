@@ -3,9 +3,7 @@ package ch.epfl.cs107.icoop.actor;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
-import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
-import ch.epfl.cs107.play.engine.actor.Entity;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.window.Canvas;
@@ -44,18 +42,16 @@ public class Fire extends Projectile{
         }
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction){
-            other.takeAHit(FIRE_DAMAGE, Damage.FIRE);
+            other.takeAHit( Damage.FIRE,FIRE_DAMAGE);
         }
         @Override
-        public void interactWith(Explosif other, boolean isCellInteraction){
+        public void interactWith(Bomb other, boolean isCellInteraction){
             other.activate();
         }
     }
 
 
-    public List<DiscreteCoordinates> getFieldOfViewCells() {
-        return List.of(getCurrentMainCellCoordinates());
-    }
+
 
     @Override
     public void draw(Canvas canvas) {

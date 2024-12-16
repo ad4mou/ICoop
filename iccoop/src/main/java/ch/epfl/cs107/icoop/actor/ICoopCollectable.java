@@ -13,15 +13,18 @@ import java.util.List;
 /*
  *	Author:      Adam
  */
-public abstract class ICoopCollectable extends CollectableAreaEntity {
+public abstract class ICoopCollectable extends CollectableAreaEntity implements ICoopActor {
+    private boolean hasLeftArea = false;
 
     public ICoopCollectable(Area area, Orientation orientation, DiscreteCoordinates position) {
         super(area, orientation, position);
     }
 
-    public void leaveArea() {
-        getOwnerArea().unregisterActor(this);
+    public void update(float deltaTime){
+        if (isCollected()) leaveArea();
     }
+
+
 
     @Override
     public boolean takeCellSpace() {
@@ -43,5 +46,21 @@ public abstract class ICoopCollectable extends CollectableAreaEntity {
 
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());
+    }
+
+    public void enterArea(Area area, DiscreteCoordinates position) {
+        area.registerActor(this);
+        setOwnerArea(area);
+        setCurrentPosition(position.toVector());
+    }
+
+    public void leaveArea() {
+        if (!hasLeftArea) {
+            if (getOwnerArea() != null) {
+                getOwnerArea().unregisterActor(this); // Unregister the actor
+                setOwnerArea(null); // Clear the reference to the owner area
+            }
+            hasLeftArea = true;
+        }
     }
 }

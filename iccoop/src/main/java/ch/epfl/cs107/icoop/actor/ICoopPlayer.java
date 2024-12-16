@@ -31,7 +31,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MovableAreaEntity implements ElementalEntity, Interactor, Holder {
+public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
     private final static int MOVE_DURATION = 5; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
@@ -54,7 +54,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     private ICoopItem[] itemOrder = ICoopItem.values();
     private ICoopItem currentItem;
     private ICoopPlayerStatusGUI statusGUI;
-    private ArrayList<Explosif> createdBombs = new ArrayList<>();
+    private ArrayList<Bomb> createdBombs = new ArrayList<>();
     private boolean switcheable = true;
     private int cooldown = 10;
     private boolean useable = true;
@@ -71,7 +71,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
      */
 
     public void element(boolean a) {
-
         if (a) {
             element = a;
             keys = KeyBindings.BLUE_PLAYER_KEY_BINDINGS;
@@ -158,7 +157,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
                 break;
             case "Explosive":
                 if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
-                    Explosif explosive = new Explosif(getOwnerArea(), getCellInFront());
+                    Bomb explosive = new Bomb(getOwnerArea(), getCellInFront());
                     if (getOwnerArea().canEnterAreaCells(explosive, List.of(getCellInFront()))) {
                         createdBombs.add(explosive);
                         explosive.enterArea(getOwnerArea(), getCellInFront());
@@ -189,12 +188,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     public ICoopItem getCurrentItem() {
         return currentItem;
-
     }
-
-
-
-    public ArrayList<Explosif> getCreatedBombs() { return createdBombs;}
 
     /**
      * @param deltaTime elapsed time since last update, in seconds, non-negative
@@ -295,13 +289,12 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
 
-    public void takeAHit(int damage, Damage damageType){
-        if ((!isVulnerable)&&((this.damageType== damageType) || this.damageType == ALL));
+    public void takeAHit(Damage type, int damage){
+        if ((!isVulnerable)&&((this.damageType== type) || this.damageType == ALL));
         else{
             health.decrease(damage);
             tookAHit = true;
         }
-
     }
 
 
@@ -311,16 +304,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         invulnerabilityDuration = duration;
     }
 
-    public void setInvulnerable(Damage damageType) {
-        isVulnerable = false;
-        this.damageType = damageType;
-    }
-
     public boolean isDead() {return health.isOff();}
-
-    public boolean isInvulnerable(){return !isVulnerable; }
-
-    public Damage getDamageType(){ return damageType; }
 
     public void resetHealth(){ health.resetHealth();}
 
@@ -358,7 +342,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
     }
 
-
     public void resetOrientation(){
         this.orientate(Orientation.DOWN);
     }
@@ -366,26 +349,6 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction );
-    }
-
-    @Override
-    public boolean takeCellSpace() {
-        return true;
-    }
-
-    @Override
-    public boolean isCellInteractable() {
-        return true;
-    }
-
-    @Override
-    public boolean isViewInteractable() {
-        return true;
-    }
-
-    @Override
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
     @Override
@@ -404,7 +367,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
         }
         @Override
-        public void interactWith( Explosif other, boolean isCellInteraction) {
+        public void interactWith(Bomb other, boolean isCellInteraction) {
             if ((!isCellInteraction)&&(!other.immunity())) {
                 other.activate();
             }
@@ -441,7 +404,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
 
         @Override
         public void interactWith(Key other, boolean isCellInteraction) {
-            other.collect(element);
+            if (element == other.element()) other.collect();
         }
         @Override
         public void interactWith(Heart other, boolean isCellInteraction){
@@ -473,21 +436,7 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
     }
 
     public boolean element(){ return element;}
-    /**
-     * makes the player entering a given area
-     * @param area     (Area):  the area to be entered, not null
-     * @param position (DiscreteCoordinates): initial position in the entered area, not null
-     */
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-        resetMotion();
-    }
-    /**
-     * Leave an area by unregister this player
-     */
-    public void leaveArea() {getOwnerArea().unregisterActor(this);}
+
 
     public boolean changeArea() {
         if (changeArea){
@@ -496,6 +445,9 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         }
         else return false;
     }
+
+
+
 
     public Door getPassingDoor() { return passingDoor; }
 
@@ -507,13 +459,8 @@ public final class ICoopPlayer extends MovableAreaEntity implements ElementalEnt
         return keyboard.get(keys.useItem()).isDown();
     }
 
-    @Override
-    public boolean wantsCellInteraction() {return true;}
 
-    @Override
-    public List<DiscreteCoordinates> getFieldOfViewCells() {
-        return Collections.singletonList (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
-    }
+
 
 }
 

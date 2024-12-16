@@ -85,7 +85,7 @@ public class HellSkull extends Foe{
                 DiscreteCoordinates b = other.getCurrentMainCellCoordinates();
                 if (a.x == b.x && a.y == b.y) {
                     if (isCellInteraction) {
-                        other.takeAHit(1, Damage.FIRE);
+                        other.takeAHit( Damage.FIRE,1);
                     }
                 }
             }

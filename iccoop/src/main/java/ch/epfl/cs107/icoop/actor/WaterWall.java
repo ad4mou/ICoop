@@ -29,7 +29,7 @@ public class WaterWall extends ElementalWall {
     private class WaterWallInteractionHandler implements ICoopInteractionVisitor {
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction) {
-            other.takeAHit(1, Damage.WATER);
+            other.takeAHit( Damage.WATER,1);
         }
     }
 

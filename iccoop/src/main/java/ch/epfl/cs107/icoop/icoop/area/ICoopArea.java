@@ -3,6 +3,8 @@ package ch.epfl.cs107.icoop.icoop.area;
 import ch.epfl.cs107.icoop.ICoopBehavior;
 import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.engine.actor.Background;
+import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Vector;
@@ -17,11 +19,21 @@ import java.util.List;
 public abstract class ICoopArea extends Area {
     public final static float DEFAULT_SCALE_FACTOR = 13.f;
     private float cameraScaleFactor = DEFAULT_SCALE_FACTOR;
+    private List<ICoopActor> actors = new ArrayList<>();
 
+    public void addActor(ICoopActor actor) {actors.add(actor);}
+
+    public void resetActors(){actors.clear();}
     /**
      * Area specific callback to initialise the instance
      */
-    protected abstract void createArea();
+    protected void createArea(){
+        registerActor(new Background(this));
+        registerActor(new Foreground(this));
+        for (ICoopActor actor : actors) {
+            actor.enterArea(this, actor.getCurrentMainCellCoordinates());
+        }
+    }
 
     /**
      * @param element: True if for Blue Player and False for Red Player
@@ -38,7 +50,9 @@ public abstract class ICoopArea extends Area {
     @Override
     public boolean begin(Window window, FileSystem fileSystem) {
         if (super.begin(window, fileSystem)) {
-            setBehavior(new ICoopBehavior(window, getTitle()));
+            ICoopBehavior b = new ICoopBehavior(window, getTitle());
+            setBehavior(b);
+            b.createObstacles(this);
             createArea();
             return true;
         }
@@ -69,18 +83,6 @@ public abstract class ICoopArea extends Area {
     @Override
     public boolean isViewCentered () { return true ; }
 
-
-    public abstract ArrayList<ICoopCollectable> getCollectables();
-
-    public abstract ArrayList<ElementalWall> getWalls();
-
-    public abstract Explosif getBombs();
-
-    public List<Rocher> getRocks(){ return null;}
-
-    public List<BombFoe> getBombFoes() { return null;}
-
-    public List<Staff> getStaffs() { return null;}
 
 }
 

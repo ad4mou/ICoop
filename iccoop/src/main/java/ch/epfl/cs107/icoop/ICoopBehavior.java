@@ -2,7 +2,9 @@ package ch.epfl.cs107.icoop;
 
 import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
+import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.area.AreaBehavior;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Actor;
@@ -17,9 +19,8 @@ import java.util.List;
  *	Author:      Adam
  */
 public class ICoopBehavior extends AreaBehavior {
-    // je pense pas que les profs vont aimer le static.
-    private static final List<DiscreteCoordinates> rockCoords = new ArrayList<>();
-    private static final List<DiscreteCoordinates> obstaclesCoords = new ArrayList<>();
+    private final List<DiscreteCoordinates> rockCoords = new ArrayList<>();
+    private final List<DiscreteCoordinates> obstaclesCoords = new ArrayList<>();
     /**
      * Default ICoopBehavior Constructor
      *
@@ -40,8 +41,15 @@ public class ICoopBehavior extends AreaBehavior {
         }
     }
 
-    public static List<DiscreteCoordinates> getRockCoords() { return rockCoords; }
-    public static List<DiscreteCoordinates> getObstaclesCoords() { return obstaclesCoords; }
+    public void createObstacles(ICoopArea area){
+        for (DiscreteCoordinates rockCoord : rockCoords) {
+            area.addActor(new Rock(area, rockCoord));
+        }
+        for (DiscreteCoordinates obstacleCoord : obstaclesCoords) {
+            area.addActor(new Obstacle(area, obstacleCoord));
+
+        }
+    }
 
     public enum ICoopCellType {
 

@@ -14,11 +14,10 @@ import java.util.Collections;
 import java.util.List;
 
 
-public abstract class Projectile extends MovableAreaEntity implements Interactor, Unstoppable {
+public abstract class Projectile extends MoveableICoopEntity implements Unstoppable {
     private final int speed;
     private int distanceLeft;
     private final int MOVE_DURATION = 6;
-    private boolean hasLeftArea = false;
 
     public Projectile(Area area, Orientation orientation, DiscreteCoordinates coords, int speed, int Distance) {
         super(area, orientation, coords);
@@ -51,32 +50,7 @@ public abstract class Projectile extends MovableAreaEntity implements Interactor
     public boolean wantsViewInteraction() {return false;}
 
     @Override
-    public boolean wantsCellInteraction() {return true;}
-
-    @Override
     public boolean takeCellSpace() { return false;}
-
-    public List<DiscreteCoordinates> getCurrentCells() {
-        return Collections.singletonList(getCurrentMainCellCoordinates());
-    }
-
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-        resetMotion();
-    }
-
-    public void leaveArea() {
-        if (!hasLeftArea) {
-            if (getOwnerArea() != null) {
-                getOwnerArea().unregisterActor(this); // Unregister the actor
-                setOwnerArea(null); // Clear the reference to the owner area
-            }
-            hasLeftArea = true;
-        }
-    }
-
 
 
 }
