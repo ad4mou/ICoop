@@ -8,12 +8,25 @@ public class CenterOfMass implements Actor {
 
     private final Actor[] actors;
 
+    /**
+     * Constructs a new CenterOfMass object with the provided actors.
+     * The center of mass will be calculated based on the positions and velocities of the given actors.
+     *
+     * @param actor The first actor
+     * @param restOfActors Additional actors that contribute to the center of mass
+     */
     public CenterOfMass(Actor actor, Actor... restOfActors) {
         this.actors = new Actor[restOfActors.length + 1];
         actors[0] = actor;
         System.arraycopy(restOfActors, 0, this.actors, 1, restOfActors.length);
     }
 
+    /**
+     * Returns the average position of all the actors contributing to the center of mass.
+     * The position is the sum of all actors' positions divided by the number of actors.
+     *
+     * @return The calculated center of mass position
+     */
     @Override
     public Vector getPosition() {
         Vector position = Vector.ZERO;
@@ -23,11 +36,23 @@ public class CenterOfMass implements Actor {
         return position.mul(1f / actors.length);
     }
 
+    /**
+     * Returns a transformation that represents the center of mass,
+     * which is a translation based on the center of mass position.
+     *
+     * @return The transformation of the center of mass
+     */
     @Override
     public Transform getTransform() {
         return Transform.I.translated(getPosition());
     }
 
+    /**
+     * Returns the average velocity of all the actors contributing to the center of mass.
+     * The velocity is the sum of all actors' velocities divided by the number of actors.
+     *
+     * @return The calculated center of mass velocity
+     */
     @Override
     public Vector getVelocity() {
         Vector velocity = Vector.ZERO;

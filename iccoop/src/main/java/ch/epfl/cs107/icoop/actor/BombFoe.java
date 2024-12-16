@@ -43,8 +43,13 @@ public class BombFoe extends Foe{
         Idle, Protecting, Attacking;
     }
 
-
-
+    /**
+     * Creates a new BombFoe actor in the given area at the specified coordinates.
+     * Initializes the BombFoe's animation and sets its state to Idle.
+     *
+     * @param owner the area where the BombFoe will be placed
+     * @param coordinates the initial position of the BombFoe in the area
+     */
     public BombFoe (Area owner, DiscreteCoordinates coordinates){
         super(owner, DOWN, coordinates, 2, Damage.PHYSICAL, Damage.FIRE);
         state = State.Idle;
@@ -53,6 +58,12 @@ public class BombFoe extends Foe{
 
     }
 
+    /**
+     * Updates the BombFoe's state, including random movement, attacking, and protection.
+     * The BombFoe can also create bombs when in the attacking state.
+     *
+     * @param deltaTime the time elapsed since the last update
+     */
     public void update(float deltaTime){
         if (inactive) {
                 inactionTimer--;
@@ -107,6 +118,10 @@ public class BombFoe extends Foe{
         }
     }
 
+    /**
+     * Makes the BombFoe move randomly within the area.
+     * The BombFoe will change its orientation and move a short distance.
+     */
     private void randomMove(){
         double randDouble = RandomGenerator.getInstance().nextDouble() ;
         if (randDouble < 0.4){ //orientation change
@@ -131,6 +146,10 @@ public class BombFoe extends Foe{
         move(ANIMATION_DURATION/speedFactor);
     }
 
+    /**
+     * Makes the BombFoe move toward the player.
+     * The movement is determined by the relative position of the player.
+     */
     private void targetedMove(){
         DiscreteCoordinates player = target.getCurrentMainCellCoordinates();
         DiscreteCoordinates BombFoe = getCurrentMainCellCoordinates();
@@ -147,6 +166,10 @@ public class BombFoe extends Foe{
         move(ANIMATION_DURATION / speedFactor);
     }
 
+    /**
+     * Launches a bomb towards a target position based on the BombFoe's current orientation.
+     * The bomb is created and added to the area if it can be placed at the target position.
+     */
     private void lauchBomb(){
         Vector currentPosition = getPosition();
         int targetX = (int) currentPosition.x;
@@ -179,6 +202,11 @@ public class BombFoe extends Foe{
 
     }
 
+    /**
+     * Draws the BombFoe and its health on the canvas.
+     *
+     * @param canvas the canvas on which to draw
+     */
     @Override
     public void draw(Canvas canvas) {
         getHealth().draw(canvas);
@@ -186,6 +214,13 @@ public class BombFoe extends Foe{
 
     }
 
+
+    /**
+     * Returns the cells that the BombFoe can see depending on its current state.
+     * In the Attacking state, it sees the cell in front of it, otherwise, it sees the cells in its field of view.
+     *
+     * @return a list of cells that the BombFoe can see
+     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         if (state == State.Attacking){
@@ -222,14 +257,35 @@ public class BombFoe extends Foe{
 
     }
 
+    /**
+     * Returns the list of bombs created by the BombFoe.
+     *
+     * @return the list of created bombs
+     */
     public ArrayList<Bomb> getCreatedBombs() { return createdBombs;}
 
+    /**
+     * Handles interactions with other interactable entities.
+     *
+     * @param other the other interactable entity
+     * @param isCellInteraction indicates if it's a cell interaction
+     */
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction);
     }
 
 
     private class BombFoeInteractionHandler implements ICoopInteractionVisitor {
+
+        /**
+         * This method handles the interaction between the BombFoe and an ICoopPlayer.
+         * If the BombFoe is in the "Protecting" state, no action is taken.
+         * If the BombFoe is not in the "Protecting" state, it changes its state to "Attacking"
+         * and sets the ICoopPlayer as the target of the BombFoe.
+         *
+         * @param other The ICoopPlayer interacting with the BombFoe
+         * @param isCellInteraction A boolean indicating if the interaction is related to a cell (not used here)
+         */
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction) {
             if (state == State.Protecting);
@@ -248,12 +304,28 @@ public class BombFoe extends Foe{
 
 
 
+    /**
+     * Determines whether the BombFoe wants cell interaction.
+     *
+     * @return false, as the BombFoe does not want cell interaction
+     */
     @Override
     public boolean wantsCellInteraction(){ return false; }
 
+    /**
+     * Determines whether the BombFoe wants view interaction.
+     *
+     * @return true, as the BombFoe does want view interaction
+     */
     @Override
     public boolean wantsViewInteraction(){ return true ; }
 
+    /**
+     * Enters the specified area at the given position.
+     *
+     * @param area the area to enter
+     * @param position the position to enter the area at
+     */
     public void enterArea(Area area, DiscreteCoordinates position) {
         area.registerActor(this);
         setOwnerArea(area);

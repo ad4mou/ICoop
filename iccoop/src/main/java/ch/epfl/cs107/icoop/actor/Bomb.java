@@ -28,6 +28,12 @@ public class Bomb extends ICoopCollectable implements Interactor {
     private int immunityTimer = 8;
 
 
+    /**
+     * Constructs a new Bomb object.
+     *
+     * @param area  the area where the bomb is placed
+     * @param coords the initial coordinates of the bomb
+     */
     public Bomb(Area area, DiscreteCoordinates coords) {
         super(area, Orientation.DOWN, coords);
         timer = 50;
@@ -35,10 +41,20 @@ public class Bomb extends ICoopCollectable implements Interactor {
                 ANIMATION_DURATION/2, true);
     }
 
+    /**
+     * Gets the immunity status of the bomb.
+     *
+     * @return true if the bomb is immune, false otherwise
+     */
     public boolean immunity() { return immunity; }
 
 
 
+    /**
+     * Updates the bomb's state, including the timer, animation, and explosion logic.
+     *
+     * @param deltaTime the time in seconds since the last update
+     */
     @Override
     public void update(float deltaTime) {
         if (immunity){
@@ -67,9 +83,15 @@ public class Bomb extends ICoopCollectable implements Interactor {
     }
 
 
+    /**
+     * Activates the bomb, starting the countdown for the explosion.
+     */
     public void activate() {isActivated = true;}
 
 
+    /**
+     * Triggers the explosion state for the bomb and changes its animation.
+     */
     public void explode() {
         isActivated = true;
         isExploding = true;
@@ -78,9 +100,20 @@ public class Bomb extends ICoopCollectable implements Interactor {
     }
 
 
+    /**
+     * Draws the bomb's current animation on the given canvas.
+     *
+     * @param canvas the canvas on which to draw the bomb's animation
+     */
     public void draw(Canvas canvas) {animation.draw(canvas);}
 
 
+    /**
+     * Gets the cells that represent the bomb's field of view.
+     * The bomb considers the 4 neighboring cells and its own position.
+     *
+     * @return a list of discrete coordinates representing the bomb's field of view
+     */
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
         List<DiscreteCoordinates> fieldOfView = new ArrayList<>();
@@ -95,8 +128,18 @@ public class Bomb extends ICoopCollectable implements Interactor {
         return fieldOfView;
     }
 
+    /**
+     * Defines the behavior for interactions when the bomb collides with various objects.
+     */
     private class BombInteractionHandler implements ICoopInteractionVisitor {
 
+        /**
+         * Handles interaction with a Rock object.
+         * Destroys the rock if it's within the bomb's field of view.
+         *
+         * @param other             the rock object being interacted with
+         * @param isCellInteraction true if the interaction is cell-based, false if not
+         */
         @Override
         public void interactWith(Rock other, boolean isCellInteraction){
             DiscreteCoordinates rock = other.getCurrentMainCellCoordinates();
@@ -106,6 +149,14 @@ public class Bomb extends ICoopCollectable implements Interactor {
                 }
             }
         }
+
+        /**
+         * Handles interaction with an ICoopPlayer object.
+         * Deals damage to the player if they're within the bomb's field of view and the bomb is not a cell interaction.
+         *
+         * @param other             the player object being interacted with
+         * @param isCellInteraction true if the interaction is cell-based, false if not
+         */
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction){
             DiscreteCoordinates player = other.getCurrentMainCellCoordinates();
@@ -117,6 +168,14 @@ public class Bomb extends ICoopCollectable implements Interactor {
                 }
             }
         }
+
+        /**
+         * Handles interaction with another Bomb object.
+         * Activates the other bomb if it is within the current bomb's field of view.
+         *
+         * @param other             the other bomb object being interacted with
+         * @param isCellInteraction true if the interaction is cell-based, false if not
+         */
         @Override
         public void interactWith(Bomb other, boolean isCellInteraction) {
             DiscreteCoordinates bomb = other.getCurrentMainCellCoordinates();
@@ -126,6 +185,14 @@ public class Bomb extends ICoopCollectable implements Interactor {
                 }
             }
         }
+
+        /**
+         * Handles interaction with an ElementalWall object.
+         * Destroys the wall if it's within the bomb's field of view.
+         *
+         * @param other             the wall object being interacted with
+         * @param isCellInteraction true if the interaction is cell-based, false if not
+         */
         @Override
         public void interactWith(ElementalWall other, boolean isCellInteraction ) {
             DiscreteCoordinates wall = other.getCurrentMainCellCoordinates();
@@ -138,33 +205,70 @@ public class Bomb extends ICoopCollectable implements Interactor {
 
     }
 
+    /**
+     * Returns whether the bomb wants cell interaction.
+     *
+     * @return true if the bomb is exploding, false otherwise
+     */
     @Override
     public boolean wantsCellInteraction() {
         return isExploding;
     }
 
+    /**
+     * Returns whether the bomb wants view interaction.
+     *
+     * @return true if the bomb is exploding, false otherwise
+     */
     @Override
     public boolean wantsViewInteraction() {return isExploding;}
 
+    /**
+     * Handles interactions with other interactable objects.
+     *
+     * @param other               the object to interact with
+     * @param isCellInteraction   true if the interaction is cell-based, false if not
+     */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction) {
         other.acceptInteraction(handler, isCellInteraction);
     }
 
+    /**
+     * Indicates whether the bomb occupies a cell space.
+     *
+     * @return true if the bomb is activated and occupies the cell space, false otherwise
+     */
     @Override
     public boolean takeCellSpace() {return isActivated;}
 
+    /**
+     * Indicates whether the bomb is interactable within a cell.
+     *
+     * @return true if the bomb can be interacted with in a cell, false otherwise
+     */
     @Override
     public boolean isCellInteractable() {
         return timer!=0 && !isActivated;
     }
 
+    /**
+     * Indicates whether the bomb is interactable in view.
+     *
+     * @return true if the bomb can be interacted with in view, false otherwise
+     */
     @Override
     public boolean isViewInteractable() {
         return timer!=0;
     }
 
     //Still not sure how this method should be. To Confirm.
+    /**
+     * Accepts interactions from visitors.
+     *
+     * @param v                     the visitor
+     * @param isCellInteraction     true if the interaction is cell-based, false if not
+     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         if (v==null);

@@ -31,7 +31,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
+public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder, Unstoppable {
     private final static int MOVE_DURATION = 5; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
@@ -108,6 +108,10 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
     }
 
+    /**
+     * Gets the coordinates of the cell in front of the player.
+     * @return (DiscreteCoordinates): coordinates of the cell in front.
+     */
     public DiscreteCoordinates getCellInFront(){
         Vector target = getPosition();
         int targetX = (int) target.getX();
@@ -131,10 +135,18 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         return new DiscreteCoordinates(targetX,targetY);
     }
 
+    /**
+     * Checks if the player possesses a specific item.
+     * @param item (InventoryItem): the item to check.
+     * @return (DiscreteCoordinates): coordinates of the cell in front.
+     */
     public boolean possess(InventoryItem item) {
         return inventory.contains(item);
     }
 
+    /**
+     * Switches to the next available item in the inventory.
+     */
     public void switchItem() {
         int temp = currentItemIndex;
         for (int i = 1; i <= itemOrder.length; i++) {
@@ -146,7 +158,9 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         }
     }
 
-
+    /**
+     * Uses the currently selected item.
+     */
     public void useItem() {
         switch (currentItem.getName()) {
             case "Sword":
@@ -186,6 +200,10 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
     }
 
+    /**
+     * Gets the currently selected item.
+     * @return (ICoopItem): the current item.
+     */
     public ICoopItem getCurrentItem() {
         return currentItem;
     }
@@ -288,7 +306,11 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         }
     }
 
-
+    /**
+     * Handles taking damage by the player.
+     * @param type (Damage): the type of damage.
+     * @param damage (int): the amount of damage.
+     */
     public void takeAHit(Damage type, int damage){
         if ((!isVulnerable)&&((this.damageType== type) || this.damageType == ALL));
         else{
@@ -298,17 +320,32 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     }
 
 
+    /**
+     * Sets the player to be invulnerable for a given duration.
+     * @param damageType (Damage): the type of damage the player is invulnerable to.
+     * @param duration (int): duration of invulnerability.
+     */
     public void setInvulnerable(Damage damageType, int duration) {
         isVulnerable = false;
         this.damageType = damageType;
         invulnerabilityDuration = duration;
     }
 
+    /**
+     * Checks if the player is dead.
+     * @return (boolean): True if the player is dead, False otherwise.
+     */
     public boolean isDead() {return health.isOff();}
 
+    /**
+     * Resets the player's health to maximum.
+     */
     public void resetHealth(){ health.resetHealth();}
 
 
+    /**
+     * Creates animations for the player.
+     */
     private void createAnimations() {
 
         final Orientation[] orders = {DOWN, RIGHT, UP, LEFT};
@@ -342,15 +379,31 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
     }
 
+    /**
+     * Resets the player's orientation to DOWN.
+     */
     public void resetOrientation(){
         this.orientate(Orientation.DOWN);
     }
 
+
+    /**
+     * Handles interactions with other objects.
+     * @param other (Interactable): the object to interact with.
+     * @param isCellInteraction (boolean): indicates if it's a cell interaction.
+     */
     @Override
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction );
     }
 
+    /**
+     * Handles interactions with other entities in the game area.
+     * Delegates the interaction logic to a visitor object implementing {@code ICoopInteractionVisitor}.
+     *
+     * @param v                 the visitor object handling the interaction
+     * @param isCellInteraction whether the interaction occurs at the cell level
+     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
@@ -435,9 +488,19 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
     }
 
+    /**
+     * Returns the elemental affinity of the player.
+     *
+     * @return {true} if the player's element is water, {false} if fire
+     */
     public boolean element(){ return element;}
 
 
+    /**
+     * Determines if the player has triggered a transition to a different area.
+     * When called, this method resets the change area flag.
+     * @return {true} if an area change was triggered, {false} otherwise
+     */
     public boolean changeArea() {
         if (changeArea){
             changeArea = false;
@@ -449,9 +512,22 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
 
 
+    /**
+     * Retrieves the door through which the player is transitioning to another area.
+     * @return the {Door} object representing the door being passed
+     */
     public Door getPassingDoor() { return passingDoor; }
 
 
+
+
+    /**
+     * Determines whether the player wishes to interact with the environment
+     * or trigger an action (e.g., using an item or attacking).
+     * This method checks the player's state and keyboard inputs.
+     *
+     * @return {true} if the player wants to interact, {false} otherwise
+     */
     @Override
     public boolean wantsViewInteraction() {
         if (state==State.SwordAttacking) return true;

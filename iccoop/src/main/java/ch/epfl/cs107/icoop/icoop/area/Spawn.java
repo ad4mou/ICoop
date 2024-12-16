@@ -18,6 +18,7 @@ public class Spawn extends ICoopArea {
     public static boolean welcome = false;
     private MainDoor mainDoor;
     private Logic challenge;
+    public static boolean won = false;
 
 
     public Spawn(DialogHandler ICoop, Logic ... challenge) {
@@ -54,6 +55,7 @@ public class Spawn extends ICoopArea {
         if (mainDoor.isLaunchDialog()){
             if (mainDoor.isOn()){
                 ICoop.publish("victory");
+                won = true;
             }
             else {
                 ICoop.publish("key_required");

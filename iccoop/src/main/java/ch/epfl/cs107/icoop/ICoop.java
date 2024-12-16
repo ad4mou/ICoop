@@ -16,6 +16,8 @@ import ch.epfl.cs107.play.window.Window;
 import java.util.ArrayList;
 import java.util.List;
 
+import static ch.epfl.cs107.icoop.icoop.area.Spawn.won;
+
 
 public final class ICoop extends AreaGame implements DialogHandler{
 
@@ -24,6 +26,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
     private ICoopPlayer player2;
     private Actor cOM;
     private Dialog dialog = null;
+    private boolean isPaused = false;
 
 
 
@@ -66,18 +69,23 @@ public final class ICoop extends AreaGame implements DialogHandler{
      @Override
      public void update(float deltaTime) {
          Keyboard keyboard = getCurrentArea().getKeyboard();
+         if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
          if (dialog != null) {
              getCurrentArea().draw(getWindow());
              dialog.draw(getWindow());
              if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
-             if (dialog.isCompleted()) dialog= null;
-         }else {
+             if (won && dialog != null && dialog.isCompleted()) {
+                 gameEnd();
+                 return;
+             }
+             if (dialog.isCompleted()) {
+                 dialog = null;
+             }
+         } else {
              //Spawn.beginningDialog();
-
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) resetGame();
              if (keyboard.get(KeyBindings.RESET_AREA).isDown()) resetArea();
-
-             if (player.isDead())  resetArea();
+             if (player.isDead()) resetArea();
              if (player2.isDead()) resetArea();
 
              Door passingDoor;
@@ -88,16 +96,25 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  passingDoor = player2.getPassingDoor();
                  changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
              }
-
              centerCamera(cOM);
-             ((ICoopArea)getCurrentArea()).setCameraScaleFactor(player, player2);
+             ((ICoopArea) getCurrentArea()).setCameraScaleFactor(player, player2);
              super.update(deltaTime);
+             end();
          }
-
+    }
+    /**
+     * Ends the game.
+     */
+    @Override
+    public void end() {
     }
 
-    @Override
-    public void end() {}
+    /**
+     * Terminates the game and exits the application.
+     */
+    public void gameEnd(){
+        System.exit(0);
+    }
 
 
     /**
@@ -182,10 +199,21 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
     }
 
+    /**
+     * Sets the current dialog to be displayed.
+     *
+     * @param dialog (Dialog): the dialog to be displayed.
+     */
     public void setDialog(Dialog dialog) {
         this.dialog = dialog;
     }
 
+
+    /**
+     * Publishes a dialog to the dialog handler.
+     *
+     * @param dialog (String): the dialog text to be displayed.
+     */
     @Override
     public void publish(String dialog) {
         this.dialog = new Dialog(dialog);
