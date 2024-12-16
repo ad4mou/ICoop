@@ -34,12 +34,16 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Add all the ICoop areas
      */
     private void createAreas() {
+        OrbWay orbway = new OrbWay((DialogHandler)this);
         Maze maze = new Maze((DialogHandler)this);
         Arena arena = new Arena();
-        addArea(new OrbWay((DialogHandler)this));
-        addArea(new Spawn((DialogHandler)this, (Logic) maze, (Logic) arena));
+
+        addArea(new Spawn(this, maze,  arena, orbway));
+        addArea(orbway);
         addArea(maze);
         addArea(arena );
+        addArea(new SanctumEntrance());
+        addArea(new Sanctum());
     }
 
 
@@ -74,10 +78,9 @@ public final class ICoop extends AreaGame implements DialogHandler{
              getCurrentArea().draw(getWindow());
              dialog.draw(getWindow());
              if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
-             if (won && dialog != null && dialog.isCompleted()) {
+             /*if (won && dialog != null && dialog.isCompleted()) {
                  gameEnd();
-                 return;
-             }
+             }*/
              if (dialog.isCompleted()) {
                  dialog = null;
              }
@@ -123,8 +126,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
     public String getTitle() {
         return "ICoop";
     }
-
-    public DialogHandler getDialogHandler() {return (DialogHandler) this;}
 
     /**
      * Starts the area, creates the players.

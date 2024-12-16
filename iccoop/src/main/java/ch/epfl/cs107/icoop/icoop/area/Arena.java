@@ -16,13 +16,11 @@ import java.util.List;
  */
 public class Arena extends ICoopArea implements Logic {
     private Key[] keys= new Key[2];
-    private boolean isCreated = false;
 
 
     @Override
     protected void createArea() {
         createObjects();
-        isCreated = true;
         super.createArea();
 
     }
@@ -39,13 +37,13 @@ public class Arena extends ICoopArea implements Logic {
     }
     @Override
     public boolean isOn(){
-        if (!isCreated) return false;
+        if (!isCreated()) return false;
         return new And(keys[0], keys[1]).isOn();
     }
 
     @Override
     public boolean isOff(){
-        if (!isCreated) return true;
+        if (!isCreated()) return true;
         return new And(keys[0], keys[1]).isOff();
     }
 

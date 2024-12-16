@@ -33,7 +33,7 @@ public final class KeyBindings {
     /**
      * Key to reset the area
      */
-    public static final int PAUSE_GAME = G;
+    public static final int PAUSE_GAME = ESCAPE;
 
 
     private KeyBindings() {

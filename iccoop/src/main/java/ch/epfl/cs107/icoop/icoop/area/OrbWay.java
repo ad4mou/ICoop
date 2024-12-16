@@ -9,6 +9,7 @@ import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
+import ch.epfl.cs107.play.signal.logic.And;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.signal.logic.Not;
 import ch.epfl.cs107.play.window.Window;
@@ -18,8 +19,9 @@ import java.util.ArrayList;
 /*
  *	Author:      Adam
  */
-public class OrbWay extends ICoopArea {
+public class OrbWay extends ICoopArea implements Logic {
     private DialogHandler ICoop;
+    private Orb[] orbs = new Orb[2];
 
     public OrbWay(DialogHandler ICoop) {
         super();
@@ -39,6 +41,16 @@ public class OrbWay extends ICoopArea {
         return "OrbWay";
     }
 
+    @Override
+    public boolean isOn(){
+        if (!isCreated()) return false;
+        return new And(orbs[0], orbs[1]).isOn();
+    }
+    @Override
+    public boolean isOff(){
+        if (!isCreated()) return true;
+        return new And(orbs[0], orbs[1]).isOff();
+    }
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
@@ -62,8 +74,10 @@ public class OrbWay extends ICoopArea {
                 new DiscreteCoordinates(0, 8), new DiscreteCoordinates(0, 7), new DiscreteCoordinates(0, 6),
                 new DiscreteCoordinates(0, 5), new DiscreteCoordinates(0, 4)));
 
-        addActor(new Orb(this, new DiscreteCoordinates(17, 12), Orb.OrbType.FIRE, ICoop));
-        addActor( new Orb(this, new DiscreteCoordinates(17, 6), Orb.OrbType.WATER, ICoop));
+        orbs[0] =new Orb(this, new DiscreteCoordinates(17, 12), Orb.OrbType.FIRE, ICoop);
+        orbs[1] = new Orb(this, new DiscreteCoordinates(17, 6), Orb.OrbType.WATER, ICoop);
+        addActor(orbs[0]);
+        addActor( orbs[1]);
 
         addActor(new Heart(this, new DiscreteCoordinates(8, 4)));
         addActor(new Heart(this, new DiscreteCoordinates(10, 6)));

@@ -13,22 +13,29 @@ public class MainDoor extends Door{
     private boolean launchDialog = false;
     private int cooldown;
     private boolean isActive;
+    private boolean dialogFinished;
     public MainDoor(Logic key, Area belongingArea, DiscreteCoordinates mainCell){
         super(null, key, null, belongingArea, mainCell );
         isActive = true;
+        dialogFinished = false;
     }
 
     public void launchDialog(){
         if (isActive) {
             launchDialog = true;
             isActive = false;
+            dialogFinished = false;
         }
     }
 
-    public void dialogDone(){ launchDialog = false;}
+    public void dialogDone(){
+        launchDialog = false;
+        dialogFinished = true;
+    }
 
     public boolean isLaunchDialog(){ return launchDialog; }
 
+    public boolean isDialogFinished(){ return dialogFinished; }
 
     public void update(float deltaTime){
         if (!isActive) {

@@ -71,9 +71,12 @@ public class Door extends ICoopEntity {
     /**
      * @return True if the Door is Open and False if it is Closed.
      */
+
     public boolean isOn() {
         return key.isOn();
     }
+
+    public boolean isOff(){ return key.isOff();}
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){

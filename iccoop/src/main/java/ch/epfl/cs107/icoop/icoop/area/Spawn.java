@@ -7,18 +7,20 @@ import ch.epfl.cs107.play.engine.actor.Foreground;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.signal.logic.MultipleAnd;
+import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 
 /*
  *	Author:      Adam
  */
-public class Spawn extends ICoopArea {
+public class Spawn extends ICoopArea implements Logic {
     private static DialogHandler ICoop;
     public static boolean welcome = false;
     private MainDoor mainDoor;
     private Logic challenge;
     public static boolean won = false;
+    private Door secretDoor;
 
 
     public Spawn(DialogHandler ICoop, Logic ... challenge) {
@@ -44,6 +46,15 @@ public class Spawn extends ICoopArea {
         return "Spawn";
     }
 
+    @Override
+    public boolean isOn(){
+        if (mainDoor.isOn()) return !mainDoor.isLaunchDialog();
+        else return false;
+    }
+    @Override
+    public boolean isOff(){
+        return mainDoor.isOff();
+    }
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
@@ -86,6 +97,10 @@ public class Spawn extends ICoopArea {
 
         mainDoor = new MainDoor(challenge,this, new DiscreteCoordinates(6,11) );
         addActor(mainDoor);
+
+        DiscreteCoordinates[] arrivalCoordinates3 = {new DiscreteCoordinates(9,12),new DiscreteCoordinates(10,12)};
+        addActor(new Door("SanctumEntrance",this, arrivalCoordinates3,this, new DiscreteCoordinates(6,11) ));
+
 
         addActor(new Bomb(this, new DiscreteCoordinates(11,10)));
         addActor(new Rock(this, new DiscreteCoordinates(10,10)));

@@ -19,7 +19,6 @@ import java.util.List;
 public class Maze extends ICoopArea implements Logic{
     private DialogHandler ICoop;
     private final Staff[] staffs = new Staff[2];
-    private boolean isCreated = false;
 
     public Maze(DialogHandler ICoop) {
         super();
@@ -27,19 +26,18 @@ public class Maze extends ICoopArea implements Logic{
     }
 
     public boolean isOn(){
-        if (!isCreated) return false;
+        if (!isCreated()) return false;
         return new And(staffs[0], staffs[1]).isOn();
     }
 
     public boolean isOff(){
-        if (!isCreated) return true;
+        if (!isCreated()) return true;
         return new And(staffs[0], staffs[1]).isOff();
     }
 
     @Override
     protected void createArea() {
         createObjects();
-        isCreated = true;
         super.createArea();
     }
 
