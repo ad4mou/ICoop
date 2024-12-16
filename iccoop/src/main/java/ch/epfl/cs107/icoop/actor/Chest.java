@@ -5,31 +5,37 @@ import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
+import ch.epfl.cs107.play.engine.actor.RPGSprite;
+import ch.epfl.cs107.play.engine.actor.Sprite;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.RegionOfInterest;
+import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Chest extends ICoopCollectable implements Interactable {
+public class Chest extends ICoopEntity implements Interactable {
 
     private boolean isOpen = false;
-    private Animation closedAnimation;
-    private Animation openAnimation;
+    private Animation animation;
+    private Animation vanishing;
     private final int ANIMATION_DURATION = 24;
-    private ArrayList<ICoopCollectable> items = new ArrayList<>();
+    private List<ICoopCollectable> items = new ArrayList<>();
     /**
      * Constructs a new Chest object.
      *
      * @param area  the area where the chest is placed
      * @param coords the initial coordinates of the chest
      */
-    public Chest(Area area, DiscreteCoordinates coords,List<ICoopCollectable> items) {
+    public Chest(Area area, DiscreteCoordinates coords,ICoopCollectable ... items) {
         super(area, Orientation.DOWN, coords);
-        this.items = new ArrayList<>(items);
-        closedAnimation = new Animation("icoop/Chest1", 2, 1, 1, this, 16, 16, ANIMATION_DURATION / 2, true);
-        openAnimation = new Animation("icoop/Chest2", 2, 1, 1, this, 16, 16, ANIMATION_DURATION / 2, true);
+        this.items.addAll(List.of(items));
+        vanishing = new Animation("icoop/vanish", 7, 1, 1, this , 32, 32,
+                ANIMATION_DURATION/7, false);
+        Sprite[] sprites = {new Sprite("icoop/Chest1",1,1,this),new Sprite("icoop/Chest2",1,1,this)};
+        animation = new Animation (ANIMATION_DURATION/2 , sprites, false);
     }
 
     /**
@@ -39,22 +45,26 @@ public class Chest extends ICoopCollectable implements Interactable {
      */
     @Override
     public void update(float deltaTime) {
-        super.update(deltaTime);
+        if (isOpen){
+            animation.update(deltaTime);
+            if (animation.isCompleted()) {
+                animation = vanishing;
+                if (animation.isCompleted())
+                    leaveArea();
+            }
+        }
+
     }
 
     /**
      * Opens the chest, changing its animation to the open state.
      */
-    public void open() {
-        isOpen = true;
-    }
+    public void open() {isOpen = true;}
 
     /**
      * Closes the chest, changing its animation back to the closed state.
      */
-    public void close() {
-        isOpen = false;
-    }
+    public void close() {isOpen = false;}
 
     /**
      * Draws the chest's current animation on the given canvas.
@@ -62,11 +72,7 @@ public class Chest extends ICoopCollectable implements Interactable {
      * @param canvas the canvas on which to draw the chest's animation
      */
     public void draw(Canvas canvas) {
-        if (!isOpen) {
-            closedAnimation.draw(canvas);
-        } else {
-            openAnimation.draw(canvas);
-        }
+        animation.draw(canvas);
     }
 
     /**

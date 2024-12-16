@@ -1,6 +1,7 @@
 package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.play.areagame.actor.CollectableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
@@ -32,12 +33,19 @@ public abstract class ICoopCollectable extends CollectableAreaEntity implements 
     }
 
     public boolean isCellInteractable() {
-        return true;
+        return !isCollected();
     }
 
     public boolean isViewInteractable() {
         return false;
     }
+
+    /**
+     * to collect elements from a Chest
+     * @param inventory: the inventory into which the item should be added
+     * @param element: for the Elemental entities, to check if elements are compatible
+     */
+    public void collect(ICoopInventory inventory, boolean element){}
 
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         if (v == null) ;

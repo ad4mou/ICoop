@@ -1,6 +1,8 @@
 package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.handler.ICoopInventory;
+import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.area.Area;
@@ -8,6 +10,7 @@ import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
+import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
@@ -82,6 +85,11 @@ public class Bomb extends ICoopCollectable implements Interactor {
         super.update(deltaTime);
     }
 
+    @Override
+    public void collect(ICoopInventory inventory, boolean element) {
+        if (inventory.addPocketItem(ICoopItem.EXPLOSIVE,1)) super.collect();
+    }
+
 
     /**
      * Activates the bomb, starting the countdown for the explosion.
@@ -95,8 +103,8 @@ public class Bomb extends ICoopCollectable implements Interactor {
     public void explode() {
         isActivated = true;
         isExploding = true;
-        animation = new Animation("icoop/explosion", 7, 1, 1, this, 32,
-                32, ANIMATION_DURATION/7, false);
+        animation = new Animation("icoop/explosion", 7, 2, 2, this, 32,
+                32, new Vector(-0.5f, -0.5f), ANIMATION_DURATION/7, false);
     }
 
 

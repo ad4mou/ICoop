@@ -173,9 +173,9 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 if (inventory.removePocketItem(ICoopItem.EXPLOSIVE, 1)) {
                     Bomb explosive = new Bomb(getOwnerArea(), getCellInFront());
                     if (getOwnerArea().canEnterAreaCells(explosive, List.of(getCellInFront()))) {
-                        createdBombs.add(explosive);
                         explosive.enterArea(getOwnerArea(), getCellInFront());
-                    } else {
+                    }
+                    else {
                         System.out.println("Impossible de placer un explosif ici !");
                         inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
                     }
@@ -487,19 +487,14 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
         @Override
         public void interactWith(Chest other, boolean isCellInteraction) {
-            if ((!isCellInteraction)) {
-                other.open();
-            }
-            if (isCellInteraction) {
-                List<ICoopCollectable> itemsInChest = other.getItems();
-                for (int j =0; j < itemsInChest.size(); j++) {
-                    inventory.addPocketItem((InventoryItem) itemsInChest.get(j), 1);
-                    other.removeItem(itemsInChest.get(j));
-                }
+            other.open();
+            List<ICoopCollectable> itemsInChest = other.getItems();
+            for (ICoopCollectable item : itemsInChest) {
+                item.collect(inventory, element);
 
-                other.collect();
-                other.close();
             }
+
+
         }
     }
 

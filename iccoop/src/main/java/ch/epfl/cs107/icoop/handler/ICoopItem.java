@@ -35,6 +35,4 @@ public enum ICoopItem implements InventoryItem {
 
 
 
-
-
 }

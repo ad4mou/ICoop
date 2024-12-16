@@ -14,12 +14,13 @@ import ch.epfl.cs107.play.window.Canvas;
 public class Heart extends ICoopCollectable{
     private Animation animation;
     private final int ANIMATION_DURATION = 24;
-    private boolean hasLeftArea = false;
+    private int cooldown;
 
     public Heart(Area area, DiscreteCoordinates position){
         super(area, Orientation.DOWN, position);
         animation = new Animation ("icoop/heart", 4, 1, 1, this , 16 , 16 ,
                 ANIMATION_DURATION /4 , true );
+        cooldown = 2;
     }
 
     public void update(float deltaTime){
@@ -29,22 +30,6 @@ public class Heart extends ICoopCollectable{
 
     public void draw(Canvas canvas){
         animation.draw(canvas);
-    }
-
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-    }
-
-    public void leaveArea() {
-        if (!hasLeftArea) {
-            if (getOwnerArea() != null) {
-                getOwnerArea().unregisterActor(this); // Unregister the actor
-                setOwnerArea(null); // Clear the reference to the owner area
-            }
-            hasLeftArea = true;
-        }
     }
 
     @Override

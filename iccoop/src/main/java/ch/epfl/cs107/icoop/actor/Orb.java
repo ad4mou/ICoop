@@ -26,8 +26,6 @@ public class Orb extends ElementalItem{
     private final int ANIMATION_FRAMES = 6;
     private OrbType type;
     private DialogHandler ICoop;
-    private boolean dialogPublished = false;
-    private int cooldown;
 
     public enum OrbType{
         WATER (true , "orb_water_msg" , 0 ),
@@ -46,6 +44,8 @@ public class Orb extends ElementalItem{
     }
 
 
+
+
     public Orb(Area area, DiscreteCoordinates position, OrbType type, DialogHandler ICoop) {
         super(area, Orientation.UP, position, type.element);
         final Sprite[] sprites = new Sprite [ ANIMATION_FRAMES ];
@@ -58,21 +58,12 @@ public class Orb extends ElementalItem{
         this.ICoop = ICoop;
     }
 
-    public void setDialog() {
-        if (!dialogPublished) {
-            ICoop.publish(type.dialog);
-            dialogPublished = true;
-            cooldown = 2;
-        }
+    public void setDialog() {ICoop.publish(type.dialog);
     }
 
 
 
     public void update(float deltaTime){
-        if (dialogPublished){
-            cooldown--;
-            if (cooldown<=0) dialogPublished = false;
-        }
         animation.update(deltaTime);
         super.update(deltaTime);
     }

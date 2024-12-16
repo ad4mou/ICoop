@@ -49,4 +49,6 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
 
     default void interactWith( MainDoor other, boolean isCellInteraction){}
     default void interactWith( Chest other, boolean isCellInteraction){}
+
+    default void interactWith( ICoopCollectable other, boolean isCellInteraction) {}
 }
