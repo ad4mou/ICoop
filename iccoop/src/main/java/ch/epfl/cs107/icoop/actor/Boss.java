@@ -35,6 +35,7 @@ public class Boss extends Foe{
     private int fireCooldown;
     private boolean canLaunch;
     private boolean canFire;
+    private int cooldown;
     private State state;
 
     private enum State{ Idle, Attacking, Inactive;}
@@ -58,17 +59,16 @@ public class Boss extends Foe{
     }
 
     public void update(float deltaTime){
-        if (!canFire){
+        if (!canFire){}
 
-        }
-        switch (state){
+        /*switch (state){
             case Inactive :
                 break;
                 case Idle:
                     break;
                     case Attacking:
                         break;
-        }
+        }*/
 
         setAnimation(currentAnimation);
         if (inactive) {
