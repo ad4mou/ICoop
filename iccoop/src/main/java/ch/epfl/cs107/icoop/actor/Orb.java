@@ -2,6 +2,8 @@ package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
+import ch.epfl.cs107.icoop.handler.ICoopInventory;
+import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
@@ -78,6 +80,15 @@ public class Orb extends ElementalItem{
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+    }
+
+    @Override
+    public void collect(ICoopInventory inventory, boolean element) {
+        if (element() == element) {
+            if (element()) inventory.addPocketItem(ICoopItem.WATER_STAFF, 1);
+            else inventory.addPocketItem(ICoopItem.FIRE_STAFF, 1);
+            super.collect();
+        }
     }
 
 

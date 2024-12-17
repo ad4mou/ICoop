@@ -135,7 +135,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Sanctum", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);

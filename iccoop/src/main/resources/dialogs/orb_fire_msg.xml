@@ -1,3 +1,4 @@
 <strings id="welcome">
     <string name="game_name">Par la force de l'orbe rouge, le joueur a gagné la capacité de résister au feu !</string>
+    <string name="game_name">Tu peux maintenant l'utiliser dans ton inventaire pour 10 secondes de protection !</string>
 </strings>

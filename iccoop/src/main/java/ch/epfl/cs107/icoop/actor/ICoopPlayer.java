@@ -195,6 +195,16 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                     state = State.StaffAttacking;
                 }
                 break;
+            case "Fire Orb":
+                if (inventory.removePocketItem(ICoopItem.FIRE_ORB, 1)){
+                    setInvulnerable(FIRE, 240); // 24 frames donc environ 10 secondes d'invicibilite
+                }
+                break;
+            case "Water Orb":
+                if (inventory.removePocketItem(ICoopItem.WATER_ORB, 1)){
+                    setInvulnerable(WATER, 240);
+                }
+                break;
 
         }
 
@@ -444,17 +454,12 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
         @Override
         public void interactWith( Orb other, boolean isCellInteraction){
-            if (other.element()==element()){
+            if (other.element() == element()) {
+                if (element()) {inventory.addPocketItem(ICoopItem.WATER_ORB, 1);
+                    other.setDialog();}
+                else {inventory.addPocketItem(ICoopItem.FIRE_ORB, 1);
+                    other.setDialog();}
                 other.collect();
-                if (element()) {
-                    setInvulnerable(WATER, 1000000000);
-                    other.setDialog();
-                }
-                else{
-                    setInvulnerable(FIRE, 1000000000);
-                    other.setDialog();
-                }
-
             }
         }
 
