@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+
+//import static ch.epfl.cs107.icoop.actor.Boss.State.Idle;
 import static ch.epfl.cs107.play.math.Orientation.*;
 import static ch.epfl.cs107.play.math.Orientation.LEFT;
 import static java.lang.Math.abs;
@@ -25,30 +27,30 @@ public class Boss extends Foe{
     private OrientedAnimation currentAnimation;
     private OrientedAnimation[] animations = new OrientedAnimation[2];
     private static final int MAX_INACTION = 24;
-    private boolean inactive= false;
     private int inactionTimer;
-    private boolean isAttacking;
     private BossInteractionHandler handler = new BossInteractionHandler();
-    //private ICoopPlayer target;
-    public static final int ANIMATION_DURATION = 24;
+    public static final int ANIMATION_DURATION = 8;
+    private static final int SPELL_ANIMATION_DURATION = 2;
     private int bombFoeCooldown;
     private int fireCooldown;
+    private int inactionCooldown;
     private boolean canLaunch;
     private boolean canFire;
-    private int cooldown;
     private State state;
 
-    private enum State{ Idle, Attacking, Inactive;}
+    private enum State{
+        Idle, Attacking, Inactive, Firing;
+    }
 
 
     public Boss (Area owner, DiscreteCoordinates coordinates){
         super(owner, DOWN, coordinates, 15, Damage.PHYSICAL, Damage.WATER);
         final Orientation[] orders = {UP , LEFT , DOWN, RIGHT};
         final Vector anchor = new Vector(-0.5f, 0);
-        animations[0] = new OrientedAnimation("icoop/darkLord", ANIMATION_DURATION / 3, this, anchor,
+        animations[0] = new OrientedAnimation("icoop/darkLord", ANIMATION_DURATION, this, anchor,
                 orders, 3, 2, 2, 32, 32, true);
-        animations[1] = new OrientedAnimation("icoop/darkLord.spell", ANIMATION_DURATION / 3, this, anchor,
-                orders, 3, 2, 2, 32, 32, true);
+        animations[1] = new OrientedAnimation("icoop/darkLord.spell", SPELL_ANIMATION_DURATION, this, anchor,
+                orders, 3, 2, 2, 32, 32, false);
         currentAnimation = animations[0];
         setAnimation(currentAnimation);
 
@@ -58,50 +60,65 @@ public class Boss extends Foe{
         canFire = true;
     }
 
+
     public void update(float deltaTime){
-        if (!canFire){}
-
-        /*switch (state){
-            case Inactive :
-                break;
-                case Idle:
-                    break;
-                    case Attacking:
-                        break;
-        }*/
-
-        setAnimation(currentAnimation);
-        if (inactive) {
-            inactionTimer--;
-            if (inactionTimer <= 0) {
-                inactive = false;
-            }
+        if (!canFire) {
+            fireCooldown--;
+            if (fireCooldown<=0) canFire = true;
         }
-        else {
-            if (!isAttacking){
+
+        switch (state) {
+            case Inactive:
+                currentAnimation.reset();
+                inactionCooldown--;
+                if (inactionCooldown <= 0) {
+                    state = State.Idle;
+                }
+                break;
+
+
+            case Idle:
                 if (!isDisplacementOccurs()) {
                     randomMove();
-                    inactive = true;
-                    inactionTimer = RandomGenerator.getInstance().nextInt(MAX_INACTION);
+                    inactionCooldown = RandomGenerator.getInstance().nextInt(MAX_INACTION);
+                    state = State.Inactive;
                 }
-            }
-
-            else {
+                break;
+            case Attacking:
                 if (canLaunch){
-                    launchBombFoe();
-                    cooldown = 200;
-                    canLaunch = false;
+                    currentAnimation = animations[1];
+                    if (currentAnimation.isCompleted()) {
+                        launchBombFoe();
+                        canLaunch = false;
+                        bombFoeCooldown = 200;
+                        currentAnimation.reset();
+                        currentAnimation = animations[0];
+                        state = State.Idle;
+
+                    }
                 }
                 else {
-                    cooldown--;
-                    if (cooldown <= 0){
+                    bombFoeCooldown--;
+                    if (bombFoeCooldown<=0){
                         canLaunch = true;
                     }
                 }
-                isAttacking = false;
-                //targetedMove();
-            }
+                break;
+
+            case Firing:
+                    currentAnimation = animations[1];
+                    if (currentAnimation.isCompleted()) {
+                        super.shootFlame();
+                        fireCooldown = 10;
+                        canFire = false;
+                        currentAnimation.reset();
+                        currentAnimation = animations[0];
+                        state = State.Idle;
+
+                    }
+                    break;
         }
+        setAnimation(currentAnimation);
         super.update(deltaTime);
     }
 
@@ -112,7 +129,7 @@ public class Boss extends Foe{
     private class BossInteractionHandler implements ICoopInteractionVisitor {
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction) {
-            isAttacking = true;
+            state = State.Attacking;
 
         }
     }
@@ -134,16 +151,13 @@ public class Boss extends Foe{
     }
 
     public void shootFlame(Orientation orientation){
-        if (canFire) {
-            orientate(orientation);
-            super.shootFlame();
-            canFire = false;
-        }
+        orientate(orientation);
+        if (canFire) state = State.Firing;
     }
 
     @Override
     public List<DiscreteCoordinates> getFieldOfViewCells() {
-        if (isAttacking){
+        if (state == State.Attacking) {
             return Collections.singletonList (getCurrentMainCellCoordinates().jump(getOrientation().toVector()));
         }
         else {
@@ -164,11 +178,14 @@ public class Boss extends Foe{
                     case RIGHT:
                         FOV.add(new DiscreteCoordinates(currentCell.x+i,currentCell.y));
                         break;
-                    default :
-                        break;
                 }
             }
             return FOV;
         }
+    }
+
+    @Override
+    protected void dropDiamond() {
+        (new Diamond(getOwnerArea(), getCurrentMainCellCoordinates(), null)).enterArea(getOwnerArea(),getCurrentMainCellCoordinates());
     }
 }

@@ -26,7 +26,6 @@ public class BombFoe extends Foe{
     private static final int MAX_INACTION = 24;
     private boolean inactive= false;
     private int inactionTimer;
-
     private static final int MIN_PROTECTION = 72;
     private static final int MAX_PROTECTION = 120;
     private int protectionTimer;
@@ -94,7 +93,7 @@ public class BombFoe extends Foe{
                     }
                     protectionTimer--;
                     if (protectionTimer <= 0) {
-                        setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
+                        setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 8, this, anchor,
                                 orders, 4, 2, 2, 32, 32, true));
                         setSpeedFactor(3);
                         state = State.Idle;
