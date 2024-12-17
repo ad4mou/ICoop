@@ -76,8 +76,18 @@ public class Door extends ICoopEntity {
         return key.isOn();
     }
 
+    /**
+     * @return True if the Door is Closed and False if it is Open.
+     */
     public boolean isOff(){ return key.isOff();}
 
+    /**
+     * Accepts interactions from visitors. If the visitor is an {@code ICoopInteractionVisitor},
+     * it processes the interaction with the current Diamond instance.
+     *
+     * @param v                the visitor interacting with this Diamond
+     * @param isCellInteraction true if the interaction is cell-based,false otherwise
+     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

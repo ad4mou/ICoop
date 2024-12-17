@@ -40,11 +40,21 @@ public class Boss extends Foe{
     private State state;
     private DialogHandler ICoop;
 
+    /**
+     * Defines the states of the Boss entity.
+     */
     private enum State{
         Idle, Attacking, Inactive, Firing;
     }
 
 
+    /**
+     * Constructs a Boss with specified owner area, position, and dialog handler.
+     *
+     * @param owner       the area where the Boss is located
+     * @param coordinates the initial coordinates of the Boss
+     * @param ICoop       the dialog handler for interactions
+     */
     public Boss (Area owner, DiscreteCoordinates coordinates, DialogHandler ICoop){
         super(owner, DOWN, coordinates, 15, Damage.PHYSICAL, Damage.WATER);
         final Orientation[] orders = {UP , LEFT , DOWN, RIGHT};
@@ -64,6 +74,12 @@ public class Boss extends Foe{
     }
 
 
+
+    /**
+     * Updates the state and behavior of the Boss.
+     *
+     * @param deltaTime the time elapsed since the last update
+     */
     public void update(float deltaTime){
         if (!canFire) {
             fireCooldown--;
@@ -125,10 +141,19 @@ public class Boss extends Foe{
         super.update(deltaTime);
     }
 
+    /**
+     * Defines the Boss's interaction behavior with other interactable entities.
+     *
+     * @param other            the entity to interact with
+     * @param isCellInteraction whether the interaction is cell-based
+     */
     public void interactWith(Interactable other, boolean isCellInteraction){
         other.acceptInteraction(handler, isCellInteraction);
     }
 
+    /**
+     * Handles interactions with other entities specific to the Boss.
+     */
     private class BossInteractionHandler implements ICoopInteractionVisitor {
         @Override
         public void interactWith(ICoopPlayer other, boolean isCellInteraction) {
@@ -137,6 +162,9 @@ public class Boss extends Foe{
         }
     }
 
+    /**
+     * Launches a BombFoe in the Boss's current orientation.
+     */
     private void launchBombFoe(){
         DiscreteCoordinates targetPosition = getCurrentMainCellCoordinates().jump(getOrientation().toVector());
         BombFoe bombfoe = new BombFoe(getOwnerArea(), targetPosition);
@@ -153,6 +181,11 @@ public class Boss extends Foe{
 
     }
 
+    /**
+     * Commands the Boss to shoot flames in a specified orientation.
+     *
+     * @param orientation the orientation in which to shoot flames
+     */
     public void shootFlame(Orientation orientation){
         orientate(orientation);
         if (canFire) state = State.Firing;

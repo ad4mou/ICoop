@@ -10,6 +10,7 @@ import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
+import ch.epfl.cs107.play.areagame.handler.Inventory;
 import ch.epfl.cs107.play.areagame.handler.Inventory.Holder;
 import ch.epfl.cs107.play.areagame.handler.InventoryItem;
 import ch.epfl.cs107.play.engine.actor.*;
@@ -107,6 +108,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
 
     }
+
 
     /**
      * Gets the coordinates of the cell in front of the player.
@@ -555,6 +557,16 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         Keyboard keyboard = getOwnerArea().getKeyboard();
         return keyboard.get(keys.useItem()).isDown();
     }
+/*
+    public ICoopInventory getInventory(){
+        ICoopInventory inventory2 = new ICoopInventory(inventory);
+        return inventory2;
+    }
+
+    public void enterArea(Area area, DiscreteCoordinates position, ICoopInventory inventory){
+        super.enterArea(area, position);
+        this.inventory = inventory;
+    }*/
 
 
 
