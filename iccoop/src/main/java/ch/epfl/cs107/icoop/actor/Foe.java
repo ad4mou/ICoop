@@ -142,7 +142,8 @@ public abstract class Foe extends MoveableICoopEntity{
                     if (immunityTimer <= 0) {
                         isImmune = false;
                     }
-                } else animation.update(deltaTime);
+                }
+                animation.update(deltaTime);
                 super.update(deltaTime);
                 break;
             case Dying:
@@ -150,6 +151,7 @@ public abstract class Foe extends MoveableICoopEntity{
                 if (deathAnimation.isCompleted()) deathState = DeathState.Dead;
                 break;
             case Dead:
+                dropDiamond();
                 leaveArea();
                 break;
         }
@@ -172,6 +174,7 @@ public abstract class Foe extends MoveableICoopEntity{
     public boolean takeCellSpace() { return deathState == DeathState.Alive; }
 
 
+    protected void dropDiamond(){}
 }
 
 
