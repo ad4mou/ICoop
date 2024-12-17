@@ -23,6 +23,14 @@ public class Staff  extends ElementalItem{
     private Animation animation;
 
 
+    /**
+     * Constructs a new Staff object in the specified area at the given position with the specified element.
+     * The staff can either be a water staff or a fire staff.
+     *
+     * @param area     The area where the staff will be placed (cannot be null).
+     * @param position The coordinates of the staff within the area (cannot be null).
+     * @param element  The type of element for the staff (water or fire).
+     */
     public Staff(Area area, DiscreteCoordinates position, boolean element) {
         super(area, position, element);
         String spriteName;
@@ -36,16 +44,35 @@ public class Staff  extends ElementalItem{
     }
 
 
+    /**
+     * Updates the staff's animation. This method is called every frame.
+     *
+     * @param deltaTime The time elapsed since the last update.
+     */
     @Override
     public void update(float deltaTime) {
         animation.update(deltaTime);
         super.update(deltaTime);
     }
 
+    /**
+     * Draws the staff on the canvas.
+     * The staff is only drawn if it is not collected.
+     *
+     * @param canvas The canvas to draw the staff on (cannot be null).
+     */
     public void draw(Canvas canvas){
         if (!isCollected()) animation.draw(canvas);
     }
 
+
+    /**
+     * Collects the staff. If the correct element is passed, the staff is added to the player's inventory.
+     * The staff can either be a water staff or a fire staff.
+     *
+     * @param inventory The inventory where the staff should be added (cannot be null).
+     * @param element   The type of element for the staff (water or fire).
+     */
     @Override
     public void collect(ICoopInventory inventory, boolean element) {
         if (element() == element) {
@@ -56,6 +83,13 @@ public class Staff  extends ElementalItem{
     }
 
 
+    /**
+     * Shoots a ball in the given orientation. The ball will be placed at the target position based on the staff's orientation.
+     *
+     * @param area       The area in which the ball will be shot (cannot be null).
+     * @param position   The current position of the staff (cannot be null).
+     * @param orientation The orientation in which the staff is shooting.
+     */
     public void shoot(Area area, DiscreteCoordinates position, Orientation orientation) {
         DiscreteCoordinates targetPosition = position.jump(orientation.toVector());
         Ball ball = new Ball(area, orientation, targetPosition, 1, element());
@@ -65,6 +99,12 @@ public class Staff  extends ElementalItem{
     }
 
 
+    /**
+     * Accepts an interaction with the staff. This method handles interactions between the staff and other entities in the game.
+     *
+     * @param v                The visitor interacting with the staff (cannot be null).
+     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
+     */
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );

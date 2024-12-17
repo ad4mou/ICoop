@@ -26,6 +26,16 @@ public abstract class ElementalWall extends ICoopEntity implements ElementalEnti
     private boolean isDestroyed;
     private boolean isActivated;
 
+    /**
+     * Constructs a new ElementalWall at the specified position with the given logic and elemental property.
+     *
+     * @param a           the area in which the wall exists
+     * @param o           the orientation of the wall
+     * @param position    the position of the wall in the area
+     * @param active      the logic determining if the wall is active
+     * @param spriteName  the name of the sprite used for rendering the wall
+     * @param element     whether the wall has an elemental property
+     */
     public ElementalWall(Area a, Orientation o, DiscreteCoordinates position, Logic active, String spriteName, boolean element) {
         super(a, o, position);
         this.active = active;
@@ -37,6 +47,12 @@ public abstract class ElementalWall extends ICoopEntity implements ElementalEnti
 
     }
 
+    /**
+     * Updates the state of the wall based on its activation logic and destruction state.
+     * If the wall is destroyed, it leaves the area.
+     *
+     * @param deltaTime the time elapsed since the last update
+     */
     @Override
     public void update(float deltaTime){
         if (isDestroyed) leaveArea();
@@ -46,18 +62,37 @@ public abstract class ElementalWall extends ICoopEntity implements ElementalEnti
 
     }
 
+    /**
+     * Returns the elemental state of the wall.
+     *
+     * @return true if the wall has an elemental property, false otherwise
+     */
     @Override
     public boolean element() {return element;}
 
 
+    /**
+     * Destroys the wall, marking it as destroyed.
+     */
     public void destroy() {isDestroyed = true;}
 
 
+    /**
+     * Draws the wall sprite on the canvas if it is activated.
+     *
+     * @param canvas the canvas on which the wall is drawn
+     */
     @Override
     public void draw(Canvas canvas) {
         if (isActivated) wallSprites[getOrientation().ordinal()].draw(canvas);
     }
 
+    /**
+     * Accepts interactions from an {@code AreaInteractionVisitor}. If the visitor is valid, it processes the interaction.
+     *
+     * @param v                the visitor interacting with this ElementalWall
+     * @param isCellInteraction {@code true} if the interaction is cell-based, {@code false} otherwise
+     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
@@ -65,21 +100,46 @@ public abstract class ElementalWall extends ICoopEntity implements ElementalEnti
     }
 
 
+    /**
+     * Returns the list of cells in the field of view for this wall.
+     *
+     * @return a list containing the current cell of the wall
+     */
     public List<DiscreteCoordinates> getFieldOfViewCells(){
         return Collections.singletonList(getCurrentMainCellCoordinates());
     }
 
+    /**
+     * Determines if the wall wants to interact with view-based interactions.
+     *
+     * @return false since the wall doesn't interact with view-based interactions
+     */
     @Override
     public boolean wantsViewInteraction(){ return false; }
 
+    /**
+     * Determines if the wall wants to interact with cell-based interactions.
+     *
+     * @return true if the wall is activated
+     */
     @Override
     public boolean wantsCellInteraction(){ return isActivated; }
 
 
+    /**
+     * Determines if the wall is view-interactable.
+     *
+     * @return true since the wall can be interacted with via view
+     */
     @Override
     public boolean isViewInteractable(){ return true;}
 
 
+    /**
+     * Determines if the wall takes up space in a cell.
+     *
+     * @return true if the wall is activated
+     */
     @Override
     public boolean takeCellSpace(){ return isActivated; }
 

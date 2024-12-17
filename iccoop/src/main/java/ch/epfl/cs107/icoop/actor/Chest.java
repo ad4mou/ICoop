@@ -118,11 +118,12 @@ public class Chest extends ICoopEntity implements Interactable {
         }
     }
 
+    /**
+     * Retrieves the list of items currently in the inventory.
+     *
+     * @return a list of ICoopCollectable items in the inventory
+     */
     public List<ICoopCollectable> getItems() {
         return items;
-    }
-
-    public void removeItem(ICoopCollectable item) {
-        items.remove(item);
     }
 }

@@ -2,8 +2,10 @@ package ch.epfl.cs107.icoop;
 
 
 import ch.epfl.cs107.icoop.actor.*;
+import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.icoop.icoop.area.*;
 import ch.epfl.cs107.play.areagame.AreaGame;
+import ch.epfl.cs107.play.areagame.handler.Inventory;
 import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Dialog;
 import ch.epfl.cs107.play.io.FileSystem;
@@ -27,6 +29,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
     private Actor cOM;
     private Dialog dialog = null;
     private boolean isPaused = false;
+    private ICoopInventory p1;
+    private ICoopInventory p2;
 
 
 
@@ -135,7 +139,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Sanctum", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
@@ -203,6 +207,20 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
 
     }
+    /*public void resetArea2() {
+        ICoopArea area = (ICoopArea) getCurrentArea();
+
+        area.resetActors();
+        area.begin(getWindow(), getFileSystem());
+        player.resetOrientation();
+        player2.resetOrientation();
+        player.resetHealth();
+        player2.resetHealth();
+
+        centerCamera(cOM);
+
+
+    }*/
 
     /**
      * Sets the current dialog to be displayed.

@@ -16,9 +16,11 @@ public class ICoopInventory extends Inventory {
         super(DEFAULT_POCKET_NAME);
     }
     public ICoopInventory(ICoopInventory inventory) {
+        this();
         for (ICoopItem items : inventory.items) {
             this.items.add(items);
         }
+
     }
 
 
