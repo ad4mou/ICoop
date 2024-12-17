@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.actor;
 
+import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
@@ -37,13 +38,14 @@ public class Boss extends Foe{
     private boolean canLaunch;
     private boolean canFire;
     private State state;
+    private DialogHandler ICoop;
 
     private enum State{
         Idle, Attacking, Inactive, Firing;
     }
 
 
-    public Boss (Area owner, DiscreteCoordinates coordinates){
+    public Boss (Area owner, DiscreteCoordinates coordinates, DialogHandler ICoop){
         super(owner, DOWN, coordinates, 15, Damage.PHYSICAL, Damage.WATER);
         final Orientation[] orders = {UP , LEFT , DOWN, RIGHT};
         final Vector anchor = new Vector(-0.5f, 0);
@@ -58,6 +60,7 @@ public class Boss extends Foe{
         state = State.Idle;
         canLaunch = true;
         canFire = true;
+        this.ICoop = ICoop;
     }
 
 
@@ -186,6 +189,6 @@ public class Boss extends Foe{
 
     @Override
     protected void dropDiamond() {
-        (new Diamond(getOwnerArea(), getCurrentMainCellCoordinates(), null)).enterArea(getOwnerArea(),getCurrentMainCellCoordinates());
+        (new Diamond(getOwnerArea(), getCurrentMainCellCoordinates(), ICoop)).enterArea(getOwnerArea(),getCurrentMainCellCoordinates());
     }
 }

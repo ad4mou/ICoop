@@ -40,7 +40,7 @@ public class Sanctum extends ICoopArea {
      * Creates all the Actors for this Area
      */
     private void createObjects() {
-        addActor(new Boss(this, new DiscreteCoordinates(7,10)));
+        addActor(new Boss(this, new DiscreteCoordinates(7,10), ICoop));
 
 
     }
