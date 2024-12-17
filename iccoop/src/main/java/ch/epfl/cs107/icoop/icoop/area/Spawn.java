@@ -22,8 +22,6 @@ public class Spawn extends ICoopArea implements Logic {
     private MainDoor mainDoor;
     private Logic challenge;
     public static boolean won = false;
-    private Door secretDoor;
-
 
     public Spawn(DialogHandler ICoop, Logic ... challenge) {
         super();
@@ -57,6 +55,8 @@ public class Spawn extends ICoopArea implements Logic {
     public boolean isOff(){
         return mainDoor.isOff();
     }
+
+
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
@@ -108,6 +108,8 @@ public class Spawn extends ICoopArea implements Logic {
         addActor(new Rock(this, new DiscreteCoordinates(10,10)));
 
         addActor(new Chest(this, new DiscreteCoordinates(13, 10),new Bomb(this, new DiscreteCoordinates(5, 5))));
+
+
     }
 
 

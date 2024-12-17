@@ -22,6 +22,11 @@ public class Obstacle extends ICoopEntity {
         super(area, Orientation.DOWN, coords);
         sprite  = new Sprite("rock.2", 1.f, 1.f, this);
     }
+    public Obstacle(Area area, DiscreteCoordinates coords, boolean type) {
+        this(area, coords);
+        if (type) sprite = new Sprite("shadow", 1.f, 1.f, this);
+
+    }
 
     @Override
     public boolean takeCellSpace() {return true;}

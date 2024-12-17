@@ -36,6 +36,7 @@ public class Fire extends Projectile{
 
 
     private class FireInteractionHandler implements ICoopInteractionVisitor {
+
         @Override
         public void interactWith(Foe other, boolean isCellInteraction){
             other.takeDamage(Damage.FIRE, FIRE_DAMAGE);

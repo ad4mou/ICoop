@@ -17,7 +17,7 @@ public class Heart extends ICoopCollectable{
     private int cooldown;
 
     public Heart(Area area, DiscreteCoordinates position){
-        super(area, Orientation.DOWN, position);
+        super(area, position);
         animation = new Animation ("icoop/heart", 4, 1, 1, this , 16 , 16 ,
                 ANIMATION_DURATION /4 , true );
         cooldown = 2;

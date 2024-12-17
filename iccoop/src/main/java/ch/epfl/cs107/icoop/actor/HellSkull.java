@@ -35,14 +35,7 @@ public class HellSkull extends Foe{
         flameTimer = RandomGenerator.getInstance().nextFloat(MIN_FLAME_INTERVAL, MAX_FLAME_INTERVAL);
     }
 
-    private void shootFlame() {
-        DiscreteCoordinates targetPosition = getCurrentMainCellCoordinates().jump(getOrientation().toVector());
-        Fire fire = new Fire(getOwnerArea(), getOrientation(), targetPosition, 1, 30);
-        if (getOwnerArea().canEnterAreaCells(fire, List.of(targetPosition))) {
-            fire.enterArea(getOwnerArea(), targetPosition);
-        }
 
-    }
 
 
     @Override

@@ -38,7 +38,7 @@ public class Bomb extends ICoopCollectable implements Interactor {
      * @param coords the initial coordinates of the bomb
      */
     public Bomb(Area area, DiscreteCoordinates coords) {
-        super(area, Orientation.DOWN, coords);
+        super(area, coords);
         timer = 50;
         animation =  new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
                 ANIMATION_DURATION/2, true);

@@ -26,7 +26,7 @@ public class BombFoe extends Foe{
     private static final int MAX_INACTION = 24;
     private boolean inactive= false;
     private int inactionTimer;
-    private int speedFactor = 3;
+
     private static final int MIN_PROTECTION = 72;
     private static final int MAX_PROTECTION = 120;
     private int protectionTimer;
@@ -55,7 +55,7 @@ public class BombFoe extends Foe{
         state = State.Idle;
         setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
                 orders, 4, 2, 2, 32, 32, true));
-
+        setSpeedFactor(4);
     }
 
     /**
@@ -89,21 +89,21 @@ public class BombFoe extends Foe{
                         setAnimation(new OrientedAnimation("icoop/bombFoe.protecting", ANIMATION_DURATION / 3, this,
                                 anchor, orders, 4, 2, 2, 32, 32, false));
                         getAnimation().update(deltaTime);
-                        speedFactor = 1;
+                        setSpeedFactor(1);
                         startProtection = false;
                     }
                     protectionTimer--;
                     if (protectionTimer <= 0) {
                         setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
                                 orders, 4, 2, 2, 32, 32, true));
-                        speedFactor = 3;
+                        setSpeedFactor(3);
                         state = State.Idle;
                     }
 
 
                     break;
                 case Attacking:
-                    speedFactor = 4;
+                    setSpeedFactor(4);
                     targetedMove();
                     if (DiscreteCoordinates.distanceBetween(target.getCurrentMainCellCoordinates(), getCurrentMainCellCoordinates()) < 3) {
                         lauchBomb();
@@ -118,33 +118,7 @@ public class BombFoe extends Foe{
         }
     }
 
-    /**
-     * Makes the BombFoe move randomly within the area.
-     * The BombFoe will change its orientation and move a short distance.
-     */
-    private void randomMove(){
-        double randDouble = RandomGenerator.getInstance().nextDouble() ;
-        if (randDouble < 0.4){ //orientation change
-            int randomInt = RandomGenerator.getInstance().nextInt(99);
-            switch(randomInt/25) {
-                case 0:
-                    orientate(DOWN);
-                    break;
-                case 1:
-                    orientate(UP);
-                    break;
-                case 2:
-                    orientate(LEFT);
-                    break;
-                case 3:
-                    orientate(RIGHT);
-                    break;
-                default:
-                    break;
-            }
-        }
-        move(ANIMATION_DURATION/speedFactor);
-    }
+
 
     /**
      * Makes the BombFoe move toward the player.
@@ -163,7 +137,7 @@ public class BombFoe extends Foe{
         else if (abs(deltaX) < abs(deltaY)) {
             orientate(Orientation.fromVector(new Vector(0, deltaY)));
         }
-        move(ANIMATION_DURATION / speedFactor);
+        move(ANIMATION_DURATION / getSpeedFactor());
     }
 
     /**
@@ -233,19 +207,15 @@ public class BombFoe extends Foe{
             for (int i=1; i<=8; i++){
                 switch (getOrientation()) {
                     case UP:
-                        //FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y + i)));
                         FOV.add(new DiscreteCoordinates(currentCell.x,currentCell.y+i));
                         break;
                     case DOWN:
-                        //FOV.add(currentCell.jump(new Vector(currentCell.x, currentCell.y - i)));
                         FOV.add(new DiscreteCoordinates(currentCell.x,currentCell.y-i));
                         break;
                     case LEFT:
-                        //FOV.add(currentCell.jump(new Vector(currentCell.x - i, currentCell.y)));
                         FOV.add(new DiscreteCoordinates(currentCell.x-i,currentCell.y));
                         break;
                     case RIGHT:
-                        //FOV.add(currentCell.jump(new Vector(currentCell.x + i, currentCell.y)));
                         FOV.add(new DiscreteCoordinates(currentCell.x+i,currentCell.y));
                         break;
                     default :
@@ -257,12 +227,6 @@ public class BombFoe extends Foe{
 
     }
 
-    /**
-     * Returns the list of bombs created by the BombFoe.
-     *
-     * @return the list of created bombs
-     */
-    public ArrayList<Bomb> getCreatedBombs() { return createdBombs;}
 
     /**
      * Handles interactions with other interactable entities.
@@ -300,37 +264,6 @@ public class BombFoe extends Foe{
         }
     }
 
-
-
-
-
-    /**
-     * Determines whether the BombFoe wants cell interaction.
-     *
-     * @return false, as the BombFoe does not want cell interaction
-     */
-    @Override
-    public boolean wantsCellInteraction(){ return false; }
-
-    /**
-     * Determines whether the BombFoe wants view interaction.
-     *
-     * @return true, as the BombFoe does want view interaction
-     */
-    @Override
-    public boolean wantsViewInteraction(){ return true ; }
-
-    /**
-     * Enters the specified area at the given position.
-     *
-     * @param area the area to enter
-     * @param position the position to enter the area at
-     */
-    public void enterArea(Area area, DiscreteCoordinates position) {
-        area.registerActor(this);
-        setOwnerArea(area);
-        setCurrentPosition(position.toVector());
-    }
 }
 
 

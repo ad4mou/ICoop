@@ -40,6 +40,7 @@ public class SanctumEntrance extends ICoopArea {
         DiscreteCoordinates[] arrivalCoordinates = {new DiscreteCoordinates(7,1),new DiscreteCoordinates(8,1)};
         addActor(new Door("Sanctum", Logic.TRUE, arrivalCoordinates, this, new DiscreteCoordinates(9,14), new DiscreteCoordinates(10,14)));
 
+        //2 chests to create
     }
 
 

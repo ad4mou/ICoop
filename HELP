@@ -1,25 +1,63 @@
+Plan pour le reste des extensions :
+Coffre dans l'aire SanctumEntrance qui remplit tout l'inventaire au max (un coffre par player) avec un dialogue qui l'explique.
+Puis maybe un levier pour ouvrir la porte de Sanctum
+Ensuite dans Sanctum juste le Boss avec quelques HellSkulls Postés protégés par des murs et obstacles
+le Boss peut faire spawn des BombFoes qui nous rush.
+
+Une fois mort, le Boss Drop un diamant qui s'il est ramassé termine le jeu.
+
+Il faudra aussi penser à étoffer les dialogues et en rajouter d'autre   ( genre pour le Chest par ex) ou pour la rencontre
+avec le Boss
+
+Ensuite faut faire en sorte qu'on puisse stocker les Orb et les utiliser quand on veut
+Enfin faut gérer le Pb des Behaviors de Sanctum et SanctumEntrance qui sont pas cohérents avec l'image.
+
+Idée : la méta c'est que le RED aille au corps a corps avec le Boss car son baton ne sert pas(Boss est invulnérable a Feu) et que
+le BLUE reste dans le back et attaque a distance avec son baton.
+Idée: faire en sorte que la mort face au boss dans Sanctum fasse respawn dans SanctumEntrance pour qu'on puisse reprendre du stuff
+
+
+
+
+
+
 # Description du jeu
 
 
 ## ICoop
 
-Jeu inspiré du jeu Fireboy and Watergirl (https://en.wikipedia.org/wiki/Fireboy_and_Watergirl)
+Jeu inspiré du jeu Fireboy and Watergirl (https://en.wikipedia.org/wiki/Fireboy_and_Watergirl) et plus
+généralement du genre de jeu de Coopération.
 
 ## But du jeu
-Le but du jeu est de passer par chaque aire pour recuperer des objets (challenge) en battant des enemies pour ouvrir la porte du manoir. Le challenge se constitue de recuperer
-les batons dans l'aire MAZE ( les protection de OrbWay peuvent etre utile) et aussi les cles de l'arene.
+Le but du jeu est premièrement d'ouvrir la porte du Manoir. Pour ce faire, il faut récupérer
+les orbes de OrbWay, les batons dans l'aire Maze et les clés de l'arène.
+Une fois la porte ouverte, le but est d'aller dans la salle du Boss et de le vaincre pour récupérer
+le diamant.
 
 ## Lancement du jeu
 
 Le programme principal Ã  lancer est `ch.epfl.cs107.Play`
 
-## ContrÃ´les
-- Deplacer les personnages : ROUGE ( WASD + Q utiliser Item + E switch Item), BLEU (de maniere analogue IJKL +U +O)
-- Attaquer/Utilise n'importe quel item = la touche  utiliser de chaque personnage
-- Reinitialsier le jeu : **R**
-- Reinitialsier l'aore : **T**
+## Contrôles
+- Déplacer les personnages : ROUGE : **WASD**  BLEU de manière analogue **IJKL**
+- Attaquer/Utiliser n'importe quel item = ROUGE : **E**,  BLEU : **O**
+- Changer d'équipement: ROUGE : **Q**, BLEU : **U**
+- Réinitialiser le jeu: **R**
+- Réinitialiser l'aire: **T**
 
 ##  Solution
+
+le Jeu contient 6 Aires Ayant chacune leurs enjeux.
+
+1.Aire Spawn:
+    C'est dans cette aire que démarre le jeu, on peut s'y entrainer, apprendre à utiliser l'épée et
+les explosif. Il faut ensuite aller en haut à droite pour accéder à l'aire OrbWay afin de récupérer
+les Orbes
+
+2.Aire OrbWay:
+    Dans cette aire, l'objectif est de récupérer les Orbes qui permettent de résister aux dégats
+liés à l'élément du personnage( dégâts de feu pour le ROUGE, dégâts d'eau pour le BLEU)
 
 des l'entre dans l aire monter en haut a droite pour renter dans l aire Orbway.
 Dams l air orbway il faut traviller en equipe avec les pressures plates pour acceder aux Orb de protectuin sans prednre de degat.Puis ressbrousser chemin.

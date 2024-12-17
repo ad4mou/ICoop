@@ -473,15 +473,15 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             other.activate();
         }
 
+
         @Override
         public void interactWith(Foe other, boolean isCellInteraction){
             if (state == State.SwordAttacking) {
-                //if (currentAnimation.isCompleted())
                 other.takeDamage(PHYSICAL, 1);
+                if (other instanceof Boss) ((Boss)other).shootFlame(getOrientation().opposite());
             }
-
-
         }
+
         @Override
         public void interactWith( MainDoor other, boolean isCellInteraction){
             other.launchDialog();
@@ -496,8 +496,11 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 item.collect(inventory, element);
 
             }
-
-
+        }
+        @Override
+        public void interactWith(Diamond other, boolean isCellInteraction) {
+            other.publish();
+            other.collect();
         }
     }
 

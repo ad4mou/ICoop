@@ -88,5 +88,7 @@ public abstract class ICoopArea extends Area {
     public boolean isViewCentered () { return true ; }
 
 
+    public Diamond getDiamonds() {return null;}
+
 }
 

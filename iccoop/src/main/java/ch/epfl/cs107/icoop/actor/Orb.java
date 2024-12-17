@@ -47,7 +47,7 @@ public class Orb extends ElementalItem{
 
 
     public Orb(Area area, DiscreteCoordinates position, OrbType type, DialogHandler ICoop) {
-        super(area, Orientation.UP, position, type.element);
+        super(area, position, type.element);
         final Sprite[] sprites = new Sprite [ ANIMATION_FRAMES ];
         for ( int i = 0; i < ANIMATION_FRAMES ; i ++) {
             sprites [i] = new RPGSprite("icoop/orb", 1, 1, this ,

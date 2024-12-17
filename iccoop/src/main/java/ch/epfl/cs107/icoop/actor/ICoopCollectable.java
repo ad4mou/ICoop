@@ -17,8 +17,8 @@ import java.util.List;
 public abstract class ICoopCollectable extends CollectableAreaEntity implements ICoopActor {
     private boolean hasLeftArea = false;
 
-    public ICoopCollectable(Area area, Orientation orientation, DiscreteCoordinates position) {
-        super(area, orientation, position);
+    public ICoopCollectable(Area area, DiscreteCoordinates position) {
+        super(area, Orientation.DOWN, position);
     }
 
     public void update(float deltaTime){
@@ -47,10 +47,6 @@ public abstract class ICoopCollectable extends CollectableAreaEntity implements 
      */
     public void collect(ICoopInventory inventory, boolean element){}
 
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
-        if (v == null) ;
-        else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);
-    }
 
     public List<DiscreteCoordinates> getCurrentCells() {
         return Collections.singletonList(getCurrentMainCellCoordinates());

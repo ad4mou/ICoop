@@ -18,7 +18,7 @@ public class Key extends ElementalItem {
     private Sprite sprite;
 
     public Key(Area area, DiscreteCoordinates position, boolean element) {
-        super(area, Orientation.DOWN, position, element);
+        super(area, position, element);
         if (element) sprite = new Sprite ("icoop/key_blue", 0.6f, 0.6f, this );
         else sprite =new Sprite ("icoop/key_red", 0.6f, 0.6f, this );
 

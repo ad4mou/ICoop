@@ -42,13 +42,16 @@ public interface ICoopInteractionVisitor extends AreaInteractionVisitor {
 
     default void interactWith( PressurePlate other, boolean isCellInteraction){}
 
+
     default void interactWith(Foe other, boolean isCellInteraction){
     }
 
     default void interactWith( Staff other, boolean isCellInteraction){}
 
     default void interactWith( MainDoor other, boolean isCellInteraction){}
+
     default void interactWith( Chest other, boolean isCellInteraction){}
 
-    default void interactWith( ICoopCollectable other, boolean isCellInteraction) {}
+    default void interactWith( Diamond other, boolean isCellInteraction) {}
+
 }

@@ -24,7 +24,7 @@ public class Staff  extends ElementalItem{
 
 
     public Staff(Area area, DiscreteCoordinates position, boolean element) {
-        super(area, Orientation.DOWN, position, element);
+        super(area, position, element);
         String spriteName;
         if (element) spriteName = "icoop/staff_water";
         else spriteName = "icoop/staff_fire";

@@ -12,6 +12,7 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Transform;
 import ch.epfl.cs107.play.math.Vector;
+import ch.epfl.cs107.play.math.random.RandomGenerator;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
@@ -19,6 +20,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import static ch.epfl.cs107.icoop.actor.ICoopPlayer.ANIMATION_DURATION;
+import static ch.epfl.cs107.play.math.Orientation.*;
+import static ch.epfl.cs107.play.math.Orientation.RIGHT;
 
 public abstract class Foe extends MoveableICoopEntity{
     private final Health health;
@@ -28,22 +31,22 @@ public abstract class Foe extends MoveableICoopEntity{
     private int immunityTimer = 0;
     private OrientedAnimation animation;
     private Animation deathAnimation;
-    private final int MAX_HEALTH;
     public static final int ANIMATION_DURATION = 24;
     private DeathState deathState;
     private enum DeathState {Alive, Dying, Dead}
+    private int speedFactor;
 
 
 
     public Foe(Area owner, Orientation orientation, DiscreteCoordinates coordinates,int maxHealthPoints, Damage... vulnerabilities) {
         super(owner, orientation, coordinates);
-        health = new Health(this, Transform.I.translated(0, 1.75f), maxHealthPoints,
+        health = new Health(this, Transform.I.translated(0, 2f), maxHealthPoints,
                 false);
-        MAX_HEALTH = maxHealthPoints;
         this.vulnerabilities = vulnerabilities;
         deathAnimation = new Animation("icoop/vanish", 7, 2, 2, this , 32, 32, new
                 Vector(-0.5f, 0f), ANIMATION_DURATION/7, false);
         deathState = DeathState.Alive;
+        speedFactor = 1;
     }
 
     public void takeDamage(Damage type, int damage) {
@@ -65,6 +68,10 @@ public abstract class Foe extends MoveableICoopEntity{
 
     protected OrientedAnimation getAnimation() { return animation; }
 
+    protected void setSpeedFactor(int speedFactor) { this.speedFactor = speedFactor;}
+
+    protected int getSpeedFactor() { return speedFactor; }
+
     public void draw(Canvas canvas) {
         switch (deathState) {
             case Alive:
@@ -84,6 +91,44 @@ public abstract class Foe extends MoveableICoopEntity{
     }
 
     protected Health getHealth() { return health; }
+
+    protected void shootFlame() {
+        DiscreteCoordinates targetPosition = getCurrentMainCellCoordinates().jump(getOrientation().toVector());
+        Fire fire = new Fire(getOwnerArea(), getOrientation(), targetPosition, 1, 30);
+        if (getOwnerArea().canEnterAreaCells(fire, List.of(targetPosition))) {
+            fire.enterArea(getOwnerArea(), targetPosition);
+
+        }
+    }
+
+    /**
+     * Makes the Foe move randomly within the area.
+     * The Foe will change its orientation and move a short distance.
+     */
+    protected void randomMove(){
+        double randDouble = RandomGenerator.getInstance().nextDouble() ;
+        if (randDouble < 0.4){ //orientation change
+            int randomInt = RandomGenerator.getInstance().nextInt(99);
+            switch(randomInt/25) {
+                case 0:
+                    orientate(DOWN);
+                    break;
+                case 1:
+                    orientate(UP);
+                    break;
+                case 2:
+                    orientate(LEFT);
+                    break;
+                case 3:
+                    orientate(RIGHT);
+                    break;
+                default:
+                    break;
+            }
+        }
+        move(ANIMATION_DURATION/speedFactor);
+    }
+
 
     @Override
     public void update(float deltaTime) {
@@ -111,12 +156,16 @@ public abstract class Foe extends MoveableICoopEntity{
 
     }
 
+    @Override
+    public boolean wantsCellInteraction() { return false; }
+
+
 
 
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
-        else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
+        else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction );
     }
 
     @Override

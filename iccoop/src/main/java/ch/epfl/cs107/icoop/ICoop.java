@@ -43,7 +43,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
         addArea(maze);
         addArea(arena );
         addArea(new SanctumEntrance());
-        addArea(new Sanctum());
+        addArea(new Sanctum(this));
     }
 
 
@@ -99,6 +99,10 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  passingDoor = player2.getPassingDoor();
                  changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
              }
+             Diamond diamond = ((ICoopArea) getCurrentArea()).getDiamonds();
+             if (diamond!=null && diamond.isCollected()) gameEnd();
+
+
              centerCamera(cOM);
              ((ICoopArea) getCurrentArea()).setCameraScaleFactor(player, player2);
              super.update(deltaTime);
@@ -131,7 +135,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Sanctum", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
