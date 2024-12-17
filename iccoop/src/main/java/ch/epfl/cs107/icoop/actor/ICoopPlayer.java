@@ -426,10 +426,8 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 if (!other.immunity()) {
                     other.activate();
                 }
-            } else if (isCellInteraction) {
+            } else  {
                 if(inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1)){
-                    other.leaveArea();
-
                     other.collect();}
 
             }

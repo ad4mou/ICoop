@@ -258,7 +258,7 @@ public class Bomb extends ICoopCollectable implements Interactor {
      */
     @Override
     public boolean isCellInteractable() {
-        return timer!=0 && !isActivated;
+        return timer!=0 && !isActivated && !isCollected();
     }
 
     /**
