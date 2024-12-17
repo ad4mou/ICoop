@@ -300,6 +300,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
         }
 
+
         super.update(deltaTime);
     }
 

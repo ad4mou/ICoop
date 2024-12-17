@@ -5,6 +5,7 @@ import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.icoop.icoop.area.*;
 import ch.epfl.cs107.play.areagame.AreaGame;
+import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.Inventory;
 import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Dialog;
@@ -92,8 +93,16 @@ public final class ICoop extends AreaGame implements DialogHandler{
              //Spawn.beginningDialog();
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) resetGame();
              if (keyboard.get(KeyBindings.RESET_AREA).isDown()) resetArea();
-             if (player.isDead()) resetArea();
-             if (player2.isDead()) resetArea();
+             if (player.isDead()) {
+                 if (getCurrentArea() instanceof Sanctum) {
+                     deathSanctum();
+                 } resetArea();
+             }
+             if (player2.isDead()) {
+                 if (getCurrentArea() instanceof Sanctum) {
+                     deathSanctum();}
+                 resetArea();
+             }
 
              Door passingDoor;
              if (player.changeArea()) {
@@ -139,7 +148,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Sanctum", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("SanctumEntrance", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
@@ -164,8 +173,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      */
     private void changeArea(String areaKey, DiscreteCoordinates playerSpawnPosition, DiscreteCoordinates player2SpawnPosition) {
         player.leaveArea(); player2.leaveArea();
-
-        ICoopArea currentArea = (ICoopArea) setCurrentArea(areaKey, false);
+        ICoopArea currentArea= (ICoopArea) setCurrentArea(areaKey, false);
         player.enterArea(currentArea, playerSpawnPosition);
         player2.enterArea(currentArea, player2SpawnPosition);
     }
@@ -203,10 +211,19 @@ public final class ICoop extends AreaGame implements DialogHandler{
         player.resetHealth();
         player2.resetHealth();
 
+
         centerCamera(cOM);
 
 
+
     }
+
+    public void deathSanctum(){
+        resetGame();
+        changeArea("SanctumEntrance", new DiscreteCoordinates(0,0),new DiscreteCoordinates(1,1));
+    }
+
+
     /*public void resetArea2() {
         ICoopArea area = (ICoopArea) getCurrentArea();
 
