@@ -18,6 +18,10 @@ public class Arena extends ICoopArea implements Logic {
     private Key[] keys= new Key[2];
 
 
+    /**
+     * Method called to create the specific elements of the arena.
+     * It adds objects and initializes the keys and teleporters.
+     */
     @Override
     protected void createArea() {
         createObjects();
@@ -25,22 +29,45 @@ public class Arena extends ICoopArea implements Logic {
 
     }
 
+    /**
+     * Returns the title of the arena.
+     *
+     * @return the title "Arena".
+     */
     public String getTitle() {
         return "Arena";
     }
 
 
+    /**
+     * Returns the spawn position for a player based on the element.
+     *
+     * @param element an indicator to differentiate players (true for one player, false for the other).
+     * @return the associated spawn coordinates.
+     */
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
         if (element) return new DiscreteCoordinates(14, 6);
         else return new DiscreteCoordinates(13, 6);
     }
+    /**
+     * Checks if the logical condition of the arena is activated.
+     * The state is activated only if all keys are activated.
+     *
+     * @return true if the logical conditions are activated, false otherwise.
+     */
     @Override
     public boolean isOn(){
         if (!isCreated()) return false;
         return new And(keys[0], keys[1]).isOn();
     }
 
+    /**
+     * Checks if the logical condition of the arena is deactivated.
+     * The state is deactivated if the keys are not all activated.
+     *
+     * @return true if the logical conditions are deactivated, false otherwise.
+     */
     @Override
     public boolean isOff(){
         if (!isCreated()) return true;

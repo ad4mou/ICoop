@@ -16,6 +16,9 @@ public class SanctumEntrance extends ICoopArea implements Logic {
     private static boolean chestDialog = false;
     private static DialogHandler ICoop;
 
+    /**
+     * Creates all the objects and actors in the SanctumEntrance area, including doors, chests, hearts, and more.
+     */
     @Override
     protected void createArea() {
         createObjects();
@@ -23,23 +26,45 @@ public class SanctumEntrance extends ICoopArea implements Logic {
 
     }
 
+
+    /**
+     * Constructor to initialize the SanctumEntrance area with a given DialogHandler.
+     *
+     * @param ICoop The dialog handler responsible for managing dialogues in this area.
+     */
     public SanctumEntrance(DialogHandler ICoop) {
         super();
         this.ICoop = ICoop;
     }
 
 
+    /**
+     * Returns the title of the area.
+     *
+     * @return the string "SanctumEntrance" representing the title of the area.
+     */
     public String getTitle() {
         return "SanctumEntrance";
     }
 
 
+    /**
+     * Returns the spawn position for the player based on the element flag.
+     * If the element is true, it returns one spawn position; otherwise, it returns another.
+     *
+     * @param element A boolean flag to differentiate between two players (true for one, false for the other).
+     * @return the spawn coordinates for the player.
+     */
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
         if (element) return new DiscreteCoordinates(9, 10);
         else return new DiscreteCoordinates(10, 10);
     }
 
+    /**
+     * Trigger the chest dialog if it hasn't been triggered yet.
+     * This method ensures the chest dialog is only published once.
+     */
     public static void chestDialog() {
         if (!chestDialog) {
             ICoop.publish("chest");
@@ -48,10 +73,20 @@ public class SanctumEntrance extends ICoopArea implements Logic {
     }
 
 
+    /**
+     * Returns whether the area condition is active, which occurs when both chests are activated.
+     *
+     * @return true if both chests are activated, false otherwise.
+     */
     public boolean isOn(){
         if (!isCreated()) return false;
         return (new And(chests[0], chests[1])).isOn();
     }
+    /**
+     * Returns whether the area condition is inactive, which occurs when at least one chest is not activated.
+     *
+     * @return true if at least one chest is not activated, false if both are activated.
+     */
     public boolean isOff(){
         if (!isCreated()) return true;
         return (new And(chests[0], chests[1])).isOff();

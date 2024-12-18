@@ -35,8 +35,6 @@ public final class KeyBindings {
      */
     public static final int PAUSE_GAME = ESCAPE;
 
-    public static final int RESET_AREA2 = Y;
-
 
 
 

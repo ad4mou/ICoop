@@ -23,11 +23,19 @@ public class OrbWay extends ICoopArea implements Logic {
     private DialogHandler ICoop;
     private Orb[] orbs = new Orb[2];
 
+    /**
+     * Constructor to initialize the OrbWay area with a given DialogHandler.
+     *
+     * @param ICoop The dialog handler responsible for managing dialogues in this area.
+     */
     public OrbWay(DialogHandler ICoop) {
         super();
         this.ICoop = ICoop;
     }
 
+    /**
+     * Creates all the objects specific to this area, including orbs, pressure plates, doors, and walls.
+     */
     @Override
     protected void createArea() {
         createObjects();
@@ -35,23 +43,45 @@ public class OrbWay extends ICoopArea implements Logic {
     }
 
     /**
-     * @return the name of the Area
+     * Returns the title of the area.
+     *
+     * @return the string "OrbWay" representing the title of the area.
      */
     public String getTitle() {
         return "OrbWay";
     }
 
+    /**
+     * Checks if the logical condition for the area is activated.
+     * The condition is activated if both orbs are activated.
+     *
+     * @return true if the condition is activated, false otherwise.
+     */
     @Override
     public boolean isOn(){
         if (!isCreated()) return false;
         return new And(orbs[0], orbs[1]).isOn();
     }
+    /**
+     * Checks if the logical condition for the area is deactivated.
+     * The condition is deactivated if both orbs are not activated.
+     *
+     * @return true if the condition is deactivated, false otherwise.
+     */
     @Override
     public boolean isOff(){
         if (!isCreated()) return true;
         return new And(orbs[0], orbs[1]).isOff();
     }
 
+
+    /**
+     * Returns the spawn position for the player based on the element flag.
+     * If the element is true, it returns one spawn position; otherwise, it returns another.
+     *
+     * @param element A boolean flag to differentiate between two players (true for one, false for the other).
+     * @return the spawn coordinates for the player.
+     */
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
         if (element) return new DiscreteCoordinates(1, 5);

@@ -41,6 +41,12 @@ public class ICoopBehavior extends AreaBehavior {
         }
     }
 
+    /**
+     * Creates obstacles in the specified area using the coordinates of rocks and obstacles.
+     * This method adds rocks and obstacles as actors in the given ICoopArea.
+     *
+     * @param area The area where the obstacles will be placed.
+     */
     public void createObstacles(ICoopArea area){
         for (DiscreteCoordinates rockCoord : rockCoords) {
             area.addActor(new Rock(area, rockCoord));
@@ -51,6 +57,10 @@ public class ICoopBehavior extends AreaBehavior {
         }
     }
 
+    /**
+     * Enum representing different cell types in the ICoop behavior.
+     * Each cell type has properties that dictate whether it is walkable or impassable.
+     */
     public enum ICoopCellType {
 
         NULL (0 , false , false ) ,
@@ -66,12 +76,25 @@ public class ICoopBehavior extends AreaBehavior {
         final boolean canWalk;
         final boolean canFly;
 
+        /**
+         * Constructor for ICoopCellType enum.
+         *
+         * @param type The RGB value representing the cell type.
+         * @param canWalk Whether the cell is walkable.
+         * @param canFly Whether the cell can be flown over.
+         */
         ICoopCellType(int type, boolean canWalk, boolean canFly) {
             this.type = type;
             this.canWalk = canWalk;
             this.canFly = canFly;
         }
 
+        /**
+         * Converts an RGB value to a corresponding ICoopCellType.
+         *
+         * @param type The RGB value representing the cell.
+         * @return The corresponding ICoopCellType.
+         */
         public static ICoopCellType toType(int type) {
             for (ICoopCellType ict : ICoopCellType.values()) {
                 if (ict.type == type)
@@ -83,6 +106,10 @@ public class ICoopBehavior extends AreaBehavior {
     }
 
 
+    /**
+     * Represents a single cell in the ICoop behavior. Each cell has a type defined by the ICoopCellType enum
+     * and determines whether an entity can enter, leave, or interact with the cell.
+     */
     public class ICoopCell extends Cell {
         /// Type of the cell following the enum
         private final ICoopCellType type;
@@ -98,12 +125,25 @@ public class ICoopBehavior extends AreaBehavior {
             this.type = type;
         }
 
+        /**
+         * Determines if an entity can leave the cell. In this implementation, all entities can leave the cell.
+         *
+         * @param entity The entity attempting to leave the cell.
+         * @return true if the entity can leave the cell, false otherwise.
+         */
         @Override
         protected boolean canLeave(Interactable entity) {
             return true;
         }
 
 
+        /**
+         * Determines if an entity can enter the cell. The cell can be entered if it is not blocked by walls or obstacles.
+         * Special checks are performed for specific entity types, such as elemental entities.
+         *
+         * @param entity The entity attempting to enter the cell.
+         * @return true if the entity can enter the cell, false otherwise.
+         */
         @Override
         protected boolean canEnter(Interactable entity) {
 
@@ -131,22 +171,43 @@ public class ICoopBehavior extends AreaBehavior {
             }
         }
 
+        /**
+         * Determines if the cell occupies space in the grid (i.e., if it is blocked).
+         *
+         * @return true if the cell is impassable, false otherwise.
+         */
         @Override
         public boolean takeCellSpace() {
             return !(type.canWalk);
         }
 
 
+        /**
+         * Determines if the cell can be interacted with in the context of the area.
+         *
+         * @return true if the cell is interactable, false otherwise.
+         */
         @Override
         public boolean isCellInteractable() {
             return true;
         }
 
+        /**
+         * Determines if the cell is interactable in terms of viewing.
+         *
+         * @return false because the cell is not view interactable.
+         */
         @Override
         public boolean isViewInteractable() {
             return false;
         }
 
+        /**
+         * Accepts interaction from an AreaInteractionVisitor.
+         *
+         * @param v The interaction visitor.
+         * @param isCellInteraction Whether the interaction is with the cell itself.
+         */
         @Override
         public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
             if (v == null){}

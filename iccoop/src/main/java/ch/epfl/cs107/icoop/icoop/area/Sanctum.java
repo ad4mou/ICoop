@@ -14,10 +14,18 @@ public class Sanctum extends ICoopArea {
     private Boss boss;
 
 
+    /**
+     * Constructor to initialize the Sanctum area with a given DialogHandler.
+     *
+     * @param ICoop The dialog handler responsible for managing dialogues in this area.
+     */
     public Sanctum(DialogHandler ICoop) {
         super();
         this.ICoop = ICoop;
     }
+    /**
+     * Creates all the objects and actors in the Sanctum area, including the boss, HellSkulls, and hearts.
+     */
     @Override
     protected void createArea() {
         createObjects();
@@ -25,21 +33,41 @@ public class Sanctum extends ICoopArea {
 
     }
 
+    /**
+     * Returns the title of the area.
+     *
+     * @return the string "Sanctum" representing the title of the area.
+     */
     public String getTitle() {
         return "Sanctum";
     }
 
     /**
-     * this method is overridden so that the effect of adjusting the camera is not done since this area is small
+     * This method is overridden to prevent any camera adjustments as the Sanctum area is small.
+     *
+     * @param positionPlayerA The position of player A.
+     * @param positionPlayerB The position of player B.
      */
     @Override
     public void  setCameraScaleFactor(ICoopPlayer positionPlayerA, ICoopPlayer positionPlayerB) {}
 
+    /**
+     * Returns the spawn position for the player based on the element flag.
+     * If the element is true, it returns one spawn position; otherwise, it returns another.
+     *
+     * @param element A boolean flag to differentiate between two players (true for one, false for the other).
+     * @return the spawn coordinates for the player.
+     */
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
         if (element) return new DiscreteCoordinates(7, 1);
         else return new DiscreteCoordinates(8, 1);
     }
+    /**
+     * Returns the Diamond object that is associated with the boss.
+     *
+     * @return the Diamond object dropped by the boss.
+     */
     @Override
     public Diamond getDiamond(){return boss.getDiamond();}
     /**

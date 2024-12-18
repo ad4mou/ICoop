@@ -20,37 +20,73 @@ public class Maze extends ICoopArea implements Logic{
     private DialogHandler ICoop;
     private final Staff[] staffs = new Staff[2];
 
+    /**
+     * Constructor to initialize the Maze area with a given DialogHandler.
+     *
+     * @param ICoop The dialog handler responsible for managing dialogues in this area.
+     */
     public Maze(DialogHandler ICoop) {
         super();
         this.ICoop = ICoop;
     }
 
+    /**
+     * Checks if the logical condition for the maze is activated.
+     * The condition is activated only if both staffs are activated.
+     *
+     * @return true if the condition is activated, false otherwise.
+     */
     public boolean isOn(){
         if (!isCreated()) return false;
         return new And(staffs[0], staffs[1]).isOn();
     }
 
+    /**
+     * Checks if the logical condition for the maze is deactivated.
+     * The condition is deactivated if both staffs are not activated.
+     *
+     * @return true if the condition is deactivated, false otherwise.
+     */
     public boolean isOff(){
         if (!isCreated()) return true;
         return new And(staffs[0], staffs[1]).isOff();
     }
 
+    /**
+     * Creates all the objects and actors specific to this area.
+     * This method adds various interactive elements such as pressure plates, walls, enemies, and more.
+     */
     @Override
     protected void createArea() {
         createObjects();
         super.createArea();
     }
 
+    /**
+     * Returns the title of the area.
+     *
+     * @return the string "Maze" representing the title of the area.
+     */
     public String getTitle() {
         return "Maze";
     }
 
+    /**
+     * Returns the spawn position for the player based on the element flag.
+     * If the element is true, it returns one spawn position; otherwise, it returns another.
+     *
+     * @param element A boolean flag to differentiate between two players (true for one, false for the other).
+     * @return the spawn coordinates for the player.
+     */
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
         if (element) return new DiscreteCoordinates(3, 39);
         else return new DiscreteCoordinates(2, 39);
     }
 
+    /**
+     * Creates all the objects and actors in the maze, including pressure plates, walls, enemies, and staffs.
+     */
     private void createObjects() {
         DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];
         arrivalCoordinates[0] = new DiscreteCoordinates(4, 5);

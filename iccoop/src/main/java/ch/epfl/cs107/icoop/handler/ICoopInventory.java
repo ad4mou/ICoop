@@ -11,9 +11,20 @@ public class ICoopInventory extends Inventory {
     private static final String DEFAULT_POCKET_NAME = "Main Pocket";
 
 
+    /**
+     * Default constructor for the cooperative inventory.
+     * Initializes the inventory with a default pocket name.
+     */
     public ICoopInventory() {
         super(DEFAULT_POCKET_NAME);
     }
+
+    /**
+     * Copy constructor.
+     * Creates a new inventory based on an existing inventory.
+     *
+     * @param inventory the source inventory to copy.
+     */
     public ICoopInventory(ICoopInventory inventory) {
         this();
 
@@ -53,6 +64,11 @@ public class ICoopInventory extends Inventory {
 
     }
 
+    /**
+     * Creates a copy of the current inventory.
+     *
+     * @return a new instance of {@code ICoopInventory} that is a copy of the current inventory.
+     */
     public ICoopInventory clone() {
         return new ICoopInventory(this);
     }

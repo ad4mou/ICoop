@@ -23,11 +23,20 @@ public class Spawn extends ICoopArea implements Logic {
     private Logic challenge;
     public static boolean won = false;
 
+    /**
+     * Constructor to initialize the Spawn area with a given DialogHandler and challenge conditions.
+     *
+     * @param ICoop The dialog handler responsible for managing dialogues in this area.
+     * @param challenge Logic conditions that determine when the main door can be accessed.
+     */
     public Spawn(DialogHandler ICoop, Logic ... challenge) {
         super();
         this.challenge = new MultipleAnd(challenge);
         this.ICoop = ICoop;
     }
+    /**
+     * Creates all the objects and actors in the Spawn area, including doors, main door, and other interactive elements.
+     */
     @Override
     protected void createArea() {
         createObjects();
@@ -35,6 +44,10 @@ public class Spawn extends ICoopArea implements Logic {
 
     }
 
+    /**
+     * Triggers the welcome dialog if it hasn't been triggered yet.
+     * This method ensures the welcome dialog is only published once.
+     */
     public static void beginningDialog(){
         if (!welcome) {
             welcome = true;
@@ -43,15 +56,31 @@ public class Spawn extends ICoopArea implements Logic {
         }
     }
 
+    /**
+     * Returns the title of the area.
+     *
+     * @return the string "Spawn" representing the title of the area.
+     */
     public String getTitle() {
         return "Spawn";
     }
 
+
+    /**
+     * Returns whether the area condition is active, which is based on the state of the main door.
+     *
+     * @return true if the main door is on and not launching a dialog, false otherwise.
+     */
     @Override
     public boolean isOn(){
         if (mainDoor.isOn()) return !mainDoor.isLaunchDialog();
         else return false;
     }
+    /**
+     * Returns whether the area condition is inactive, based on the state of the main door.
+     *
+     * @return true if the main door is off, false otherwise.
+     */
     @Override
     public boolean isOff(){
         return mainDoor.isOff();
@@ -59,12 +88,25 @@ public class Spawn extends ICoopArea implements Logic {
 
 
 
+    /**
+     * Returns the spawn position for the player based on the element flag.
+     * If the element is true, it returns one spawn position; otherwise, it returns another.
+     *
+     * @param element A boolean flag to differentiate between two players (true for one, false for the other).
+     * @return the spawn coordinates for the player.
+     */
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
             if (element) return new DiscreteCoordinates(14, 6);
             else return new DiscreteCoordinates(13, 6);
     }
 
+    /**
+     * Updates the state of the area, triggering victory or dialog events based on the main door's state.
+     *
+     * @param deltaTime The time elapsed since the last update.
+     */
+    @Override
     public void update(float deltaTime){
         if (mainDoor.isLaunchDialog()){
             if (mainDoor.isOn()){
@@ -84,7 +126,7 @@ public class Spawn extends ICoopArea implements Logic {
 
 
     /**
-     * Creates all the Doors for this Area
+     * Creates all the objects for this Area
      */
     private void createObjects() {
         DiscreteCoordinates[] arrivalCoordinates = new DiscreteCoordinates[2];

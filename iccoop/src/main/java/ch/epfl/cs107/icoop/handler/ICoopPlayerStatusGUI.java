@@ -17,11 +17,22 @@ public class ICoopPlayerStatusGUI implements Graphics {
     private final ICoopPlayer player;
     private final boolean flipped;
 
+    /**
+     * Constructor to initialize the GUI with a given player and orientation.
+     *
+     * @param player  the player whose status is to be displayed.
+     * @param flipped indicates whether the display should be horizontally flipped.
+     */
     public ICoopPlayerStatusGUI(ICoopPlayer player, boolean flipped) {
         this.player = player;
         this.flipped = flipped;
     }
 
+    /**
+     * Draws the player's status on the canvas.
+     *
+     * @param canvas the canvas on which to draw the player's status.
+     */
     @Override
     public void draw(Canvas canvas) {
         // Compute width, height and anchor

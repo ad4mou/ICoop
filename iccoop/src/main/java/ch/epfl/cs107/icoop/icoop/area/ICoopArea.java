@@ -22,11 +22,21 @@ public abstract class ICoopArea extends Area {
     private List<ICoopActor> actors = new ArrayList<>();
     private boolean isCreated = false;
 
+    /**
+     * Adds a cooperative actor to the list of actors in this area.
+     *
+     * @param actor the actor to add. Non-null.
+     */
     public void addActor(ICoopActor actor) {actors.add(actor);}
 
+    /**
+     * Clears the list of actors in this area.
+     */
     public void resetActors(){actors.clear();}
     /**
-     * Area specific callback to initialise the instance
+     * Initializes the area by setting up background, foreground,
+     * and adding actors to the area.
+     * This method is called as part of the area's creation process.
      */
     protected void createArea(){
         registerActor(new Background(this));
@@ -37,11 +47,20 @@ public abstract class ICoopArea extends Area {
         }
     }
 
+    /**
+     * Checks if the area has been successfully created.
+     *
+     * @return true if the area is created, false otherwise.
+     */
     public boolean isCreated() {return isCreated;}
 
     /**
-     * @param element: True if for Blue Player and False for Red Player
-     * @return the spawn position of the player
+     * Retrieves the spawn position for a player.
+     * This method must be implemented by subclasses to specify the
+     * spawn positions for players (e.g., blue or red).
+     *
+     * @param element true for the blue player, false for the red player.
+     * @return the discrete coordinates representing the player's spawn position.
      */
     public abstract DiscreteCoordinates getPlayerSpawnPosition(boolean element);
 
@@ -73,11 +92,25 @@ public abstract class ICoopArea extends Area {
         return cameraScaleFactor;
     }
 
+    /**
+     * Returns the maximum of two float values.
+     *
+     * @param a the first value.
+     * @param b the second value.
+     * @return the greater of the two values.
+     */
     public float max (float a, float b) {
         if (a < b) return b;
         else return a;
     }
 
+    /**
+     * Dynamically adjusts the camera's scale factor based on the positions of two players.
+     * Ensures the camera adapts to the distance between players while maintaining a minimum scale.
+     *
+     * @param positionPlayerA the position of player A.
+     * @param positionPlayerB the position of player B.
+     */
     public void  setCameraScaleFactor(ICoopPlayer positionPlayerA, ICoopPlayer positionPlayerB) {
         Vector p1=positionPlayerA.getPosition();
         Vector p2=positionPlayerB.getPosition();
@@ -85,10 +118,21 @@ public abstract class ICoopArea extends Area {
         cameraScaleFactor = c;
     }
 
+    /**
+     * Indicates whether the view should remain centered on the area.
+     *
+     * @return true if the view is centered, false otherwise.
+     */
     @Override
     public boolean isViewCentered () { return true ; }
 
 
+    /**
+     * Retrieves a diamond present in the area, if available.
+     * This method can be overridden by subclasses to return specific objects.
+     *
+     * @return an instance of {@link Diamond}, or null if none exists.
+     */
     public Diamond getDiamond() {return null;}
 
 }
