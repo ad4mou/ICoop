@@ -50,7 +50,8 @@ public class BombFoe extends Foe{
      * @param coordinates the initial position of the BombFoe in the area
      */
     public BombFoe (Area owner, DiscreteCoordinates coordinates){
-        super(owner, DOWN, coordinates, 2, Damage.PHYSICAL, Damage.FIRE);
+        //We made it so that the BombFoe resists Water Damage too because it would be too easy otherwise
+        super(owner, DOWN, coordinates, 2, Damage.PHYSICAL);
         state = State.Idle;
         setAnimation(new OrientedAnimation("icoop/bombFoe", ANIMATION_DURATION / 3, this, anchor,
                 orders, 4, 2, 2, 32, 32, true));

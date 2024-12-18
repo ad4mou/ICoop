@@ -10,8 +10,9 @@ import ch.epfl.cs107.play.math.Vector;
  *	Author:      Adam
  */
 public class Sanctum extends ICoopArea {
-    private DialogHandler ICoop;
-    private  Diamond diamond;
+    private final DialogHandler ICoop;
+    private Boss boss;
+
 
     public Sanctum(DialogHandler ICoop) {
         super();
@@ -40,18 +41,17 @@ public class Sanctum extends ICoopArea {
         else return new DiscreteCoordinates(8, 1);
     }
     @Override
-    public Diamond getDiamonds(){return diamond;}
+    public Diamond getDiamond(){return boss.getDiamond();}
     /**
      * Creates all the Actors for this Area
      */
     private void createObjects() {
-        addActor(new Boss(this, new DiscreteCoordinates(7,10), ICoop));
+        boss = new Boss(this, new DiscreteCoordinates(7,10), ICoop);
+        addActor(boss);
 
         addActor(new HellSkull(this, Orientation.DOWN, new DiscreteCoordinates(0,13)));
         addActor(new HellSkull(this, Orientation.DOWN, new DiscreteCoordinates(15,13)));
-        //Maybe add them boss is at half
-        //addActor(new HellSkull(this, Orientation.RIGHT, new DiscreteCoordinates(0,2)));
-        //addActor(new HellSkull(this, Orientation.DOWN, new DiscreteCoordinates(0,2)));
+
         for(int i = 0; i < 13; i+=2){
             addActor(new Heart(this, new DiscreteCoordinates(1+i, 14)));
         }

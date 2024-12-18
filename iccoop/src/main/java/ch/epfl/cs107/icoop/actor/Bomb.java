@@ -227,6 +227,11 @@ public class Bomb extends ICoopCollectable implements Interactor {
             }
         }
 
+        @Override
+        public void interactWith(Foe other, boolean isCellInteraction){
+            if (other instanceof Boss) other.takeDamage(Damage.PHYSICAL, 4);
+        }
+
     }
 
     /**

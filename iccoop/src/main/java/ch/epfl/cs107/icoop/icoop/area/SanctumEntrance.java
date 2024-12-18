@@ -36,8 +36,8 @@ public class SanctumEntrance extends ICoopArea implements Logic {
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
-        if (element) return new DiscreteCoordinates(9, 1);
-        else return new DiscreteCoordinates(10, 1);
+        if (element) return new DiscreteCoordinates(9, 10);
+        else return new DiscreteCoordinates(10, 10);
     }
 
     public static void chestDialog() {

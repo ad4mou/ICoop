@@ -4,6 +4,7 @@ import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
@@ -28,7 +29,6 @@ public class Boss extends Foe{
     private OrientedAnimation currentAnimation;
     private OrientedAnimation[] animations = new OrientedAnimation[2];
     private static final int MAX_INACTION = 24;
-    private int inactionTimer;
     private BossInteractionHandler handler = new BossInteractionHandler();
     public static final int ANIMATION_DURATION = 8;
     private static final int SPELL_ANIMATION_DURATION = 2;
@@ -40,6 +40,7 @@ public class Boss extends Foe{
     private State state;
     private DialogHandler ICoop;
     private int regencount;
+    private Diamond diamond;
 
     /**
      * Defines the states of the Boss entity.
@@ -265,8 +266,18 @@ public class Boss extends Foe{
         }
     }
 
+    public Diamond getDiamond() {return diamond;}
+
     @Override
     protected void dropDiamond() {
-        (new Diamond(getOwnerArea(), getCurrentMainCellCoordinates(), ICoop)).enterArea(getOwnerArea(),getCurrentMainCellCoordinates());
+        diamond = new Diamond(getOwnerArea(), getCurrentMainCellCoordinates(), ICoop);
+        diamond.enterArea(getOwnerArea(),getCurrentMainCellCoordinates());
     }
+
+    @Override
+    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
+        if (v==null);
+        else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction );
+    }
+
 }

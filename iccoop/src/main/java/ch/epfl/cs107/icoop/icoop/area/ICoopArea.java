@@ -54,6 +54,7 @@ public abstract class ICoopArea extends Area {
     @Override
     public boolean begin(Window window, FileSystem fileSystem) {
         if (super.begin(window, fileSystem)) {
+            resetActors();
             ICoopBehavior b = new ICoopBehavior(window, getTitle());
             setBehavior(b);
             b.createObstacles(this);
@@ -88,7 +89,7 @@ public abstract class ICoopArea extends Area {
     public boolean isViewCentered () { return true ; }
 
 
-    public Diamond getDiamonds() {return null;}
+    public Diamond getDiamond() {return null;}
 
 }
 
