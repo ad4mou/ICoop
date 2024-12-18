@@ -144,7 +144,7 @@ public class Spawn extends ICoopArea implements Logic {
         addActor(mainDoor);
 
         DiscreteCoordinates[] arrivalCoordinates3 = {new DiscreteCoordinates(10,1),new DiscreteCoordinates(9,1)};
-        addActor(new Door("SanctumEntrance", this, arrivalCoordinates3,this, new DiscreteCoordinates(6,11) ));
+        addActor(new Door("SanctumEntrance", Logic.TRUE, arrivalCoordinates3,this, new DiscreteCoordinates(6,11) ));
 
 
         addActor(new Bomb(this, new DiscreteCoordinates(11,10)));

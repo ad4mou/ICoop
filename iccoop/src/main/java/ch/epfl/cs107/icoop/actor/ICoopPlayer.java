@@ -641,6 +641,8 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
 
 
+    public void leaveArea() { getOwnerArea().unregisterActor(this);}
+
 
     /**
      * Determines whether the player wishes to interact with the environment
