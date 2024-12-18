@@ -19,6 +19,7 @@ Le programme principal Ã  lancer est `ch.epfl.cs107.Play`
 - Changer d'équipement: ROUGE : **Q**, BLEU : **U**
 - Réinitialiser l'aire: **T**
 - Réinitialiser le jeu: **R**
+- Pause : **Escap**
 
 ##  Solution
 
