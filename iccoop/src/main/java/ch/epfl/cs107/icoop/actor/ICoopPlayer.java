@@ -35,7 +35,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
  */
  
 public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
-    private final static int MOVE_DURATION = 7; //To put back to normal, put 8.
+    private final static int MOVE_DURATION = 6; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
     private String prefix;
@@ -187,13 +187,13 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 }
                 break;
             case "Fire Staff":
-                if (state == State.Idle ) {
+                if (possess(ICoopItem.FIRE_STAFF) && state == State.Idle)  {
                     currentAnimation = animations[3];
                     state = State.StaffAttacking;
                 }
                 break;
             case "Water Staff":
-                if (state == State.Idle) {
+                if (possess(ICoopItem.WATER_STAFF) && state == State.Idle) {
                     currentAnimation = animations[2];
                     state = State.StaffAttacking;
                 }
