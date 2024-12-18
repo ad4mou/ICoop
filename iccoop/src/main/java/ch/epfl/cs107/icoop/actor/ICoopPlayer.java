@@ -33,7 +33,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
-public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
+public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder, Unstoppable {
     private final static int MOVE_DURATION = 8; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
@@ -448,6 +448,12 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     }
 
     private class ICoopPlayerInteractionHandler implements ICoopInteractionVisitor {
+        /**
+         * Interacts with a Door object. If the door is "on", it updates the state to indicate a change of area.
+         *
+         * @param other The Door object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Door other, boolean isCellInteraction) {
             if (other.isOn()) {
@@ -456,6 +462,13 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             }
 
         }
+        /**
+         * Interacts with a Bomb object. If not a cell interaction, it activates the bomb if immunity is not active.
+         * If it is a cell interaction, it adds the bomb to the inventory if possible and collects the bomb.
+         *
+         * @param other The Bomb object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Bomb other, boolean isCellInteraction) {
             if (!isCellInteraction) {
@@ -468,6 +481,13 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
             }
         }
+        /**
+         * Interacts with a Staff object. If the staff element matches the player's element, it adds the staff to
+         * the inventory and collects it. It also stores the appropriate staff type in the inventory (Water or Fire).
+         *
+         * @param other The Staff object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Staff other, boolean isCellInteraction) {
             if (other.element() == element()) {
@@ -478,6 +498,13 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             }
         }
 
+        /**
+         * Interacts with an Orb object. If the orb element matches the player's element, it adds the orb to the inventory
+         * and sets a dialog based on the element type (Water or Fire).
+         *
+         * @param other The Orb object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith( Orb other, boolean isCellInteraction){
             if (other.element() == element()) {
@@ -489,22 +516,47 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             }
         }
 
+        /**
+         * Interacts with a Key object. If the player's element matches the key's element, the key is collected.
+         *
+         * @param other The Key object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Key other, boolean isCellInteraction) {
             if (element == other.element()) other.collect();
         }
+        /**
+         * Interacts with a Heart object. Collects the heart and increases the player's health by 1.
+         *
+         * @param other The Heart object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Heart other, boolean isCellInteraction){
             other.collect();
             health.increase(1);
         }
 
+        /**
+         * Interacts with a PressurePlate object. Activates the pressure plate.
+         *
+         * @param other The PressurePlate object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith( PressurePlate other, boolean isCellInteraction){
             other.activate();
         }
 
 
+        /**
+         * Interacts with a Foe object. If the player is in a SwordAttacking state, the foe takes damage.
+         * Additionally, if the foe is a Boss, the boss shoots a flame in the opposite direction of the player's orientation.
+         *
+         * @param other The Foe object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Foe other, boolean isCellInteraction){
             if (state == State.SwordAttacking) {
@@ -513,12 +565,25 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             }
         }
 
+        /**
+         * Interacts with a MainDoor object. Launches a dialog and starts the door's cooldown.
+         *
+         * @param other The MainDoor object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith( MainDoor other, boolean isCellInteraction){
             other.launchDialog();
             other.startCoolDown();
         }
 
+        /**
+         * Interacts with a Chest object. Opens the chest and collects any items inside. Each item is collected by the player
+         * and added to their inventory.
+         *
+         * @param other The Chest object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Chest other, boolean isCellInteraction) {
             other.open();
@@ -528,6 +593,13 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
             }
         }
+
+        /**
+         * Interacts with a Diamond object. Publishes and collects the diamond.
+         *
+         * @param other The Diamond object being interacted with.
+         * @param isCellInteraction Boolean flag indicating if the interaction is through the cell or not.
+         */
         @Override
         public void interactWith(Diamond other, boolean isCellInteraction) {
             other.publish();
@@ -551,6 +623,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     public boolean changeArea() {
         if (changeArea){
             changeArea = false;
+            resetMotion();
             return true;
         }
         else return false;
