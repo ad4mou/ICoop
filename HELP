@@ -17,6 +17,7 @@ Le programme principal Ã  lancer est `ch.epfl.cs107.Play`
 - Déplacer les personnages : ROUGE : **WASD**  / BLEU de manière analogue **IJKL**
 - Attaquer/Utiliser n'importe quel item = ROUGE : **E**,  BLEU : **O**
 - Changer d'équipement: ROUGE : **Q**, BLEU : **U**
+- Mettre le jeu en pause: **ESC**
 - Réinitialiser l'aire: **T**
 - Réinitialiser le jeu: **R**
 
