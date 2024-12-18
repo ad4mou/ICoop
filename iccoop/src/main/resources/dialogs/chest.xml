@@ -1,0 +1,7 @@
+<strings id="chest">
+    <string name="game_name">Vous avez obtenu les objets suivants ->  1  Baton élémentaire,  5 bombes et  3 orbes.</string>
+    <string name="game_name"> Si vous parvenez à vaincre le Lord et à récupérer son précieux diamant magique... </string>
+    <string name="game_name"> Vous deviendrez des héros! </string>
+    <string name="game_name">Mais attention, le Lord est très puissant, et presque immortel!    </string>
+    <string name="game_name">Bonne Chance!</string>
+</strings>

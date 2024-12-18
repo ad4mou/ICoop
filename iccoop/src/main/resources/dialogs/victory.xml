@@ -1,4 +1,8 @@
 <strings id="welcome">
     <string name="game_name">Félicitations ! Vous vous êtes échappés du piège de la Reine.</string>
-    <string name="game_name">À vous d'améliorer le jeu à votre convenance.</string>
+    <string name="game_name">Mais le Lord n'est pas content...</string>
+    <string name="game_name">C'est maintenant l'heure du combat final.</string>
+    <string name="game_name">Avant d'entrer dans son chateau, allez fouiller les coffres si  vous tenez à la vie.</string>
+    <string name="game_name">Et n'oubliez surtout pas</string>
+    <string name="game_name">entraidez-vous!</string>
 </strings>

@@ -104,7 +104,6 @@ public class Maze extends ICoopArea implements Logic{
 
         addActor(new Rock(this, new DiscreteCoordinates(16,6)));
         addActor(new Rock(this, new DiscreteCoordinates(16,7)));
-
     }
 
 

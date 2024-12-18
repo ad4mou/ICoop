@@ -35,6 +35,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
 
 
+
     /**
      * Add all the ICoop areas
      */
@@ -47,7 +48,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
         addArea(orbway);
         addArea(maze);
         addArea(arena );
-        addArea(new SanctumEntrance());
+        addArea(new SanctumEntrance(this));
         addArea(new Sanctum(this));
     }
 
@@ -90,7 +91,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
                  dialog = null;
              }
          } else {
-             //Spawn.beginningDialog();
+             Spawn.beginningDialog();
 
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) resetGame();
              if (keyboard.get(KeyBindings.RESET_AREA).isDown()){
@@ -119,6 +120,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
              }
              Diamond diamond = ((ICoopArea) getCurrentArea()).getDiamonds();
              if (diamond!=null && diamond.isCollected()) gameEnd();
+
+             if ((getCurrentArea() instanceof SanctumEntrance)&&(((SanctumEntrance) getCurrentArea()).isOn())) SanctumEntrance.chestDialog();
 
 
              centerCamera(cOM);
@@ -153,7 +156,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("Sanctum", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Spawn", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
@@ -181,6 +184,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
         ICoopArea currentArea= (ICoopArea) setCurrentArea(areaKey, false);
         player.enterArea(currentArea, playerSpawnPosition);
         player2.enterArea(currentArea, player2SpawnPosition);
+        if (areaKey.equals("Arena")) publish("life_for_life");
     }
 
 
@@ -205,7 +209,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
      */
     public void resetArea() {
         ICoopArea area = (ICoopArea) getCurrentArea();
-
         area.resetActors();
         area.begin(getWindow(), getFileSystem());
 

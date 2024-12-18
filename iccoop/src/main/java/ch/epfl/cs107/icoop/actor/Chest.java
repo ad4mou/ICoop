@@ -11,12 +11,13 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.RegionOfInterest;
 import ch.epfl.cs107.play.math.Vector;
+import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Chest extends ICoopEntity implements Interactable {
+public class Chest extends ICoopEntity implements Interactable, Logic {
 
     private boolean isOpen = false;
     private Animation animation;
@@ -41,6 +42,8 @@ public class Chest extends ICoopEntity implements Interactable {
         this(other.getOwnerArea(), other.getCurrentMainCellCoordinates(), other.getItems().toArray(new ICoopCollectable[0]));
     }
 
+    public boolean isOn() {return isOpen;}
+    public boolean isOff() {return !isOpen;}
     /**
      * Updates the chest's state, including the animation based on its open/closed status.
      *

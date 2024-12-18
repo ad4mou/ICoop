@@ -45,7 +45,7 @@ public abstract class Projectile extends MoveableICoopEntity implements Unstoppa
      */
     @Override
     public void update(float deltaTime) {
-        if (distanceLeft <= 0) {
+        if ((distanceLeft <= 0)|| (!getOwnerArea().canEnterAreaCells(this,List.of(getCurrentMainCellCoordinates().jump(getOrientation().toVector()))))) {
             leaveArea();
         }
         else {

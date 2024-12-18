@@ -201,7 +201,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 }
                 break;
             case "Fire Orb":
-                if (inventory.removePocketItem(ICoopItem.FIRE_ORB, 1)){
+                if (!hasOrb && (inventory.removePocketItem(ICoopItem.FIRE_ORB, 1))){
                     setInvulnerable(FIRE, 240); // the duration is equivalent to 10 seconds
                     orbDuration = 240;
                     hasOrb = true;
@@ -209,7 +209,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 }
                 break;
             case "Water Orb":
-                if (inventory.removePocketItem(ICoopItem.WATER_ORB, 1)){
+                if (!hasOrb && (inventory.removePocketItem(ICoopItem.WATER_ORB, 1))){
                     setInvulnerable(WATER, 240);
                     orbDuration = 240;
                     hasOrb = true;

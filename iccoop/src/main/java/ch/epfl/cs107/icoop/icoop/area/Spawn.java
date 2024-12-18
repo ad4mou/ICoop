@@ -107,8 +107,6 @@ public class Spawn extends ICoopArea implements Logic {
         addActor(new Bomb(this, new DiscreteCoordinates(11,10)));
         addActor(new Rock(this, new DiscreteCoordinates(10,10)));
 
-        addActor(new Chest(this, new DiscreteCoordinates(13, 10),new Bomb(this, new DiscreteCoordinates(5, 5))));
-
 
     }
 
