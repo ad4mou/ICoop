@@ -88,11 +88,12 @@ public final class ICoop extends AreaGame implements DialogHandler{
              if (dialog.isCompleted()) {
                  dialog = null;
              }
+
          } else {
              Spawn.beginningDialog();
 
-             if (keyboard.get(KeyBindings.RESET_GAME).isDown()) resetGame();
-             if (keyboard.get(KeyBindings.RESET_AREA).isDown()) resetArea();
+             if (keyboard.get(KeyBindings.RESET_GAME).isPressed()) resetGame();
+             if (keyboard.get(KeyBindings.RESET_AREA).isPressed()) resetArea();
 
 
              if (player.isDead()) { resetArea();}
