@@ -205,10 +205,18 @@ public final class ICoop extends AreaGame implements DialogHandler{
     public void resetArea() {
         ICoopArea area = (ICoopArea) getCurrentArea();
         area.begin(getWindow(), getFileSystem());
-        player.enterArea(area, area.getPlayerSpawnPosition(false));
-        player.setInventory(p1);
 
+        //Dying in Sanctum makes us Respawn in SanctumEntrance and we lose all our picked up items
+        if (area instanceof Sanctum) {
+            area = (ICoopArea)setCurrentArea("SanctumEntrance", true);
+            p1 = player.getStartInventory().clone();
+            p2 = player2.getStartInventory().clone();
+        }
+
+        player.enterArea(area, area.getPlayerSpawnPosition(false));
         player2.enterArea(area, area.getPlayerSpawnPosition(true));
+
+        player.setInventory(p1);
         player2.setInventory(p2);
 
         player.resetOrientation();
@@ -216,15 +224,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
         player.resetHealth();
         player2.resetHealth();
-
-        centerCamera(cOM);
-
-        if (area instanceof Sanctum){
-            changeArea("SanctumEntrance", new DiscreteCoordinates(9,8),new DiscreteCoordinates(10,8));
-            resetArea();
-        }
-
-
 
     }
 
