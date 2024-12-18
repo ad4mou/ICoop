@@ -1,13 +1,56 @@
-## ARCHITECTURE DE BASE
-l'architecture de base reste inchange
+##ARCHITECTURE DE BASE
 
-## Classe et Interface importante
-AREA --> CLasses pour chque aire qui herite de ICoopArea
-HANDLER --> Classes pour gerer les intercations entre les cterus, L'inventaire des joueurs, les differnts Item possivle dans les inventaire (ENUM)
-ACTOR --> Classes pour chaque acteur :
-    ICooplayer gere les 2 joeurs principaux
-    Puis nous avons des classes pour tous les objets ( Heart, Explosif ...)
-    Classes pour les enmies qui herite tous de Foe une classe abstraite
-    Classe  porjectile qui gere les porjetiles utilsie par les HellSkull et les batons
-    Interface unstoppable piour les objets qui peuvent voler.
-    Tout les objets qui depndent des elements yel que les mur qui bloc le joeur bleu mais pas le rouge qui decoule d une interface.
+L’architecture de base reste inchangée.
+
+##Classe et Interface importante
+
+AREA --> Classes pour chaque aire qui hérite de ICoopArea.
+HANDLER --> Classes pour gérer les interactions entre les acteurs, l’inventaire des joueurs, les différents items possibles dans les inventaires (ENUM).
+ACTOR--> Classes pour chaque acteur :
+    Ball : Classe pour les balles envoyées par les Staff.
+    Bomb : Classe pour les explosifs.
+    BombFoe : Classe pour les artificiers.
+    Boss : La classe pour notre boss final.
+    CenterOfMass : La classe pour déterminer le centre de masse des deux personnages à tout instant.
+    Chest : Classe pour les coffres qui permettent au joueur de récupérer un certain nombre d’éléments.
+    Diamond : Classe pour l’objet que l’on récupère à la fin du jeu, qui permet au joueur de gagner et de quitter le jeu.
+    Door : Classe pour les portes de passage entre les différentes aires.
+    Fire : Classe pour le projectile de feu jeté par les HellSkulls.
+    FireWall : Classe pour les murs de feu qui bloquent le personnage bleu et infligent des dégâts au personnage rouge.
+    Health : Classe pour contrôler l’aspect des HP des acteurs.
+    Heart : Classe qui permet de créer un item cœur qui redonne un PV à un joueur.
+    HellSkull : Classe pour les ennemis qui lancent des projectiles de feu.
+    ICoopPlayer : Classe qui définit les deux personnages principaux.
+    Key : Classe pour définir les deux clés d’Arena.
+    MainDoor : Sous-classe de Door pour la porte qui mène du jeu de base aux aires extra.
+    Obstacle : Classe qui définit les obstacles.
+    Orb : Classe qui définit les orbes qui protègent chaque joueur de son type de dégât.
+    PressurePlate : Classe pour les pressure plates qui permettent aux joueurs de s’aider.
+    Rock : Classe qui définit les rochers.
+    Staff : Classe qui définit les staffs des deux joueurs.
+    Teleporter : Classe qui définit le téléporteur d’Arena à Spawn qui s’active avec les clés.
+    WaterWall : Classe pour les murs d’eau.
+
+Le tout est construit de manière orientée objet avec une hiérarchie :
+
+Interfaces
+
+    ElementalEntity : Pour tout élément qui est élémental, c’est-à-dire qui dépend du feu ou de l’eau.
+    ICoopActor : Interface qui définit les acteurs de ICoop.
+    Unstoppable : Interface qui permet à ceux qui l’implémentent de voler.
+
+Classes
+
+    ElementalItem : Superclasse qui regroupe les aspects communs des items élémentaux.
+    Foe : Superclasse pour tous les ennemis.
+    ICoopCollectable : Superclasse de tous les collectables.
+    ICoopEntity : Superclasse pour toutes les entités dans ICoop.
+    MovableICoopEntity : Superclasse pour toutes les ICoopEntity, mais cette fois celles qui se déplacent.
+    Projectile : Superclasse qui définit les projectiles.
+
+Extensions
+
+    Le bouton pause avec la touche Escape.
+    Les orbes se comportent légèrement différemment : elles peuvent être récupérées dans l’inventaire pour donner une immunité à un moment donné, pour une durée de dix secondes au lieu de la durée longue dès qu’elles sont ramassées.
+    Les coffres permettent de stocker des items voulus pour que les ICoop players puissent les récupérer. Cela est utile pour la préparation à l’aire finale.
+    Deux aires supplémentaires : Sanctum et SanctumEntry. SanctumEntry permet de s’équiper pour entrer dans Sanctum, où l’on affronte un boss final qui fait apparaître des BombFoes et des HellSkulls à certains moments. Lorsqu’on le bat, on atteint la fin du jeu (endgame).

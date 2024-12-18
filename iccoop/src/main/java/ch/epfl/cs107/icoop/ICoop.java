@@ -76,49 +76,49 @@ public final class ICoop extends AreaGame implements DialogHandler{
     /**
      * @param deltaTime: elapsed time since last update, in seconds, non-negative
      */
-     @Override
-     public void update(float deltaTime) {
-         Keyboard keyboard = getCurrentArea().getKeyboard();
-         if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
-         if (dialog != null) {
-             getCurrentArea().draw(getWindow());
-             dialog.draw(getWindow());
-             if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
+    @Override
+    public void update(float deltaTime) {
+        Keyboard keyboard = getCurrentArea().getKeyboard();
+        if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
+        if (dialog != null) {
+            getCurrentArea().draw(getWindow());
+            dialog.draw(getWindow());
+            if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
 
-             if (dialog.isCompleted()) {
-                 dialog = null;
-             }
+            if (dialog.isCompleted()) {
+                dialog = null;
+            }
 
-         } else {
-             Spawn.beginningDialog();
+        } else {
+            Spawn.beginningDialog();
 
-             if (keyboard.get(KeyBindings.RESET_GAME).isPressed()) resetGame();
-             if (keyboard.get(KeyBindings.RESET_AREA).isPressed()) resetArea();
-
-
-             if (player.isDead()) { resetArea();}
-             if (player2.isDead()) {resetArea();}
+            if (keyboard.get(KeyBindings.RESET_GAME).isPressed()) resetGame();
+            if (keyboard.get(KeyBindings.RESET_AREA).isPressed()) resetArea();
 
 
-             Door passingDoor;
-             if (player.changeArea()) {
-                 passingDoor = player.getPassingDoor();
-                 changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
-             } else if (player2.changeArea()) {
-                 passingDoor = player2.getPassingDoor();
-                 changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
-             }
-             Diamond diamond = ((ICoopArea) getCurrentArea()).getDiamond();
-             if (diamond!=null && diamond.isCollected()) gameEnd();
-
-             if ((getCurrentArea() instanceof SanctumEntrance)&&(((SanctumEntrance) getCurrentArea()).isOn())) SanctumEntrance.chestDialog();
+            if (player.isDead()) { resetArea();}
+            if (player2.isDead()) {resetArea();}
 
 
-             centerCamera(cOM);
-             ((ICoopArea) getCurrentArea()).setCameraScaleFactor(player, player2);
-             super.update(deltaTime);
-             end();
-         }
+            Door passingDoor;
+            if (player.changeArea()) {
+                passingDoor = player.getPassingDoor();
+                changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+            } else if (player2.changeArea()) {
+                passingDoor = player2.getPassingDoor();
+                changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+            }
+            Diamond diamond = ((ICoopArea) getCurrentArea()).getDiamond();
+            if (diamond!=null && diamond.isCollected()) gameEnd();
+
+            if ((getCurrentArea() instanceof SanctumEntrance)&&(((SanctumEntrance) getCurrentArea()).isOn())) SanctumEntrance.chestDialog();
+
+
+            centerCamera(cOM);
+            ((ICoopArea) getCurrentArea()).setCameraScaleFactor(player, player2);
+            super.update(deltaTime);
+            end();
+        }
     }
     /**
      * Ends the game.
@@ -189,7 +189,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      */
 
     public void centerCamera(Actor CenterOfMass) {
-         getCurrentArea().setViewCandidate(CenterOfMass);
+        getCurrentArea().setViewCandidate(CenterOfMass);
     }
 
     /**
