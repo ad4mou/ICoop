@@ -182,12 +182,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                     if (getOwnerArea().canEnterAreaCells(explosive, List.of(getCellInFront()))) {
                         explosive.enterArea(getOwnerArea(), getCellInFront());
                     }
-                    else {
-                        System.out.println("Impossible de placer un explosif ici !");
-                        inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);
-                    }
-                } else {
-                    System.out.println("Plus de munitions.");
+                    else {inventory.addPocketItem(ICoopItem.EXPLOSIVE, 1);}
                 }
                 break;
             case "Fire Staff":
