@@ -34,7 +34,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
  * A ICoopPlayer is a player for the ICoop game.
  */
 public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
-    private final static int MOVE_DURATION = 3; //To put back to normal, put 8.
+    private final static int MOVE_DURATION = 8; //To put back to normal, put 8.
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
     private String prefix;
@@ -67,6 +67,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     private final static int ITEM_ANIMATION_DURATION =2;
     private boolean hasOrb = false;
     private int orbDuration;
+    private final ICoopInventory startInventory;
 
 
 
@@ -108,6 +109,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         currentItem = itemOrder[0];
         state = State.Idle;
         currentAnimation = animations[0];
+        startInventory = inventory.clone();
 
 
     }
@@ -584,16 +586,16 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         Keyboard keyboard = getOwnerArea().getKeyboard();
         return keyboard.get(keys.useItem()).isDown();
     }
-/*
+
     public ICoopInventory getInventory(){
-        ICoopInventory inventory2 = new ICoopInventory(inventory);
-        return inventory2;
+        return inventory;
     }
 
-    public void enterArea(Area area, DiscreteCoordinates position, ICoopInventory inventory){
-        super.enterArea(area, position);
-        this.inventory = inventory;
-    }*/
+    public void setInventory(ICoopInventory inventory){ this.inventory = inventory.clone();}
+
+    public ICoopInventory getStartInventory(){return startInventory;}
+
+
 
 
 

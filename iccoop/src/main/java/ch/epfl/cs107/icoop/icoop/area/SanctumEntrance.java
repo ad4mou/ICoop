@@ -66,9 +66,6 @@ public class SanctumEntrance extends ICoopArea implements Logic {
         DiscreteCoordinates[] arrivalCoordinates = {new DiscreteCoordinates(7,1),new DiscreteCoordinates(8,1)};
         addActor(new Door("Sanctum", Logic.TRUE, arrivalCoordinates, this, new DiscreteCoordinates(9,15),
                 new DiscreteCoordinates(10,15),new DiscreteCoordinates(11,15), new DiscreteCoordinates(8,15)));
-        DiscreteCoordinates[] arrivalCoordinates2 = {new DiscreteCoordinates(6,9),new DiscreteCoordinates(7,9)};
-        addActor(new Door("Spawn", Logic.TRUE, arrivalCoordinates2, this, new DiscreteCoordinates(9,0),
-                new DiscreteCoordinates(10,0),new DiscreteCoordinates(11,0), new DiscreteCoordinates(8,0)));
 
         //contains 5 Bombs, 1 staff, 3 orbs
         chests[0] = new Chest(this, new DiscreteCoordinates(5, 15),

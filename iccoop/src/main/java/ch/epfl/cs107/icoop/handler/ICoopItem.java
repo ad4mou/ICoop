@@ -38,6 +38,13 @@ public enum ICoopItem implements InventoryItem {
         return spriteName;
     }
 
+    public ICoopItem getItem(String name){
+        for (ICoopItem item : ICoopItem.values()) {
+            if (item.getName().equals(name)) return item;
+        }
+        return null;
+    }
+
 
 
 }
