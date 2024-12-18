@@ -1,73 +1,58 @@
-Reste a Faire :
- le reset de l'inventaire
-
-
-
-Plan pour le reste des extensions :
-Coffre dans l'aire SanctumEntrance qui remplit tout l'inventaire au max (un coffre par player) avec un dialogue qui l'explique.
-Puis maybe un levier pour ouvrir la porte de Sanctum
-Ensuite dans Sanctum juste le Boss avec quelques HellSkulls Postés protégés par des murs et obstacles
-le Boss peut faire spawn des BombFoes qui nous rush.
-
-Une fois mort, le Boss Drop un diamant qui s'il est ramassé termine le jeu.
-
-Il faudra aussi penser à étoffer les dialogues et en rajouter d'autre   ( genre pour le Chest par ex) ou pour la rencontre
-avec le Boss
-
-Ensuite faut faire en sorte qu'on puisse stocker les Orb et les utiliser quand on veut
-Enfin faut gérer le Pb des Behaviors de Sanctum et SanctumEntrance qui sont pas cohérents avec l'image.
-
-Idée : la méta c'est que le RED aille au corps a corps avec le Boss car son baton ne sert pas(Boss est invulnérable a Feu) et que
-le BLUE reste dans le back et attaque a distance avec son baton.
-Idée: faire en sorte que la mort face au boss dans Sanctum fasse respawn dans SanctumEntrance pour qu'on puisse reprendre du stuff
-
-
-
-
-
-
 # Description du jeu
 
 
 ## ICoop
 
-Jeu inspiré du jeu Fireboy and Watergirl (https://en.wikipedia.org/wiki/Fireboy_and_Watergirl) et plus
-généralement du genre de jeu de Coopération.
+Jeu inspiré du jeu Fireboy and Watergirl (https://en.wikipedia.org/wiki/Fireboy_and_Watergirl) et plus généralement du genre de jeu de Coopération.
 
 ## But du jeu
-Le but du jeu est premièrement d'ouvrir la porte du Manoir. Pour ce faire, il faut récupérer
-les orbes de OrbWay, les batons dans l'aire Maze et les clés de l'arène.
-Une fois la porte ouverte, le but est d'aller dans la salle du Boss et de le vaincre pour récupérer
-le diamant.
+Le but du jeu est premièrement d'ouvrir la porte du Manoir. Pour ce faire, il faut récupérer les orbes de OrbWay, les batons dans l'aire Maze et les clés de l'arène.
+Une fois la porte ouverte, le but est d'aller dans la salle du Boss et de le vaincre pour récupérer le diamant.
 
 ## Lancement du jeu
 
 Le programme principal Ã  lancer est `ch.epfl.cs107.Play`
 
 ## Contrôles
-- Déplacer les personnages : ROUGE : **WASD**  BLEU de manière analogue **IJKL**
+- Déplacer les personnages : ROUGE : **WASD**  / BLEU de manière analogue **IJKL**
 - Attaquer/Utiliser n'importe quel item = ROUGE : **E**,  BLEU : **O**
 - Changer d'équipement: ROUGE : **Q**, BLEU : **U**
-- Réinitialiser le jeu: **R**
 - Réinitialiser l'aire: **T**
+- Réinitialiser le jeu: **R**
 
 ##  Solution
 
 le Jeu contient 6 Aires Ayant chacune leurs enjeux.
 
-1.Aire Spawn:
-    C'est dans cette aire que démarre le jeu, on peut s'y entrainer, apprendre à utiliser l'épée et
-les explosif. Il faut ensuite aller en haut à droite pour accéder à l'aire OrbWay afin de récupérer
-les Orbes
+1.Aire Spawn :
+C'est dans cette aire que démarre le jeu, on peut s'y entrainer, apprendre à utiliser l'épée et les explosif.
+Il faut ensuite aller en haut à droite pour accéder à l'aire OrbWay afin de récupérer les Orbes.
 
-2.Aire OrbWay:
-    Dans cette aire, l'objectif est de récupérer les Orbes qui permettent de résister aux dégats
-liés à l'élément du personnage( dégâts de feu pour le ROUGE, dégâts d'eau pour le BLEU)
+2.Aire OrbWay :
+Dans cette aire, l'objectif est de récupérer les Orbes qui permettent de résister aux dégâts liés à l'élément du personnage( dégâts de feu pour le ROUGE, dégâts d'eau pour le BLEU).
+Il y a des cette aires des coeurs qui, lorsqu'on leur marche dessus, nous font gagner un point de vie.
+Il y a aussi des murs élémentaires qui font des dégâts au joueur du même élément et bloque le joueur de l'élément opposé.
+Des plaques de pression permettent de désactiver les murs lorsqu'on leur marche dessus. On peut aussi exploser un mur avec une bombe
+On peut revenir dans l'aire Spawn en rebroussant chemin.
 
-des l'entre dans l aire monter en haut a droite pour renter dans l aire Orbway.
-Dams l air orbway il faut traviller en equipe avec les pressures plates pour acceder aux Orb de protectuin sans prednre de degat.Puis ressbrousser chemin.
-De retour dans le spawn allait vers la porte du bas. Une fois dans l aire Maze, il faut que chanque joeur passe par sa couleur en prenant des degats
-ou en exploant une bome. Puis le joueur rouge permet au bleu d avancer grace aux pressures plates. Le joueru bleu quant a lui passe en courant a pleine vitesse
-les HellSkull et reprend des coeurs en bas. Puis ils passent ensemble battre les Bomb foe avec leurs epees. Une fois fait, ils continuent vers le bas recuperer leurs batons ce qui est essentiel.
-Puis ils prennet le chemin en bas a droite et arriive dans l'arene. Dans l'arene, chque joeur recupere sa cle en cassant les rochers avec les batons.
-Pusi ils se feront teleporter et pourront aller au manoir gagner.
+3.Aire Maze :
+On accède à cette aire par le chemin en bas de Spawn. L'objectif est de récupérer les bâtons élémentaires et d'accéder à l'aire Arena dont l'entrée est tout au bout du chemin, derrière des rochers.
+Il y a des ennemis dans cette aire. le premier est le Crane lanceur de feu que l'on peut éliminer avec l'épée ou le baton d'eau.
+Le deuxième, plus coriace, est l'Artificier qui ne peut être vaincu que par l'épée et qui s'il voit un jouer, le pourchasse pour lui balancer une bombe.
+Une fois, les batons récupérés, on peut les utiliser pour détruire les rochers et accéder à Arena.
+
+4.Aire Arena :
+Dans cette aire, l'objectif est de récupérer les deux clés élémentaires et une fois que c'est fait, de prendre le portail pour revenir à l'aire Spawn.
+On peut utiliser les batons pour se créer un chemin.
+
+5.Aire SanctumEntrance :
+On peut accéder à cette aire par la porte du Manoir. Celle-ci ne sera ouverte que si les orbes, les batons et les clés ont été collectés.
+Une fois arrivé dans cette aires, l'objectif est de se préparer au combat final contre le Boss. On peut y récupérer de la vie avec les coeurs et ouvrir les coffres pour obtenir 3 orbes et 5 bombes (si l'on est déjà mort face au Boss, on pourra aussi y récupérer les batons)
+Enfin, on accède à la dernière aire par la grande Porte du Sanctuaire.
+
+6.Aire Sanctum :
+Dans cette aire, l'objectif est de vaincre le Boss, et de récupérer son diamant (c'est ainsi que l'on gagne le jeu).
+Le Boss est invulnérable au feu. Il a la capacité de faire apparaitre des Artificiers s'il voit un joueur. De plus, s'il est attaqué à l'épée, il lance une flamme sur le joueur.
+Le Boss a beaucoup de vie, et s'il atteint la moitié de sa vie, il fera apparaitre 4 Cranes lanceurs de feu, 3 Artificiers et va se régénérer. Il peut utiliser cette capacité 3 fois.
+Pour le vaincre, il faut éliminer au fur et à mesure les Artificer et les Cranes lanceurs de feu, utiliser des Orbes de Feu pour l'attaquer à l'épée et le baton d'eau à distance.
+

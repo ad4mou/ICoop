@@ -33,8 +33,13 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 /**
  * A ICoopPlayer is a player for the ICoop game.
  */
+<<<<<<< HEAD
 public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder, Unstoppable {
     private final static int MOVE_DURATION = 8; //To put back to normal, put 8.
+=======
+public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
+    private final static int MOVE_DURATION = 7; //To put back to normal, put 8.
+>>>>>>> 11d4914e53378266b508cab7525308a97e9abeb1
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
     private String prefix;
