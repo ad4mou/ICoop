@@ -205,12 +205,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
     public void resetArea() {
         ICoopArea area = (ICoopArea) getCurrentArea();
         area.begin(getWindow(), getFileSystem());
-
-        if (area instanceof Sanctum) {
-            changeArea("SanctumEntrance", new DiscreteCoordinates(9,8),new DiscreteCoordinates(10,8));
-            area = (ICoopArea) getCurrentArea();
-            area.begin(getWindow(), getFileSystem());
-        }
         player.enterArea(area, area.getPlayerSpawnPosition(false));
         player.setInventory(p1);
 
@@ -224,6 +218,11 @@ public final class ICoop extends AreaGame implements DialogHandler{
         player2.resetHealth();
 
         centerCamera(cOM);
+
+        if (area instanceof Sanctum){
+            changeArea("SanctumEntrance", new DiscreteCoordinates(9,8),new DiscreteCoordinates(10,8));
+            resetArea();
+        }
 
 
 
