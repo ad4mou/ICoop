@@ -42,6 +42,11 @@ public class Staff  extends ElementalItem{
                         new RegionOfInterest(i * 32, 0, 32, 32), new Vector(-0.5f, 0));}
         animation = new Animation ( ANIMATION_DURATION /ANIMATION_FRAMES , sprites );
     }
+    /**
+     * Constructor for chest items(that do not need coordinates of their own
+     * @param area of belonging
+     */
+    public Staff(Area area, boolean element){ this(area, new DiscreteCoordinates(0,0), element);}
 
 
     /**
@@ -74,8 +79,9 @@ public class Staff  extends ElementalItem{
      * @param element   The type of element for the staff (water or fire).
      */
     @Override
-    public void collect(ICoopInventory inventory, boolean element) {
+    public void collect(ICoopPlayer player, ICoopInventory inventory, boolean element) {
         if (element() == element) {
+            player.setStaff(this);
             if (element()) inventory.addPocketItem(ICoopItem.WATER_STAFF, 1);
             else inventory.addPocketItem(ICoopItem.FIRE_STAFF, 1);
             super.collect();

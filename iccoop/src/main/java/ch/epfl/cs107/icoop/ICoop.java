@@ -91,8 +91,13 @@ public final class ICoop extends AreaGame implements DialogHandler{
              }
          } else {
              //Spawn.beginningDialog();
+
              if (keyboard.get(KeyBindings.RESET_GAME).isDown()) resetGame();
-             if (keyboard.get(KeyBindings.RESET_AREA).isDown()) resetArea();
+             if (keyboard.get(KeyBindings.RESET_AREA).isDown()){
+                 if (getCurrentArea() instanceof Sanctum) deathSanctum();
+                 else resetArea();
+             }
+
              if (player.isDead()) {
                  if (getCurrentArea() instanceof Sanctum) {
                      deathSanctum();
@@ -148,7 +153,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Starts the area, creates the players.
      */
     private void initArea() {
-        ICoopArea area = (ICoopArea) setCurrentArea("SanctumEntrance", true);
+        ICoopArea area = (ICoopArea) setCurrentArea("Sanctum", true);
 
         player = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(false) , false);
         player2 = new ICoopPlayer(area, Orientation.DOWN, area.getPlayerSpawnPosition(true), true);
@@ -185,7 +190,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      */
 
     public void centerCamera(Actor CenterOfMass) {
-        getCurrentArea().setViewCandidate(CenterOfMass);
+         getCurrentArea().setViewCandidate(CenterOfMass);
     }
 
     /**
@@ -220,7 +225,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
     public void deathSanctum(){
         resetGame();
-        changeArea("SanctumEntrance", new DiscreteCoordinates(0,0),new DiscreteCoordinates(1,1));
+        changeArea("SanctumEntrance", new DiscreteCoordinates(9,8),new DiscreteCoordinates(10,8));
     }
 
 

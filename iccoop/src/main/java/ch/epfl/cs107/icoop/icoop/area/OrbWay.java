@@ -74,8 +74,8 @@ public class OrbWay extends ICoopArea implements Logic {
                 new DiscreteCoordinates(0, 8), new DiscreteCoordinates(0, 7), new DiscreteCoordinates(0, 6),
                 new DiscreteCoordinates(0, 5), new DiscreteCoordinates(0, 4)));
 
-        orbs[0] =new Orb(this, new DiscreteCoordinates(17, 12), Orb.OrbType.FIRE, ICoop);
-        orbs[1] = new Orb(this, new DiscreteCoordinates(17, 6), Orb.OrbType.WATER, ICoop);
+        orbs[0] =new Orb(this, new DiscreteCoordinates(17, 12), false, ICoop);
+        orbs[1] = new Orb(this, new DiscreteCoordinates(17, 6), true, ICoop);
         addActor(orbs[0]);
         addActor( orbs[1]);
 

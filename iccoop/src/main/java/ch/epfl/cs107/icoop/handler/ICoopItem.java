@@ -10,8 +10,8 @@ public enum ICoopItem implements InventoryItem {
     FIRE_STAFF("Fire Staff", "icoop/staff_fire.icon"),
     WATER_STAFF("Water Staff", "icoop/staff_water.icon"),
     EXPLOSIVE("Explosive", "icoop/explosive"),
-    FIRE_ORB("Fire Orb", "icoop/Fire_Orb.icon"),
-    WATER_ORB("Water Orb", "icoop/Water_Orb.icon"),;
+    FIRE_ORB("Fire Orb", "icoop/orb"),
+    WATER_ORB("Water Orb", "icoop/orb"),;
 
 
 

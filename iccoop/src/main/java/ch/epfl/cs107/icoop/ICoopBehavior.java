@@ -35,8 +35,6 @@ public class ICoopBehavior extends AreaBehavior {
             for (int x = 0; x < width; x++) {
                 ICoopCellType color = ICoopCellType.toType(getRGB(height - 1 - y, x));
                 setCell(x, y, new ICoopCell(x, y, color));
-                //pour trouver les coords des Doors, a retirer
-                //if (color == ICoopCellType.DOOR) System.out.println(x+" "+y);
                 if (color == ICoopCellType.ROCHER) rockCoords.add(new DiscreteCoordinates(x, y));
                 else if (color == ICoopCellType.OBSTACLE) obstaclesCoords.add(new DiscreteCoordinates(x, y));
             }

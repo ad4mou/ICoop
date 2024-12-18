@@ -28,6 +28,13 @@ public abstract class ICoopCollectable extends CollectableAreaEntity implements 
     }
 
     /**
+     * Constructor for chest items(that do not need coordinates of their own
+     * @param area of belonging
+     */
+    public ICoopCollectable(Area area){
+        this(area, new DiscreteCoordinates(0,0));
+    }
+    /**
      * Updates the collectable's state. If it has been collected, it leaves the area.
      *
      * @param deltaTime The time elapsed since the last update.
@@ -70,10 +77,11 @@ public abstract class ICoopCollectable extends CollectableAreaEntity implements 
 
     /**
      * to collect elements from a Chest
+     * @param player: the player collecting the items
      * @param inventory: the inventory into which the item should be added
      * @param element: for the Elemental entities, to check if elements are compatible
      */
-    public void collect(ICoopInventory inventory, boolean element){}
+    public void collect(ICoopPlayer player, ICoopInventory inventory, boolean element){}
 
 
     /**

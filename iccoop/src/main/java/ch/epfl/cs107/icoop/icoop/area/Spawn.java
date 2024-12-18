@@ -100,8 +100,8 @@ public class Spawn extends ICoopArea implements Logic {
         mainDoor = new MainDoor(challenge,this, new DiscreteCoordinates(6,11) );
         addActor(mainDoor);
 
-        DiscreteCoordinates[] arrivalCoordinates3 = {new DiscreteCoordinates(9,12),new DiscreteCoordinates(10,12)};
-        addActor(new Door("SanctumEntrance",this, arrivalCoordinates3,this, new DiscreteCoordinates(6,11) ));
+        DiscreteCoordinates[] arrivalCoordinates3 = {new DiscreteCoordinates(10,1),new DiscreteCoordinates(9,1)};
+        addActor(new Door("SanctumEntrance",Logic.TRUE, arrivalCoordinates3,this, new DiscreteCoordinates(6,11) ));
 
 
         addActor(new Bomb(this, new DiscreteCoordinates(11,10)));

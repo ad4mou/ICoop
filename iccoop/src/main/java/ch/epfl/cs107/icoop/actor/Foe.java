@@ -154,7 +154,7 @@ public abstract class Foe extends MoveableICoopEntity{
      */
     protected void shootFlame() {
         DiscreteCoordinates targetPosition = getCurrentMainCellCoordinates().jump(getOrientation().toVector());
-        Fire fire = new Fire(getOwnerArea(), getOrientation(), targetPosition, 1, 30);
+        Fire fire = new Fire(getOwnerArea(), getOrientation(), targetPosition, 1, 80);
         if (getOwnerArea().canEnterAreaCells(fire, List.of(targetPosition))) {
             fire.enterArea(getOwnerArea(), targetPosition);
 

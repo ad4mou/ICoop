@@ -43,6 +43,8 @@ public class Health implements Graphics, Logic {
      */
     private int healthPoints;
 
+    private Color color;
+
     /**
      * The default Health constructor.
      *
@@ -57,6 +59,8 @@ public class Health implements Graphics, Logic {
         this.maxHealth = healthPoints;
         this.healthPoints = healthPoints;
         this.isFriendly = isFriendly;
+        if (isFriendly) color = Color.GREEN;
+        else color = Color.RED;
     }
 
     /**
@@ -103,9 +107,13 @@ public class Health implements Graphics, Logic {
                 new Vector(0.8f * healthPoints / maxHealth + 0.1f, 0),
                 new Vector(0.8f*  healthPoints / maxHealth + 0.1f, 0.15f),
                 new Vector(0.1f, 0.15f)
-        )), parent.getTransform().transformed(transform), isFriendly ? Color.GREEN : Color.RED, null, 0, 0.5f, 0);
+        )), parent.getTransform().transformed(transform), color, null, 0, 0.5f, 0);
 
     }
+
+    public void setColor(Color color){ this.color = color; }
+
+    public boolean isHalf(){ return healthPoints < maxHealth / 2;}
 
     /**
      * @param amount (int): the amount of health to restore. Capped by maxHealth.

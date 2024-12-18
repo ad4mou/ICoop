@@ -38,9 +38,19 @@ public class ICoopPlayerStatusGUI implements Graphics {
 
         //Draw selected gear
         ImageGraphics gearDisplay = new ImageGraphics(ResourcePath.getSprite("icoop/gearDisplay"), 1.5f, 1.5f, new RegionOfInterest(0, 0, 32, 32), anchor.add(new Vector(0, height - 1.75f)), 1, DEPTH);
-        ImageGraphics Item = new ImageGraphics(ResourcePath.getSprite(player.getCurrentItem().getSpriteName()), 0.5f,  0.5f, new RegionOfInterest (0 , 0, 16 ,16),
-                        anchor.add(new Vector(0.5f ,height-1.25f)), 1, DEPTH );
-
+        ImageGraphics Item;
+        if (player.getCurrentItem() == ICoopItem.WATER_ORB){
+            Item = new ImageGraphics(ResourcePath.getSprite(player.getCurrentItem().getSpriteName()), 0.5f, 0.5f, new RegionOfInterest(0, 0, 32, 32),
+                    anchor.add(new Vector(0.5f, height - 1.25f)), 1, DEPTH);
+        }
+        else if (player.getCurrentItem() == ICoopItem.FIRE_ORB){
+            Item = new ImageGraphics(ResourcePath.getSprite(player.getCurrentItem().getSpriteName()), 0.5f, 0.5f, new RegionOfInterest(0, 64, 32, 32),
+                    anchor.add(new Vector(0.5f, height - 1.25f)), 1, DEPTH);
+        }
+        else {
+            Item = new ImageGraphics(ResourcePath.getSprite(player.getCurrentItem().getSpriteName()), 0.5f, 0.5f, new RegionOfInterest(0, 0, 16, 16),
+                    anchor.add(new Vector(0.5f, height - 1.25f)), 1, DEPTH);
+        }
         gearDisplay.draw(canvas);
         Item.draw(canvas);
     }

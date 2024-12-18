@@ -39,6 +39,7 @@ public class Boss extends Foe{
     private boolean canFire;
     private State state;
     private DialogHandler ICoop;
+    private int regencount;
 
     /**
      * Defines the states of the Boss entity.
@@ -56,7 +57,7 @@ public class Boss extends Foe{
      * @param ICoop       the dialog handler for interactions
      */
     public Boss (Area owner, DiscreteCoordinates coordinates, DialogHandler ICoop){
-        super(owner, DOWN, coordinates, 15, Damage.PHYSICAL, Damage.WATER);
+        super(owner, DOWN, coordinates, 30, Damage.PHYSICAL, Damage.WATER);
         final Orientation[] orders = {UP , LEFT , DOWN, RIGHT};
         final Vector anchor = new Vector(-0.5f, 0);
         animations[0] = new OrientedAnimation("icoop/darkLord", ANIMATION_DURATION, this, anchor,
@@ -71,6 +72,7 @@ public class Boss extends Foe{
         canLaunch = true;
         canFire = true;
         this.ICoop = ICoop;
+        regencount = 3;
     }
 
 
@@ -81,6 +83,18 @@ public class Boss extends Foe{
      * @param deltaTime the time elapsed since the last update
      */
     public void update(float deltaTime){
+        if (getHealth().isHalf() && regencount > 0) {
+            currentAnimation = animations[1];
+            if (currentAnimation.isCompleted()) {
+                bigLaunch();
+                currentAnimation.reset();
+                currentAnimation = animations[0];
+                getHealth().increase(5);
+                regencount--;
+            }
+        }
+
+
         if (!canFire) {
             fireCooldown--;
             if (fireCooldown<=0) canFire = true;
@@ -173,6 +187,37 @@ public class Boss extends Foe{
         }
     }
 
+    private void launchBombFoe(DiscreteCoordinates targetPosition){
+        BombFoe bombfoe = new BombFoe(getOwnerArea(), targetPosition);
+        if (getOwnerArea().canEnterAreaCells(bombfoe, List.of(targetPosition))) {
+            bombfoe.enterArea(getOwnerArea(), targetPosition);
+        }
+    }
+
+    private void launchHellSkulls(){
+        List<HellSkull> hellSkulls = new ArrayList<>();
+        hellSkulls.add(new HellSkull(getOwnerArea(), RIGHT, new DiscreteCoordinates(0,6)));
+        hellSkulls.add(new HellSkull(getOwnerArea(),LEFT,new DiscreteCoordinates(14,6)));
+        hellSkulls.add(new HellSkull(getOwnerArea(), DOWN, new DiscreteCoordinates(6,14)));
+        hellSkulls.add(new HellSkull(getOwnerArea(), DOWN, new DiscreteCoordinates(9,14)));
+        for (HellSkull h : hellSkulls) {
+            if (getOwnerArea().canEnterAreaCells(h, List.of(h.getCurrentMainCellCoordinates()))) {
+                h.enterArea(getOwnerArea(), h.getCurrentMainCellCoordinates());
+            }
+        }
+    }
+
+    private void bigLaunch(){
+        launchBombFoe();
+        launchBombFoe(getCurrentMainCellCoordinates().jump(getOrientation().hisLeft().toVector()));
+        launchBombFoe(getCurrentMainCellCoordinates().jump(getOrientation().hisRight().toVector()));
+        launchHellSkulls();
+        // for the sake of Fairness, Hearts will be added
+        for(int i = 0; i < 13; i+=2){
+            if (regencount%2==1) i+=1;
+            (new Heart(getOwnerArea(), new DiscreteCoordinates(1+i, 14))).enterArea(getOwnerArea(),new DiscreteCoordinates(1+i,14));
+        }
+    }
 
     @Override
     public void draw(Canvas canvas) {

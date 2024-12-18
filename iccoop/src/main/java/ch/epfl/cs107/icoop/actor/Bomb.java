@@ -43,7 +43,13 @@ public class Bomb extends ICoopCollectable implements Interactor {
         animation =  new Animation("icoop/explosive", 2, 1, 1, this , 16, 16,
                 ANIMATION_DURATION/2, true);
     }
-
+    /**
+     * Constructor for chest items(that do not need coordinates of their own
+     * @param area of belonging
+     */
+    public Bomb(Area area){
+        this(area, new DiscreteCoordinates(0,0));
+    }
     /**
      * Gets the immunity status of the bomb.
      *
@@ -86,7 +92,7 @@ public class Bomb extends ICoopCollectable implements Interactor {
     }
 
     @Override
-    public void collect(ICoopInventory inventory, boolean element){
+    public void collect(ICoopPlayer player, ICoopInventory inventory, boolean element){
         if (inventory.addPocketItem(ICoopItem.EXPLOSIVE,1)) super.collect();
     }
 

@@ -64,26 +64,35 @@ public class Orb extends ElementalItem{
      *
      * @param area     The area the orb belongs to (cannot be null).
      * @param position The position of the orb within the area (cannot be null).
-     * @param type     The type of orb (either WATER or FIRE).
+     * @param element     The type of orb (either WATER or FIRE).
      * @param ICoop    The dialog handler for managing dialogs (cannot be null).
      */
-    public Orb(Area area, DiscreteCoordinates position, OrbType type, DialogHandler ICoop) {
-        super(area, position, type.element);
+    public Orb(Area area, DiscreteCoordinates position, boolean element, DialogHandler ICoop) {
+        super(area, position, element);
+        if(element) type = OrbType.WATER;
+        else type = OrbType.FIRE;
         final Sprite[] sprites = new Sprite [ ANIMATION_FRAMES ];
         for ( int i = 0; i < ANIMATION_FRAMES ; i ++) {
             sprites [i] = new RPGSprite("icoop/orb", 1, 1, this ,
                     new RegionOfInterest(i * 32 , type.spriteYDelta , 32 , 32) );
         }
         animation = new Animation ( ANIMATION_DURATION / ANIMATION_FRAMES , sprites );
-        this.type = type;
         this.ICoop = ICoop;
     }
+    /**
+     * Constructor for chest items(that do not need coordinates of their own
+     * @param area of belonging
+     */
+    public Orb(Area area, boolean element){
+        this(area, new DiscreteCoordinates(0,0), element, null);
 
+    }
     /**
      * Sets the dialog for the orb based on its type.
      * The dialog is published via the DialogHandler.
      */
-    public void setDialog() {ICoop.publish(type.dialog);
+    public void setDialog() {
+        if (ICoop !=null) ICoop.publish(type.dialog);
     }
 
 
@@ -129,10 +138,10 @@ public class Orb extends ElementalItem{
      * @param element   A boolean indicating whether the element matches the orb's type.
      */
     @Override
-    public void collect(ICoopInventory inventory, boolean element) {
+    public void collect(ICoopPlayer player, ICoopInventory inventory, boolean element) {
         if (element() == element) {
-            if (element()) inventory.addPocketItem(ICoopItem.WATER_STAFF, 1);
-            else inventory.addPocketItem(ICoopItem.FIRE_STAFF, 1);
+            if (element()) inventory.addPocketItem(ICoopItem.WATER_ORB, 1);
+            else inventory.addPocketItem(ICoopItem.FIRE_ORB, 1);
             super.collect();
         }
     }

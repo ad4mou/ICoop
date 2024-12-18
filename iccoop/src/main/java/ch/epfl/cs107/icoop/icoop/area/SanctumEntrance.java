@@ -4,6 +4,7 @@ import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.signal.logic.And;
 import ch.epfl.cs107.play.signal.logic.Logic;
+import ch.epfl.cs107.play.signal.logic.Or;
 
 /*
  *	Author:      Adam
@@ -24,8 +25,8 @@ public class SanctumEntrance extends ICoopArea {
 
     @Override
     public DiscreteCoordinates getPlayerSpawnPosition(boolean element) {
-        if (element) return new DiscreteCoordinates(9, 12);
-        else return new DiscreteCoordinates(10, 12);
+        if (element) return new DiscreteCoordinates(9, 1);
+        else return new DiscreteCoordinates(10, 1);
     }
 
 
@@ -36,15 +37,23 @@ public class SanctumEntrance extends ICoopArea {
     private void createObjects() {
 
         DiscreteCoordinates[] arrivalCoordinates = {new DiscreteCoordinates(7,1),new DiscreteCoordinates(8,1)};
-        addActor(new Door("Sanctum", Logic.TRUE, arrivalCoordinates, this, new DiscreteCoordinates(9,14), new DiscreteCoordinates(10,14)));
+        addActor(new Door("Sanctum", Logic.TRUE, arrivalCoordinates, this, new DiscreteCoordinates(9,15),
+                new DiscreteCoordinates(10,15),new DiscreteCoordinates(11,15), new DiscreteCoordinates(8,15)));
+        DiscreteCoordinates[] arrivalCoordinates2 = {new DiscreteCoordinates(6,9),new DiscreteCoordinates(7,9)};
+        addActor(new Door("Spawn", Logic.TRUE, arrivalCoordinates2, this, new DiscreteCoordinates(9,0),
+                new DiscreteCoordinates(10,0),new DiscreteCoordinates(11,0), new DiscreteCoordinates(8,0)));
 
-        Bomb bomb1 = new Bomb(this, new DiscreteCoordinates(1, 2));
-        Bomb bomb2 = new Bomb(this, new DiscreteCoordinates(2, 3));
-        Bomb bomb3 = new Bomb(this, new DiscreteCoordinates(3, 4));
-        Bomb bomb4 = new Bomb(this, new DiscreteCoordinates(4, 5));
-        Bomb bomb5 = new Bomb(this, new DiscreteCoordinates(5, 6));
-        addActor(new Chest(this, new DiscreteCoordinates(13, 10),bomb1,bomb2,bomb3,bomb4,bomb5));
-        addActor(new Chest(this, new DiscreteCoordinates(7, 10),bomb1,bomb2,bomb3,bomb4,bomb5));
+        //contains 5 Bombs, 1 staff, 3 orbs
+        Chest chest = new Chest(this, new DiscreteCoordinates(5, 15),
+                new Bomb(this), new Bomb(this), new Bomb(this), new Bomb(this), new Bomb(this),
+                new Staff(this, true), new Staff(this, false),
+                new Orb(this,false), new Orb(this,true), new Orb(this, false),
+                new Orb(this,true), new Orb(this,false), new Orb(this,true));
+        Chest chest2 = chest.clone();
+        chest2.setPosition(new DiscreteCoordinates(14,15));
+
+        addActor(chest);
+        addActor(chest2);
     }
 
 

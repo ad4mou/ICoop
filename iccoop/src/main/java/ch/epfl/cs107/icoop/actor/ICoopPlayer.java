@@ -22,6 +22,7 @@ import ch.epfl.cs107.play.window.Button;
 import ch.epfl.cs107.play.window.Canvas;
 import ch.epfl.cs107.play.window.Keyboard;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -64,6 +65,8 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     private State state;
     private enum State {Idle, SwordAttacking, StaffAttacking;}
     private final static int ITEM_ANIMATION_DURATION =2;
+    private boolean hasOrb = false;
+    private int orbDuration;
 
 
 
@@ -199,12 +202,18 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
                 break;
             case "Fire Orb":
                 if (inventory.removePocketItem(ICoopItem.FIRE_ORB, 1)){
-                    setInvulnerable(FIRE, 240); // 24 frames donc environ 10 secondes d'invicibilite
+                    setInvulnerable(FIRE, 240); // the duration is equivalent to 10 seconds
+                    orbDuration = 240;
+                    hasOrb = true;
+                    health.setColor(new Color(196,61,60));
                 }
                 break;
             case "Water Orb":
                 if (inventory.removePocketItem(ICoopItem.WATER_ORB, 1)){
                     setInvulnerable(WATER, 240);
+                    orbDuration = 240;
+                    hasOrb = true;
+                    health.setColor(new Color(2,71,144));
                 }
                 break;
 
@@ -231,6 +240,14 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         moveIfPressed(UP, keyboard.get(keys.up()));
         moveIfPressed(RIGHT, keyboard.get(keys.right()));
         moveIfPressed(DOWN, keyboard.get(keys.down()));
+
+        if (hasOrb){
+            orbDuration--;
+            if (orbDuration<=0){
+                hasOrb = false;
+                health.setColor(Color.GREEN);
+            }
+        }
 
         if (keyboard.get(keys.switchItem()).isDown()) {
             if (switcheable) {
@@ -355,7 +372,16 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
      */
     public void resetHealth(){ health.resetHealth();}
 
+    /**
+     * When picking up a staff from a chest, so that the staff becomes the player's possession
+     * @param s: the staff picked up
+     */
+    public void setStaff( Staff s){staff = s;}
 
+    /**
+     * @return the current instance of Player(only accessible in the Handler)
+     */
+    private ICoopPlayer getPlayer(){return this;}
     /**
      * Creates animations for the player.
      */
@@ -501,7 +527,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
             other.open();
             List<ICoopCollectable> itemsInChest = other.getItems();
             for (ICoopCollectable item : itemsInChest) {
-                item.collect(inventory, element);
+                item.collect(getPlayer(), inventory, element);
 
             }
         }

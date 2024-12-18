@@ -24,6 +24,14 @@ public abstract class ICoopEntity extends AreaEntity implements ICoopActor {
     }
 
     /**
+     * Constructor for chest items(that do not need coordinates of their own
+     * @param area of belonging
+     */
+    public ICoopEntity(Area area){
+        this(area, Orientation.DOWN, new DiscreteCoordinates(0,0));
+    }
+
+    /**
      * Enters the specified area at the given position, registering the entity in the area
      * and setting its current position.
      *

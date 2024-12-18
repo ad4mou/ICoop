@@ -37,6 +37,9 @@ public class Chest extends ICoopEntity implements Interactable {
         Sprite[] sprites = {new Sprite("icoop/Chest1",1,1,this),new Sprite("icoop/Chest2",1,1,this)};
         animation = new Animation (ANIMATION_DURATION/2 , sprites, false);
     }
+    public Chest(Chest other){
+        this(other.getOwnerArea(), other.getCurrentMainCellCoordinates(), other.getItems().toArray(new ICoopCollectable[0]));
+    }
 
     /**
      * Updates the chest's state, including the animation based on its open/closed status.
@@ -61,10 +64,11 @@ public class Chest extends ICoopEntity implements Interactable {
      */
     public void open() {isOpen = true;}
 
-    /**
-     * Closes the chest, changing its animation back to the closed state.
-     */
-    public void close() {isOpen = false;}
+   public Chest clone(){ return new Chest(this);}
+
+    public void setPosition(DiscreteCoordinates position){
+        setCurrentPosition(position.toVector());
+    }
 
     /**
      * Draws the chest's current animation on the given canvas.
