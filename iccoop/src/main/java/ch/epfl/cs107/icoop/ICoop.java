@@ -3,29 +3,19 @@ package ch.epfl.cs107.icoop;
 
 import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.icoop.handler.ICoopInventory;
-import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.icoop.icoop.area.*;
 import ch.epfl.cs107.play.areagame.AreaGame;
-import ch.epfl.cs107.play.areagame.area.Area;
-import ch.epfl.cs107.play.areagame.handler.Inventory;
 import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Dialog;
 import ch.epfl.cs107.play.io.FileSystem;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
-import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Keyboard;
 import ch.epfl.cs107.play.window.Window;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static ch.epfl.cs107.icoop.icoop.area.Spawn.won;
 
 
 public final class ICoop extends AreaGame implements DialogHandler{
 
-    private final String[] areas = {"Spawn","OrbWay","Maze"};
     private ICoopPlayer player;
     private ICoopPlayer player2;
     private Actor cOM;
@@ -40,8 +30,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
      * Add all the ICoop areas
      */
     private void createAreas() {
-        OrbWay orbway = new OrbWay((DialogHandler)this);
-        Maze maze = new Maze((DialogHandler)this);
+        OrbWay orbway = new OrbWay(this);
+        Maze maze = new Maze(this);
         Arena arena = new Arena();
 
         addArea(new Spawn(this, maze,  arena, orbway));
@@ -76,49 +66,49 @@ public final class ICoop extends AreaGame implements DialogHandler{
     /**
      * @param deltaTime: elapsed time since last update, in seconds, non-negative
      */
-     @Override
-     public void update(float deltaTime) {
-         Keyboard keyboard = getCurrentArea().getKeyboard();
-         if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
-         if (dialog != null) {
-             getCurrentArea().draw(getWindow());
-             dialog.draw(getWindow());
-             if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
+    @Override
+    public void update(float deltaTime) {
+        Keyboard keyboard = getCurrentArea().getKeyboard();
+        if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
+        if (dialog != null) {
+            getCurrentArea().draw(getWindow());
+            dialog.draw(getWindow());
+            if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
 
-             if (dialog.isCompleted()) {
-                 dialog = null;
-             }
+            if (dialog.isCompleted()) {
+                dialog = null;
+            }
 
-         } else {
-             Spawn.beginningDialog();
+        } else {
+            Spawn.beginningDialog();
 
-             if (keyboard.get(KeyBindings.RESET_GAME).isPressed()) resetGame();
-             if (keyboard.get(KeyBindings.RESET_AREA).isPressed()) resetArea();
-
-
-             if (player.isDead()) { resetArea();}
-             if (player2.isDead()) {resetArea();}
+            if (keyboard.get(KeyBindings.RESET_GAME).isPressed()) resetGame();
+            if (keyboard.get(KeyBindings.RESET_AREA).isPressed()) resetArea();
 
 
-             Door passingDoor;
-             if (player.changeArea()) {
-                 passingDoor = player.getPassingDoor();
-                 changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
-             } else if (player2.changeArea()) {
-                 passingDoor = player2.getPassingDoor();
-                 changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
-             }
-             Diamond diamond = ((ICoopArea) getCurrentArea()).getDiamond();
-             if (diamond!=null && diamond.isCollected()) gameEnd();
-
-             if ((getCurrentArea() instanceof SanctumEntrance)&&(((SanctumEntrance) getCurrentArea()).isOn())) SanctumEntrance.chestDialog();
+            if (player.isDead()) { resetArea();}
+            if (player2.isDead()) {resetArea();}
 
 
-             centerCamera(cOM);
-             ((ICoopArea) getCurrentArea()).setCameraScaleFactor(player, player2);
-             super.update(deltaTime);
-             end();
-         }
+            Door passingDoor;
+            if (player.changeArea()) {
+                passingDoor = player.getPassingDoor();
+                changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+            } else if (player2.changeArea()) {
+                passingDoor = player2.getPassingDoor();
+                changeArea(passingDoor.getArrivalArea(), passingDoor.getArrivalCoordinates(false), passingDoor.getArrivalCoordinates(true));
+            }
+            Diamond diamond = ((ICoopArea) getCurrentArea()).getDiamond();
+            if (diamond!=null && diamond.isCollected()) gameEnd();
+
+            if ((getCurrentArea() instanceof SanctumEntrance)&&(((SanctumEntrance) getCurrentArea()).isOn())) SanctumEntrance.chestDialog();
+
+
+            centerCamera(cOM);
+            ((ICoopArea) getCurrentArea()).setCameraScaleFactor(player, player2);
+            super.update(deltaTime);
+            end();
+        }
     }
     /**
      * Ends the game.
@@ -189,7 +179,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      */
 
     public void centerCamera(Actor CenterOfMass) {
-         getCurrentArea().setViewCandidate(CenterOfMass);
+        getCurrentArea().setViewCandidate(CenterOfMass);
     }
 
     /**
