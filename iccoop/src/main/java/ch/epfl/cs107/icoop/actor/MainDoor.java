@@ -77,13 +77,8 @@ public class MainDoor extends Door{
     }
 
 
-    /**
-     * Accepts interaction from an {@link AreaInteractionVisitor} and delegates the interaction
-     * to the appropriate method in the {@link ICoopInteractionVisitor}.
-     *
-     * @param v The visitor that is interacting with the door.
-     * @param isCellInteraction Whether the interaction is happening within the same cell.
-     */
+
+
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction);

@@ -40,13 +40,8 @@ public class Key extends ElementalItem {
      */
     public void draw(Canvas canvas) {sprite.draw(canvas);}
 
-    /**
-     * Accepts interaction from an {@link AreaInteractionVisitor} and delegates the interaction to the
-     * appropriate method in the {@link ICoopInteractionVisitor}.
-     *
-     * @param v The visitor that is interacting with the key.
-     * @param isCellInteraction Whether the interaction is happening within the same cell.
-     */
+
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

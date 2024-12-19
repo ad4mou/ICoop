@@ -62,12 +62,7 @@ public class FireWall extends ElementalWall{
     }
 
 
-    /**
-     * Accepts an interaction from an area interaction visitor, delegating the interaction to the appropriate handler.
-     *
-     * @param v                  the interaction visitor handling the interaction
-     * @param isCellInteraction  {@code true} if the interaction is cell-based, {@code false} otherwise
-     */
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

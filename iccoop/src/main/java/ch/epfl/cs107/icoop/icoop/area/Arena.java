@@ -1,5 +1,6 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
+import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.ICoopBehavior;
 import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.engine.actor.Background;
@@ -16,6 +17,15 @@ import java.util.List;
  */
 public class Arena extends ICoopArea implements Logic {
     private Key[] keys= new Key[2];
+    private static DialogHandler ICoop;
+    private static boolean dialogDone = false;
+
+
+    public Arena(DialogHandler ICoop) {
+        super();
+        this.ICoop = ICoop;
+
+    }
 
 
     /**
@@ -37,6 +47,7 @@ public class Arena extends ICoopArea implements Logic {
     public String getTitle() {
         return "Arena";
     }
+
 
 
     /**
@@ -74,6 +85,12 @@ public class Arena extends ICoopArea implements Logic {
         return new And(keys[0], keys[1]).isOff();
     }
 
+    public static void startDialog(){
+        if (!dialogDone) {
+            ICoop.publish("life_for_life");
+            dialogDone = true;
+        }
+    }
 
     /**
      * Creates all the Doors for this Area

@@ -1,6 +1,5 @@
 # Description du jeu
 
-
 ## ICoop
 
 Jeu inspiré du jeu Fireboy and Watergirl (https://en.wikipedia.org/wiki/Fireboy_and_Watergirl) et plus généralement du genre de jeu de Coopération.
@@ -20,7 +19,17 @@ Le programme principal Ã  lancer est `ch.epfl.cs107.Play`
 - Mettre le jeu en pause: **ESC**
 - Réinitialiser l'aire: **T**
 - Réinitialiser le jeu: **R**
-- Pause : **Escap**
+- Mettre le jeu en pause : **ESC**
+
+## Utilisation des Objets dans l'Inventaires:
+En haut à droite est affiché l'objet courant du joueur ROUGE et en haut à gauche celui du BLEU.
+les joueurs commencent avec 1 Epée et 1 Bombe.
+
+Pour utiliser les objets :
+L'épée: E pour attaquer.
+La bombe: appuyer sur E pour poser une bombe devant le joueur, marcher dessus pour la ramasser et appuyer sur E en face d'une bombe l'active. Aussi, la quantité de bombes est limitées. L'explosion d'une bombe peut détruire les murs, rochers et faire des dégâts.
+Le baton élémentaire: appuyer sur E pour lancer un projectile élémentaire qui fait des dégâts aux ennemis(pas tous) et détruit les rochers.
+L'orbe: Appuyer sur E pour l'utiliser( la barre de vie change alors de couleur pendant toute la durée d'activation) ce qui permet de résister à l'élément de l'orbe pendant 10 secondes.
 
 ##  Solution
 
@@ -58,3 +67,13 @@ Le Boss est invulnérable au feu. Il a la capacité de faire apparaitre des Arti
 Le Boss a beaucoup de vie, et s'il atteint la moitié de sa vie, il fera apparaitre 4 Cranes lanceurs de feu, 3 Artificiers et va se régénérer. Il peut utiliser cette capacité 3 fois.
 Pour le vaincre, il faut éliminer au fur et à mesure les Artificer et les Cranes lanceurs de feu, utiliser des Orbes de Feu pour l'attaquer à l'épée et le baton d'eau à distance.
 
+
+Conseils pour vaincre le Boss(Ne lire que si vous n'arrivez pas à gagner le jeu) :
+
+Le Boss est très dur à vaincre, surtout si l'on joue seul. Voici la meilleure stratégie :
+
+- Toujours éliminer en priorité les Cranes Lanceurs de feu
+- Ignorer le plus possible les Artificiers et ne les éliminer que lorsqu'ils sont nombreux après que le Boss ait utilisé sa capacité spéciale.
+- Utiliser les Orbes Rouges pour attaquer un maximum le Boss à l'épée.
+- Utiliser le Baton Bleu pour attaquer le Boss(Celui ne peut pas se défendre contre cette arme).
+- Pensez à bien garder l'orbe obtenu dans OrbWay et à récupérer celles du coffres afin d'en avoir le plus possible.

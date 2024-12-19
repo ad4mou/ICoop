@@ -8,13 +8,12 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.window.Canvas;
 
-/*
- *	Author:      Adam
- */
+
+
+
 public class Heart extends ICoopCollectable{
     private Animation animation;
     private final int ANIMATION_DURATION = 24;
-    private int cooldown;
 
     /**
      * Constructs a Heart entity at the specified position in the given area.
@@ -27,7 +26,6 @@ public class Heart extends ICoopCollectable{
         super(area, position);
         animation = new Animation ("icoop/heart", 4, 1, 1, this , 16 , 16 ,
                 ANIMATION_DURATION /4 , true );
-        cooldown = 2;
     }
 
     /**
@@ -49,13 +47,8 @@ public class Heart extends ICoopCollectable{
         animation.draw(canvas);
     }
 
-    /**
-     * Accepts an interaction from another entity, allowing the Heart to interact with it.
-     * This method delegates the interaction to the appropriate interaction handler.
-     *
-     * @param v The visitor that handles the interaction.
-     * @param isCellInteraction Whether the interaction is a cell-based interaction.
-     */
+
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

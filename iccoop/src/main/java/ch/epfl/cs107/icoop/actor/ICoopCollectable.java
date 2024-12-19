@@ -1,6 +1,5 @@
 package ch.epfl.cs107.icoop.actor;
 
-import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.play.areagame.actor.CollectableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
@@ -11,9 +10,9 @@ import ch.epfl.cs107.play.math.Orientation;
 import java.util.Collections;
 import java.util.List;
 
-/*
- *	Author:      Adam
- */
+
+
+
 public abstract class ICoopCollectable extends CollectableAreaEntity implements ICoopActor {
     private boolean hasLeftArea = false;
 
@@ -121,4 +120,13 @@ public abstract class ICoopCollectable extends CollectableAreaEntity implements 
             hasLeftArea = true;
         }
     }
+
+    /**
+     * Accepts an interaction from a visitor. This method is used to handle interactions
+     * between this entity and the others in the game.
+     * This will be overridden in all classes extending this one.
+     * @param v                The visitor interacting with the entity (cannot be null).
+     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
+     */
+    public abstract void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction);
 }

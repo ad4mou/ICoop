@@ -86,13 +86,6 @@ public class PressurePlate extends ICoopEntity implements Logic {
     }
 
 
-    /**
-     * Accepts an interaction from an {@link AreaInteractionVisitor}.
-     * This method is used to handle interactions with the pressure plate.
-     *
-     * @param v                  The visitor interacting with the plate (cannot be null).
-     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
-     */
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

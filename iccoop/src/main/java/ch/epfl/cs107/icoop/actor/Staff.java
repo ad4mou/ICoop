@@ -5,9 +5,7 @@ import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.icoop.handler.ICoopItem;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
-import ch.epfl.cs107.play.engine.actor.Actor;
 import ch.epfl.cs107.play.engine.actor.Animation;
-import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
 import ch.epfl.cs107.play.engine.actor.RPGSprite;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
@@ -16,6 +14,8 @@ import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.List;
+
+
 
 public class Staff  extends ElementalItem{
     private static final int ANIMATION_DURATION = 32;
@@ -105,12 +105,7 @@ public class Staff  extends ElementalItem{
     }
 
 
-    /**
-     * Accepts an interaction with the staff. This method handles interactions between the staff and other entities in the game.
-     *
-     * @param v                The visitor interacting with the staff (cannot be null).
-     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
-     */
+    @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
         else ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );

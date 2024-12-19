@@ -4,6 +4,7 @@ import ch.epfl.cs107.icoop.handler.ICoopInventory;
 import ch.epfl.cs107.play.areagame.actor.Interactor;
 import ch.epfl.cs107.play.areagame.actor.MovableAreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
+import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 
@@ -117,7 +118,14 @@ public abstract class MoveableICoopEntity extends MovableAreaEntity implements I
     @Override
     public boolean takeCellSpace(){ return true;}
 
-
+    /**
+     * Accepts an interaction from a visitor. This method is used to handle interactions
+     * between this entity and the others in the game.
+     * This will be overridden in all classes extending this one.
+     * @param v                The visitor interacting with the entity (cannot be null).
+     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
+     */
+    public abstract void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction);
 
 
 

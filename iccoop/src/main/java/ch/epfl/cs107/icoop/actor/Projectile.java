@@ -57,12 +57,9 @@ public abstract class Projectile extends MoveableICoopEntity implements Unstoppa
 
 
     /**
-     * Accepts an interaction from a visitor. This method is overridden to provide
-     * specific logic for how the projectile interacts with other entities.
-     *
-     * @param visitor            The visitor interacting with the projectile (cannot be null).
-     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
+     *empty because cannot be interacted with
      */
+    @Override
     public void acceptInteraction(AreaInteractionVisitor visitor, boolean isCellInteraction) {}
 
     /**

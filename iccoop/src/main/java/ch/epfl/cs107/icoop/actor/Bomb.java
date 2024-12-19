@@ -9,14 +9,12 @@ import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.Animation;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
-import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.window.Canvas;
 
 import java.util.ArrayList;
 import java.util.List;
 
-//can still be cleaned up a lot.
 
 public class Bomb extends ICoopCollectable implements Interactor {
 
@@ -282,26 +280,18 @@ public class Bomb extends ICoopCollectable implements Interactor {
         return timer!=0;
     }
 
-    //Still not sure how this method should be. To Confirm.
-    /**
-     * Accepts interactions from visitors.
-     *
-     * @param v                     the visitor
-     * @param isCellInteraction     true if the interaction is cell-based, false if not
-     */
+
+
+
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction) {
         if (v==null);
-        else {
-
-            if ((!hasExploded) /*&& ( visitor.wantsViewInteraction())*/){
-                ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
-            }
-            /*\else if ((!hasExploded)&&(!isActivated)&&(visitor.wantsCellInteraction())) {
-                ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
-            }*/
+        else if (!hasExploded){
+            ((ICoopInteractionVisitor) v).interactWith (this, isCellInteraction );
         }
-
     }
+
+
 
 }

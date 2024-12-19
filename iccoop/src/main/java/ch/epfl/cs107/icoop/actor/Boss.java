@@ -4,7 +4,6 @@ import ch.epfl.cs107.icoop.DialogHandler;
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
 import ch.epfl.cs107.play.areagame.area.Area;
-import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.engine.actor.OrientedAnimation;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
@@ -16,11 +15,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
-//import static ch.epfl.cs107.icoop.actor.Boss.State.Idle;
 import static ch.epfl.cs107.play.math.Orientation.*;
 import static ch.epfl.cs107.play.math.Orientation.LEFT;
-import static java.lang.Math.abs;
 
 /*
  *	Author:      Adam
@@ -39,7 +35,7 @@ public class Boss extends Foe{
     private boolean canFire;
     private State state;
     private DialogHandler ICoop;
-    private int regencount;
+    private int regenCount;
     private Diamond diamond;
 
     /**
@@ -73,7 +69,7 @@ public class Boss extends Foe{
         canLaunch = true;
         canFire = true;
         this.ICoop = ICoop;
-        regencount = 3;
+        regenCount = 3;
     }
 
 
@@ -84,14 +80,15 @@ public class Boss extends Foe{
      * @param deltaTime the time elapsed since the last update
      */
     public void update(float deltaTime){
-        if (getHealth().isHalf() && regencount > 0) {
+        //the Boss has the ability to make a big attack when his life is at half, he can do it 3 times.
+        if (getHealth().isHalf() && regenCount > 0) {
             currentAnimation = animations[1];
             if (currentAnimation.isCompleted()) {
                 bigLaunch();
                 currentAnimation.reset();
                 currentAnimation = animations[0];
                 getHealth().increase(5);
-                regencount--;
+                regenCount--;
             }
         }
 
@@ -188,6 +185,10 @@ public class Boss extends Foe{
         }
     }
 
+    /**
+     * Launches a BombFoe at a given position, used to launch BombFoes at his sides (left and right)
+     * @param targetPosition the spawn position
+     */
     private void launchBombFoe(DiscreteCoordinates targetPosition){
         BombFoe bombfoe = new BombFoe(getOwnerArea(), targetPosition);
         if (getOwnerArea().canEnterAreaCells(bombfoe, List.of(targetPosition))) {
@@ -195,6 +196,9 @@ public class Boss extends Foe{
         }
     }
 
+    /**
+     * Spawns 4 HellSkulls at specific positions
+     */
     private void launchHellSkulls(){
         List<HellSkull> hellSkulls = new ArrayList<>();
         hellSkulls.add(new HellSkull(getOwnerArea(), RIGHT, new DiscreteCoordinates(0,6)));
@@ -208,14 +212,17 @@ public class Boss extends Foe{
         }
     }
 
+    /**
+     * This is the big Attack of the boss, spawning 3 BombFoes and 4 HellSkulls
+     */
     private void bigLaunch(){
         launchBombFoe();
         launchBombFoe(getCurrentMainCellCoordinates().jump(getOrientation().hisLeft().toVector()));
         launchBombFoe(getCurrentMainCellCoordinates().jump(getOrientation().hisRight().toVector()));
         launchHellSkulls();
-        // for the sake of Fairness, Hearts will be added
+        // for the sake of fairness, Hearts will be added
         for(int i = 0; i < 13; i+=2){
-            if (regencount%2==1) i+=1;
+            if (regenCount%2==1) i+=1;
             (new Heart(getOwnerArea(), new DiscreteCoordinates(1+i, 14))).enterArea(getOwnerArea(),new DiscreteCoordinates(1+i,14));
         }
     }
@@ -228,8 +235,7 @@ public class Boss extends Foe{
     }
 
     /**
-     * Commands the Boss to shoot flames in a specified orientation.
-     *
+     * Commands the Boss to shoot flames in a specified orientation. The orientation is given by the player when he attacks the boss
      * @param orientation the orientation in which to shoot flames
      */
     public void shootFlame(Orientation orientation){
@@ -268,16 +274,11 @@ public class Boss extends Foe{
 
     public Diamond getDiamond() {return diamond;}
 
+
     @Override
     protected void dropDiamond() {
         diamond = new Diamond(getOwnerArea(), getCurrentMainCellCoordinates(), ICoop);
         diamond.enterArea(getOwnerArea(),getCurrentMainCellCoordinates());
-    }
-
-    @Override
-    public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
-        if (v==null);
-        else ((ICoopInteractionVisitor) v).interactWith(this, isCellInteraction );
     }
 
 }

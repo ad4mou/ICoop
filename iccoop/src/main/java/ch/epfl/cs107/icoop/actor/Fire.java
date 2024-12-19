@@ -8,7 +8,6 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.window.Canvas;
 
-import java.util.List;
 
 public class Fire extends Projectile{
     private static final int FIRE_DAMAGE = 1;

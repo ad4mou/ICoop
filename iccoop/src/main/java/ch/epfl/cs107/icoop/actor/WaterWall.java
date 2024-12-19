@@ -8,12 +8,11 @@ import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
 import ch.epfl.cs107.play.signal.logic.Logic;
 
-import java.util.Collections;
-import java.util.List;
 
-/*
- *	Author:      Adam
- */
+
+
+
+
 public class WaterWall extends ElementalWall {
     private WaterWallInteractionHandler handler = new WaterWallInteractionHandler();
 
@@ -59,13 +58,8 @@ public class WaterWall extends ElementalWall {
         }
     }
 
-    /**
-     * Accepts an interaction from the given visitor.
-     * This method delegates the interaction to the appropriate interaction handler.
-     *
-     * @param v                     The visitor responsible for handling the interaction (cannot be null).
-     * @param isCellInteraction     Whether the interaction is happening in the cell (true) or in the view (false).
-     */
+
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

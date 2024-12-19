@@ -1,16 +1,12 @@
 package ch.epfl.cs107.icoop.icoop.area;
 
 import ch.epfl.cs107.icoop.DialogHandler;
-import ch.epfl.cs107.icoop.ICoop;
 import ch.epfl.cs107.icoop.actor.*;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.signal.logic.And;
 import ch.epfl.cs107.play.signal.logic.Logic;
-import ch.epfl.cs107.play.signal.logic.Or;
 
-/*
- *	Author:      Adam
- */
+
 public class SanctumEntrance extends ICoopArea implements Logic {
     private Chest[] chests = new Chest[2];
     private static boolean chestDialog = false;

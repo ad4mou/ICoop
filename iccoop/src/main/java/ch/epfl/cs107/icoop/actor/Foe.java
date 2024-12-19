@@ -234,12 +234,8 @@ public abstract class Foe extends MoveableICoopEntity{
 
 
 
-    /**
-     * Accepts interaction from an area visitor, delegating it to the appropriate handler.
-     *
-     * @param v                  the interaction visitor
-     * @param isCellInteraction  {@code true} if the interaction is cell-based
-     */
+
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

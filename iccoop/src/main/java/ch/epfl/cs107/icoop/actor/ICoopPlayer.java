@@ -35,7 +35,7 @@ import static ch.epfl.cs107.play.math.Orientation.*;
  */
  
 public final class ICoopPlayer extends MoveableICoopEntity implements ElementalEntity, Holder {
-    private final static int MOVE_DURATION = 6; //To put back to normal, put 8.
+    private final static int MOVE_DURATION = 5;
     final static int ANIMATION_DURATION = 4;
     private KeyBindings.PlayerKeyBindings keys;
     private String prefix;
@@ -57,7 +57,6 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     private ICoopItem[] itemOrder = ICoopItem.values();
     private ICoopItem currentItem;
     private ICoopPlayerStatusGUI statusGUI;
-    private ArrayList<Bomb> createdBombs = new ArrayList<>();
     private boolean switcheable = true;
     private int cooldown = 10;
     private boolean useable = true;
@@ -435,13 +434,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         other.acceptInteraction(handler, isCellInteraction );
     }
 
-    /**
-     * Handles interactions with other entities in the game area.
-     * Delegates the interaction logic to a visitor object implementing {@code ICoopInteractionVisitor}.
-     *
-     * @param v                 the visitor object handling the interaction
-     * @param isCellInteraction whether the interaction occurs at the cell level
-     */
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);
@@ -640,7 +633,7 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
     public Door getPassingDoor() { return passingDoor; }
 
 
-
+    @Override
     public void leaveArea() { getOwnerArea().unregisterActor(this);}
 
 
@@ -657,6 +650,8 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
         Keyboard keyboard = getOwnerArea().getKeyboard();
         return keyboard.get(keys.useItem()).isDown();
     }
+
+
 
     public ICoopInventory getInventory(){
         return inventory;

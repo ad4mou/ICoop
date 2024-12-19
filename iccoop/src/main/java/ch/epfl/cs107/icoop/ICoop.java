@@ -32,7 +32,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
     private void createAreas() {
         OrbWay orbway = new OrbWay(this);
         Maze maze = new Maze(this);
-        Arena arena = new Arena();
+        Arena arena = new Arena(this);
 
         addArea(new Spawn(this, maze,  arena, orbway));
         addArea(orbway);
@@ -71,7 +71,6 @@ public final class ICoop extends AreaGame implements DialogHandler{
         Keyboard keyboard = getCurrentArea().getKeyboard();
         if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
         if (dialog != null) {
-            getCurrentArea().draw(getWindow());
             dialog.draw(getWindow());
             if (keyboard.get(KeyBindings.NEXT_DIALOG).isPressed()) dialog.update(deltaTime);
 
@@ -169,9 +168,8 @@ public final class ICoop extends AreaGame implements DialogHandler{
 
         player2.enterArea(currentArea, player2SpawnPosition);
         p2 = player2.getInventory().clone();
-        if (areaKey.equals("Arena")) publish("life_for_life");
+        if (areaKey.equals("Arena")) Arena.startDialog();
     }
-
 
     /**
      *

@@ -111,8 +111,15 @@ public class Health implements Graphics, Logic {
 
     }
 
+    /**
+     * Simple setter added for the orb use
+     * @param color the new color to use
+     */
     public void setColor(Color color){ this.color = color; }
 
+    /**
+     * @return true is live is at less than half and false otherwise
+     */
     public boolean isHalf(){ return healthPoints < maxHealth / 2;}
 
     /**

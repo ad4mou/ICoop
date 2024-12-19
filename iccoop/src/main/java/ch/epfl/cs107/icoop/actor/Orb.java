@@ -118,13 +118,7 @@ public class Orb extends ElementalItem{
 
 
 
-    /**
-     * Accepts an interaction from an {@link AreaInteractionVisitor}.
-     * This method handles interactions with other entities in the game.
-     *
-     * @param v                The visitor interacting with the orb (cannot be null).
-     * @param isCellInteraction A boolean indicating whether the interaction is cell-based.
-     */
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

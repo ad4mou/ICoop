@@ -19,7 +19,7 @@ import java.util.List;
 public abstract class ICoopArea extends Area {
     public final static float DEFAULT_SCALE_FACTOR = 13.f;
     private float cameraScaleFactor = DEFAULT_SCALE_FACTOR;
-    private List<ICoopActor> actors = new ArrayList<>();
+    private final List<ICoopActor> actors = new ArrayList<>();
     private boolean isCreated = false;
 
     /**

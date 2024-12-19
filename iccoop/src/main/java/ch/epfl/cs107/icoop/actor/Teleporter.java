@@ -7,9 +7,9 @@ import ch.epfl.cs107.play.math.RegionOfInterest;
 import ch.epfl.cs107.play.signal.logic.Logic;
 import ch.epfl.cs107.play.window.Canvas;
 
-/*
- *	Author:      Adam
- */
+
+
+
 public class Teleporter extends Door{
     private RPGSprite sprite;
 

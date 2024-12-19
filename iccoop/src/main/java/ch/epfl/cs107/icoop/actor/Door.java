@@ -1,21 +1,16 @@
 package ch.epfl.cs107.icoop.actor;
 
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
-import ch.epfl.cs107.icoop.icoop.area.ICoopArea;
-import ch.epfl.cs107.play.areagame.actor.AreaEntity;
 import ch.epfl.cs107.play.areagame.area.Area;
 import ch.epfl.cs107.play.areagame.handler.AreaInteractionVisitor;
 import ch.epfl.cs107.play.math.DiscreteCoordinates;
 import ch.epfl.cs107.play.math.Orientation;
-import ch.epfl.cs107.play.math.Vector;
 import ch.epfl.cs107.play.signal.logic.Logic;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/*
- *	Author:      Adam
- */
+
 public class Door extends ICoopEntity {
     private final String arrivalArea;
     private final DiscreteCoordinates[] arrivalCoordinates;
@@ -81,13 +76,8 @@ public class Door extends ICoopEntity {
      */
     public boolean isOff(){ return key.isOff();}
 
-    /**
-     * Accepts interactions from visitors. If the visitor is an {@code ICoopInteractionVisitor},
-     * it processes the interaction with the current Diamond instance.
-     *
-     * @param v                the visitor interacting with this Diamond
-     * @param isCellInteraction true if the interaction is cell-based,false otherwise
-     */
+
+
     @Override
     public void acceptInteraction(AreaInteractionVisitor v, boolean isCellInteraction){
         if (v==null);

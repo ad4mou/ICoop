@@ -1,8 +1,5 @@
 package ch.epfl.cs107.icoop.actor;
 
-/*
- *	Author:      Adam
- */
 
 import ch.epfl.cs107.icoop.handler.ICoopInteractionVisitor;
 import ch.epfl.cs107.play.areagame.actor.Interactable;
@@ -22,7 +19,6 @@ import static ch.epfl.cs107.play.math.Orientation.*;
 import static java.lang.Math.abs;
 
 public class BombFoe extends Foe{
-    private static final int MAX_HEALTH = 2;
     private static final int MAX_INACTION = 24;
     private boolean inactive= false;
     private int inactionTimer;
