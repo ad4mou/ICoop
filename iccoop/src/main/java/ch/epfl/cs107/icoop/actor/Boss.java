@@ -144,12 +144,13 @@ public class Boss extends Foe{
                         canFire = false;
                         currentAnimation.reset();
                         currentAnimation = animations[0];
-                        state = State.Idle;
+
 
                     }
                     break;
         }
         setAnimation(currentAnimation);
+        getAnimation().update(deltaTime);
         super.update(deltaTime);
     }
 
