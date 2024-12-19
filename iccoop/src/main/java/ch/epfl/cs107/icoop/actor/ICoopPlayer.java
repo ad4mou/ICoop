@@ -653,12 +653,27 @@ public final class ICoopPlayer extends MoveableICoopEntity implements ElementalE
 
 
 
+    /**
+     * Gets the current inventory.
+     *
+     * @return the current inventory as an {@link ICoopInventory} instance.
+     */
     public ICoopInventory getInventory(){
         return inventory;
     }
 
+    /**
+     * Sets the inventory by cloning the provided ICoopInventory instance.
+     *
+     * @param inventory the new inventory to set, which will be cloned.
+     */
     public void setInventory(ICoopInventory inventory){ this.inventory = inventory.clone();}
 
+    /**
+     * Gets the starting inventory.
+     *
+     * @return the starting inventory as an ICoopInventory instance.
+     */
     public ICoopInventory getStartInventory(){return startInventory;}
 
 
