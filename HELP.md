@@ -76,4 +76,5 @@ Le Boss est très dur à vaincre, surtout si l'on joue seul. Voici la meilleure 
 - Ignorer le plus possible les Artificiers et ne les éliminer que lorsqu'ils sont nombreux après que le Boss ait utilisé sa capacité spéciale.
 - Utiliser les Orbes Rouges pour attaquer un maximum le Boss à l'épée.
 - Utiliser le Baton Bleu pour attaquer le Boss(Celui ne peut pas se défendre contre cette arme).
+- Si le boss vous regarde, il sera immobilisé le tps qu'il puisse faire apparaitre un Artificier. Vous pouvez utiliser cela à votre avantage.
 - Pensez à bien garder l'orbe obtenu dans OrbWay et à récupérer celles du coffres afin d'en avoir le plus possible.
