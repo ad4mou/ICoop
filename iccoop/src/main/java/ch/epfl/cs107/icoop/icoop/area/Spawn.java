@@ -73,7 +73,7 @@ public class Spawn extends ICoopArea implements Logic {
      */
     @Override
     public boolean isOn(){
-        if (mainDoor.isOn()) return !mainDoor.isLaunchDialog();
+        if (mainDoor.isOn()) return mainDoor.isDialogFinished();
         else return false;
     }
     /**
@@ -83,7 +83,7 @@ public class Spawn extends ICoopArea implements Logic {
      */
     @Override
     public boolean isOff(){
-        if (mainDoor.isOn()) return mainDoor.isLaunchDialog();
+        if (mainDoor.isOn()) return !mainDoor.isDialogFinished();
         else return true;
     }
 

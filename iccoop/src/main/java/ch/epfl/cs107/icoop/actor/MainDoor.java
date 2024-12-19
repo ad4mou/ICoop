@@ -12,6 +12,7 @@ import ch.epfl.cs107.play.signal.logic.Logic;
 public class MainDoor extends Door{
     private boolean launchDialog = false;
     private int cooldown;
+    private int cooldown2;
     private boolean isActive;
     private boolean dialogFinished;
 
@@ -36,7 +37,6 @@ public class MainDoor extends Door{
         if (isActive) {
             launchDialog = true;
             isActive = false;
-            dialogFinished = false;
         }
     }
 
@@ -46,6 +46,7 @@ public class MainDoor extends Door{
     public void dialogDone(){
         launchDialog = false;
         dialogFinished = true;
+        cooldown2 = 10;
     }
 
     /**
@@ -71,8 +72,15 @@ public class MainDoor extends Door{
     public void update(float deltaTime){
         if (!isActive) {
             cooldown--;
-            if (cooldown <= 0) isActive = true;
+            if (cooldown <= 0)
+                isActive = true;
+
         }
+        if (dialogFinished){
+            cooldown2--;
+            if (cooldown2<=0)  dialogFinished = false;
+        }
+
         super.update(deltaTime);
     }
 
