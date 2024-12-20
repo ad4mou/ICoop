@@ -68,6 +68,7 @@ public final class ICoop extends AreaGame implements DialogHandler{
      */
     @Override
     public void update(float deltaTime) {
+
         Keyboard keyboard = getCurrentArea().getKeyboard();
         if (keyboard.get(KeyBindings.PAUSE_GAME).isPressed()) publish("pause");
         if (dialog != null) {
