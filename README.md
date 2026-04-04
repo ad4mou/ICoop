@@ -52,7 +52,7 @@
                   
   Clone the repo, open it in your IDE (IntelliJ recommended), and run the main class. The game window will launch and guide you from there. 
 
-  # Click below to watch a Demo
+  ## Click below to watch a Demo
 
    <a href="https://www.youtube.com/watch?v=NFJaqH4Jf6s">                                                                                                                                
     <img width="946" height="946" alt="CleanShot 2026-04-04 at 15 57 33@2x" src="https://github.com/user-attachments/assets/7fa2b2b8-dd48-482f-93c5-468eaa8317c2" />
